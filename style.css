@@ -58,10 +58,21 @@ h2{font:400 clamp(28px,4vw,42px) Fraunces,serif}
 .skills{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
 .skills li{border:1px solid var(--line);padding:7px 16px;border-radius:99px;font-size:14.5px}
 .contact{text-align:center}.contact p{color:var(--mute)}.contact .cta{justify-content:center}
-#lightbox{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.93);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;gap:12px}
-#lightbox[hidden]{display:none}
-#lightbox img{max-width:min(1200px,94vw);max-height:80vh;border-radius:8px}
-#lightbox p{color:var(--mute);font-size:15px;text-align:center}
-#lbClose{position:absolute;top:14px;inset-inline-end:20px;background:none;border:0;color:#fff;font-size:40px;cursor:pointer;line-height:1}
 footer{border-top:1px solid var(--line);padding:28px;text-align:center;color:var(--mute);font-size:14px}
 @media(max-width:700px){.nav nav a{display:none}}
+
+.steps .card{padding:22px;gap:8px}.steps h3 span{color:var(--accent);margin-inline-end:6px}.steps h3 b{font-weight:600}
+#lightbox{position:fixed;inset:0;z-index:50;background:rgba(8,9,11,.96);display:flex;align-items:center;justify-content:center;padding:clamp(12px,3vw,40px);overflow:auto}
+#lightbox[hidden]{display:none}
+.case{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,1fr);gap:clamp(18px,3vw,40px);max-width:1280px;width:100%;align-items:center}
+.case img{width:100%;height:auto;border-radius:10px;display:block;background:#15171c}
+.case .client{color:var(--accent);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.case .ctitle{font:400 clamp(24px,3vw,34px)/1.15 Fraunces,serif;margin:6px 0 18px}
+[dir=rtl] .case .ctitle{font-family:"IBM Plex Sans Arabic",serif;font-weight:600}
+.case dt{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-top:14px}
+[dir=rtl] .case dt{letter-spacing:0}
+.case dd{margin:2px 0 0;font-size:15.5px;line-height:1.55}
+#lbClose{position:fixed;top:12px;inset-inline-end:18px;background:none;border:0;color:#fff;font-size:42px;cursor:pointer;line-height:1;z-index:2}
+.nav-btn{position:fixed;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.08);border:0;color:#fff;font-size:34px;width:44px;height:64px;border-radius:10px;cursor:pointer;z-index:2}
+#lbPrev{left:8px}#lbNext{right:8px}.nav-btn:hover{background:rgba(255,255,255,.18)}
+@media(max-width:860px){.case{grid-template-columns:1fr}.nav-btn{top:auto;bottom:12px;transform:none}}
