@@ -431,21 +431,24 @@
     },
     {
      "h": "Top Performer of the Year 2025",
-     "s": "",
+     "s": "ntam",
      "d": "Dec 2025",
-     "b": []
+     "b": [],
+     "logo": "logos/co/ntam.jpg"
     },
     {
      "h": "Seasonal Influenza Awareness & Vaccination Launch Event",
      "s": "Recognized by Emirates Health Services (EHS)",
      "d": "Oct 2026",
-     "b": []
+     "b": [],
+     "logo": "logos/co/ehs.jpg"
     },
     {
      "h": "\"Mask On\" movie poster",
      "s": "United Nations-nominated short film, BL80 Production",
      "d": "2021",
-     "b": []
+     "b": [],
+     "logo": "logos/co/bl80.jpg"
     }
    ]
   },
@@ -464,19 +467,22 @@
      "h": "Bachelor of Commerce, Business Administration",
      "s": "Alexandria University",
      "d": "Sep 2012 – May 2024",
-     "b": []
+     "b": [],
+     "logo": "logos/co/alexandria-university.jpg"
     },
     {
      "h": "Diploma, Motion Graphics",
      "s": "Motion Camp",
      "d": "Feb 2017",
-     "b": []
+     "b": [],
+     "logo": "logos/co/motioncamp.jpg"
     },
     {
      "h": "Diploma of Education, Music Performance",
      "s": "Cambridge Training College",
      "d": "Jun 2010",
-     "b": []
+     "b": [],
+     "logo": "logos/co/cambridge.jpg"
     }
    ]
   },
@@ -489,13 +495,15 @@
      "d": "Oct 2026",
      "b": [
       "Recognized for contribution, support and dedication to the event held on 1 October 2026."
-     ]
+     ],
+     "logo": "logos/co/ehs.jpg"
     },
     {
      "h": "Top Performer of the Year 2025",
-     "s": "",
+     "s": "ntam",
      "d": "Dec 2025",
-     "b": []
+     "b": [],
+     "logo": "logos/co/ntam.jpg"
     },
     {
      "h": "Certified Graphic Designer",
@@ -507,7 +515,8 @@
      "h": "Bachelor of Business Administration",
      "s": "Alexandria University",
      "d": "May 2024",
-     "b": []
+     "b": [],
+     "logo": "logos/co/alexandria-university.jpg"
     },
     {
      "h": "Communicate your ideas through storytelling and design",
@@ -519,7 +528,8 @@
      "h": "Guitar Performance Grade 3",
      "s": "Cambridge Training College",
      "d": "Sep 2012",
-     "b": []
+     "b": [],
+     "logo": "logos/co/cambridge.jpg"
     }
    ]
   },

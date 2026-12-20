@@ -21,6 +21,8 @@ function logo(e){const ini=(e.co||'?').replace(/[^A-Za-z0-9 ]/g,'').split(/\s+/)
   return e.logo?'<img class="lg2" alt="" loading="lazy" src="'+esc(e.logo)+'" onerror="this.outerHTML=\'<span class=&quot;lg2 ini&quot;>'+esc(ini)+'</span>\'">':'<span class="lg2 ini">'+esc(ini)+'</span>';}
 function roleBody(r,solo){const [a,b]=rng(r.d);const du=dur(a,b);
   return '<div class="rt"><b>'+esc(r.h)+'</b>'+(solo?'':(r.t?'<div class="rs">'+esc(r.t)+'</div>':''))+'<div class="rd">'+esc(r.d)+(du?' · '+du:'')+'</div>'+(r.l?'<div class="rl">'+esc(r.l)+'</div>':'')+(r.b&&r.b.length?'<ul>'+r.b.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')+'</div>';}
+function plainItem(sec){return i=>{const e={co:i.s||i.h,logo:i.logo};const icon=i.logo||/^(Education|Certificates)$/.test(sec.t);
+  return '<div class="we">'+(icon?logo(e):'')+'<div class="wb"><b>'+esc(i.h)+'</b>'+(i.s?'<div class="rs">'+esc(i.s)+'</div>':'')+(i.d?'<div class="rd">'+esc(i.d)+'</div>':'')+(i.b&&i.b.length?'<ul>'+i.b.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')+'</div></div>';};}
 function workEntry(e){
   if(e.roles.length===1){const r=e.roles[0];const [a,b]=rng(r.d);const du=dur(a,b);
     return '<div class="we">'+logo(e)+'<div class="wb"><b>'+esc(r.h)+'</b><div class="rs">'+esc(e.co)+(r.t||e.t?' · '+esc(r.t||e.t):'')+'</div><div class="rd">'+esc(r.d)+(du?' · '+du:'')+'</div>'+(r.l?'<div class="rl">'+esc(r.l)+'</div>':'')+(r.b&&r.b.length?'<ul>'+r.b.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')+'</div></div>';}
@@ -35,7 +37,7 @@ function profile(p){
   if(p.about&&p.about.length)$('pabout').innerHTML=p.about.map(t=>'<p>'+esc(t)+'</p>').join('');
   if(p.sections&&p.sections.length)$('psections').innerHTML=p.sections.map((sec,n)=>{
     const cnt=sec.kind==='work'?sec.entries.length:sec.items.length;
-    return '<details class="acc"'+(n===0?' open':'')+'><summary>'+esc(sec.t)+' <small>'+cnt+'</small></summary><div class="accb">'+(sec.kind==='work'?sec.entries.map(workEntry).join(''):sec.items.map(i=>'<div class="ai"><div class="ah"><b>'+esc(i.h)+'</b>'+(i.d?'<span>'+esc(i.d)+'</span>':'')+'</div>'+(i.s?'<div class="as">'+esc(i.s)+'</div>':'')+(i.b&&i.b.length?'<ul>'+i.b.map(b=>'<li>'+esc(b)+'</li>').join('')+'</ul>':'')+'</div>').join(''))+'</div></details>';}).join('');
+    return '<details class="acc"'+(n===0?' open':'')+'><summary>'+esc(sec.t)+' <small>'+cnt+'</small></summary><div class="accb">'+(sec.kind==='work'?sec.entries.map(workEntry).join(''):sec.items.map(plainItem(sec)).join(''))+'</div></details>';}).join('');
   const L=p.links||{};
   document.querySelectorAll('[data-link]').forEach(a=>{const k=a.dataset.link,v=L[k];if(!v){a.remove();return;}a.href=k==='email'?'mailto:'+v:v;});
 }
