@@ -59,5 +59,7 @@ function open(c){
 }
 document.getElementById('px').onclick=()=>dlg.close();
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();});
+function logos(id,list){const el=document.getElementById(id);if(!el||!list)return;el.innerHTML=list.map(([n,i])=>'<div class="lg" title="'+esc(n)+'"><img loading="lazy" referrerpolicy="no-referrer" alt="'+esc(n)+'" src="'+th(i,400)+'"><span>'+esc(n)+'</span></div>').join('');}
+if(typeof CLIENTS!=='undefined'){logos('lclients',CLIENTS);logos('lbrands',BRANDS);}
 render();
 })();

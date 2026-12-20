@@ -53,3 +53,14 @@ dialog::backdrop{background:rgba(0,0,0,.8)}
 .case dd{margin:2px 0 0;color:#cfd0d8;font-size:.92rem}
 @media(max-width:760px){.top{padding:12px 18px}.hero,.work,.about,.contact{padding-left:18px;padding-right:18px}.case{grid-template-columns:1fr}#pbody{padding:18px}}
 h3 small{font:400 .75rem Inter,sans-serif;color:var(--mut);margin-left:6px}
+
+.logos{max-width:1300px;margin:0 auto;padding:40px 32px}
+.logos h2{font:500 2rem Georgia,serif;margin:0 0 4px}
+.logos .sub{color:var(--mut);margin:0 0 20px}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.lg{background:#f4f4f6;border-radius:10px;aspect-ratio:3/2;display:flex;align-items:center;justify-content:center;padding:18px;position:relative}
+.lg img{max-width:100%;max-height:100%;object-fit:contain;filter:grayscale(1);opacity:.8;transition:.2s}
+.lg:hover img{filter:none;opacity:1}
+.lg span{position:absolute;left:0;right:0;bottom:4px;text-align:center;font-size:.7rem;color:#555;opacity:0;transition:.2s}
+.lg:hover span{opacity:1}
+@media(max-width:600px){.lgrid{grid-template-columns:repeat(3,1fr);gap:8px}.lg{padding:10px}}
