@@ -9,7 +9,7 @@ svg{width:24px;height:24px}
 .handle{font-weight:700;font-size:1.15rem;letter-spacing:-.01em}
 .social{display:flex;gap:16px}.social a{display:flex}.social a:hover{opacity:.7}
 
-.wrap{max-width:935px;margin:0 auto;padding:30px 20px 0}
+.wrap{max-width:1360px;margin:0 auto;padding:30px 20px 0}
 
 .profile{display:flex;gap:70px;align-items:flex-start;padding:0 30px 34px}
 .avatar{position:relative;flex:none;width:150px;height:150px;display:grid;place-items:center}
@@ -56,8 +56,12 @@ svg{width:24px;height:24px}
 .panel{display:none;padding-bottom:40px}.panel.on{display:block}
 .count{color:var(--mut);font-size:.8rem;text-align:center;margin:0 0 14px}
 
-.feed{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
-.post{position:relative;display:block;aspect-ratio:1;padding:0;border:0;background:#111;cursor:pointer;overflow:hidden}
+.profile,.highlights,.years,.tabs,.count,.lgrid{max-width:935px;margin-left:auto;margin-right:auto}
+.feed{display:grid;grid-template-columns:repeat(2,1fr);gap:4px}
+@media(min-width:600px){.feed{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1000px){.feed{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:1300px){.feed{grid-template-columns:repeat(5,1fr)}}
+.post{position:relative;display:block;aspect-ratio:16/9;padding:0;border:0;background:#111;cursor:pointer;overflow:hidden}
 .post img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
 .post .ic{position:absolute;top:8px;right:8px;width:20px;height:20px;color:#fff;filter:drop-shadow(0 0 2px rgba(0,0,0,.7))}
 .post .ov{position:absolute;inset:0;background:rgba(0,0,0,.55);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:10px;text-align:center;opacity:0;transition:opacity .2s}
@@ -111,7 +115,7 @@ h3 small{font-size:.72rem;color:var(--mut);margin-left:4px;text-transform:none;l
   .highlights{padding:4px 16px 10px;gap:14px}
   .hli{width:66px}.hring{width:62px;height:62px}.hlab{max-width:66px}
   .tabs{gap:0;justify-content:space-around}.tabs button{font-size:0;gap:0}.tabs button svg{width:22px;height:22px}
-  .feed,.lgrid{gap:2px}.lgrid{grid-template-columns:repeat(3,1fr)}
+  .feed,.lgrid{gap:2px}.feed{grid-template-columns:repeat(2,1fr)}.lgrid{grid-template-columns:repeat(3,1fr)}
   .about{padding:10px 16px 0}
   .icons:not(.big){gap:7px}.icons:not(.big) a{width:35px;height:35px}.icons:not(.big) a svg{width:18px;height:18px}
   #pbody{padding:16px}.case{grid-template-columns:1fr}.pg{grid-template-columns:repeat(2,1fr)}
