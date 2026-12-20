@@ -19,6 +19,7 @@ function profile(p){
   if(p.bio)$('pbio').innerHTML=esc(p.bio).replace(/\n/g,'<br>');
   if(p.handle)document.querySelectorAll('.handle-t').forEach(e=>e.textContent=p.handle);
   if(p.about&&p.about.length)$('pabout').innerHTML=p.about.map(t=>'<p>'+esc(t)+'</p>').join('');
+  if(p.sections&&p.sections.length)$('psections').innerHTML=p.sections.map((sec,n)=>'<details class="acc"'+(n===0?' open':'')+'><summary>'+esc(sec.t)+' <small>'+sec.items.length+'</small></summary><div class="accb">'+sec.items.map(i=>'<div class="ai"><div class="ah"><b>'+esc(i.h)+'</b>'+(i.d?'<span>'+esc(i.d)+'</span>':'')+'</div>'+(i.s?'<div class="as">'+esc(i.s)+'</div>':'')+(i.b&&i.b.length?'<ul>'+i.b.map(b=>'<li>'+esc(b)+'</li>').join('')+'</ul>':'')+'</div>').join('')+'</div></details>').join('');
   const L=p.links||{};
   document.querySelectorAll('[data-link]').forEach(a=>{const k=a.dataset.link,v=L[k];if(!v){a.remove();return;}a.href=k==='email'?'mailto:'+v:v;});
 }

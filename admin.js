@@ -191,7 +191,7 @@ $('back').onclick=()=>{list();view('list');};
 const LINKS=[['whatsapp','WhatsApp link'],['email','Email address'],['behance','Behance'],['linkedin','LinkedIn'],['instagram','Instagram'],['adobe','Adobe Exchange']];
 let avPending=null;
 function loadProfile(){
-  const p=profile;$('p-name').value=p.name||'';$('p-handle').value=p.handle||'';$('p-role').value=p.role||'';$('p-bio').value=p.bio||'';$('p-about').value=(p.about||[]).join('\n\n');
+  const p=profile;$('p-name').value=p.name||'';$('p-handle').value=p.handle||'';$('p-role').value=p.role||'';$('p-bio').value=p.bio||'';$('p-about').value=(p.about||[]).join('\n\n');$('p-sec').value=PF.secToText(p.sections);
   $('p-av').src=avPending?avPending.url:(p.avatar||'avatar.jpg');
   $('p-links').innerHTML=LINKS.map(([k,l])=>'<label>'+l+'<input data-l="'+k+'" value="'+esc((p.links||{})[k]||'')+'"></label>').join('');
 }
@@ -210,6 +210,7 @@ $('p-save').onclick=async()=>{
   const p=JSON.parse(JSON.stringify(profile));
   p.name=$('p-name').value.trim();p.handle=$('p-handle').value.trim();p.role=$('p-role').value.trim();p.bio=$('p-bio').value.trim();
   p.about=$('p-about').value.split(/\n\s*\n/).map(s=>s.trim()).filter(Boolean);
+  p.sections=PF.textToSec($('p-sec').value);
   p.links={};document.querySelectorAll('[data-l]').forEach(i=>{if(i.value.trim())p.links[i.dataset.l]=i.value.trim();});
   if(avPending)p.avatar=avPending.path;
   busy(true);
