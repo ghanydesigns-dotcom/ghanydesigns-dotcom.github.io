@@ -1,34 +1,44 @@
 (function(){
-function cap(t){t=(t||'').trim();return t.length>2&&!/[-–]\s*$/.test(t)&&!/^\d+$/.test(t)&&!/^image\d*$/i.test(t)}
-
-const BEH='https://mir-s3-cdn-cf.behance.net/project_modules/';
-const th=(id,w)=>'https://drive.google.com/thumbnail?id='+id+'&sz=w'+w;
-const src=(it,w)=>it[0]==='d'?th(it[1],w):BEH+it[1];
-const TYPE=['Key visuals','Branding','Social media','Print & outdoor','Motion'];
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const {src,big,preview,parts,esc,mon,TYPES,sortPosts}=PF;
 const $=id=>document.getElementById(id);
-const all=new Set();WORK.forEach(c=>c.t.forEach(t=>all.add(t)));
-const counts={};WORK.forEach(c=>c.t.forEach(t=>counts[t]=(counts[t]||0)+1));
-const industries=[...all].filter(t=>!TYPE.includes(t)).sort((a,b)=>counts[b]-counts[a]||a.localeCompare(b));
-WORK.forEach(c=>{c.y=[...new Set(c.g.flatMap(g=>g.items.map(i=>i[5].slice(0,4))))].sort().reverse();});
-const ycount={};WORK.forEach(c=>c.y.forEach(y=>ycount[y]=(ycount[y]||0)+1));
-const years=Object.keys(ycount).sort().reverse();
-const MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const mon=d=>MN[+d.slice(5,7)-1]+' '+d.slice(0,4);
-let cur='All',yr='All';
+const cap=t=>{t=(t||'').trim();return t.length>2&&!/[-–]\s*$/.test(t)&&!/^\d+$/.test(t)&&!/^image\d*$/i.test(t)&&!/^(img|dsc|untitled)/i.test(t)};
+const tagHash=t=>'#'+t.replace(/\s*&\s*/g,'').replace(/[^\w]+/g,'');
+const short={'Pharma & Healthcare':'Pharma','Food & Beverage':'F&B','Travel & Hospitality':'Travel','Print & events':'Print','Marketing & Advertising':'Marketing','Business solutions':'Business'};
+let POSTS=[],PROFILE=null,cur='All',yr='All',view=[],vi=0;
+const get=u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(u);return r.json();});
 
-// stats
-$('s-posts').textContent=WORK.length;
-$('s-clients').textContent=typeof CLIENTS!=='undefined'?CLIENTS.length:0;
-$('s-brands').textContent=typeof BRANDS!=='undefined'?BRANDS.length:0;
+Promise.all([get('data/posts.json'),get('data/profile.json').catch(()=>null)]).then(([p,pr])=>{
+  POSTS=sortPosts(p.filter(x=>x.status!=='draft'&&x.items&&x.items.length));PROFILE=pr;
+  if(pr)profile(pr);init();
+}).catch(e=>{$('count').textContent='Could not load projects.';console.error(e);});
 
-// story highlights = categories
-const hlTags=['All'].concat(TYPE.filter(t=>counts[t]),industries);
-const usedCov=new Set(),covers={};hlTags.forEach(t=>{const pool=t==='All'?WORK:WORK.filter(c=>c.t.includes(t));const c=pool.find(c=>!usedCov.has(c.n))||pool[0];if(c){usedCov.add(c.n);covers[t]=src(c.c,200);}});
-const coverFor=t=>covers[t]||'';
-const short={'Pharma & Healthcare':'Pharma','Food & Beverage':'F&B','Travel & Hospitality':'Travel','Print & outdoor':'Print','Marketing & Advertising':'Marketing','Business solutions':'Business'};
+function profile(p){
+  if(p.avatar)document.querySelectorAll('.av-img').forEach(i=>i.src=p.avatar);
+  if(p.name)$('pname').textContent=p.name;
+  if(p.role)$('prole').textContent=p.role;
+  if(p.bio)$('pbio').innerHTML=esc(p.bio).replace(/\n/g,'<br>');
+  if(p.handle)document.querySelectorAll('.handle-t').forEach(e=>e.textContent=p.handle);
+  if(p.about&&p.about.length)$('pabout').innerHTML=p.about.map(t=>'<p>'+esc(t)+'</p>').join('');
+  const L=p.links||{};
+  document.querySelectorAll('[data-link]').forEach(a=>{const k=a.dataset.link,v=L[k];if(!v){a.remove();return;}a.href=k==='email'?'mailto:'+v:v;});
+}
+
+let counts,hlTags,years,covers;
+function init(){
+  counts={};POSTS.forEach(p=>p.tags.forEach(t=>counts[t]=(counts[t]||0)+1));
+  const inds=Object.keys(counts).filter(t=>!TYPES.includes(t)).sort((a,b)=>counts[b]-counts[a]||a.localeCompare(b));
+  hlTags=['All'].concat(TYPES.filter(t=>counts[t]),inds);
+  years=[...new Set(POSTS.map(p=>p.date.slice(0,4)))].sort().reverse();
+  const used=new Set();covers={};
+  hlTags.forEach(t=>{const pool=t==='All'?POSTS:POSTS.filter(p=>p.tags.includes(t));const p=pool.find(p=>!used.has(p.client)&&p.items[0].k!=='v')||pool[0];if(p){used.add(p.client);covers[t]=src(p.items[0],200);}});
+  $('s-posts').textContent=POSTS.length;
+  $('s-clients').textContent=typeof CLIENTS!=='undefined'?CLIENTS.length:0;
+  $('s-brands').textContent=typeof BRANDS!=='undefined'?BRANDS.length:0;
+  render();
+  const h=location.hash.match(/^#p=(.+)/);if(h){const p=POSTS.find(x=>x.id===decodeURIComponent(h[1]));if(p)open(p);}
+}
 function drawHL(){
-  $('hl').innerHTML=hlTags.map(t=>'<button class="hli'+(t===cur?' on':'')+'" data-t="'+esc(t)+'" title="'+esc(t)+(t==='All'?'':' ('+counts[t]+')')+'"><span class="hring"><img loading="lazy" referrerpolicy="no-referrer" alt="" src="'+coverFor(t)+'"></span><span class="hlab">'+esc(t==='All'?'All work':(short[t]||t))+'</span></button>').join('');
+  $('hl').innerHTML=hlTags.map(t=>'<button class="hli'+(t===cur?' on':'')+'" data-t="'+esc(t)+'" title="'+esc(t)+(t==='All'?'':' ('+counts[t]+')')+'"><span class="hring"><img loading="lazy" referrerpolicy="no-referrer" alt="" src="'+(covers[t]||'')+'"></span><span class="hlab">'+esc(t==='All'?'All work':(short[t]||t))+'</span></button>').join('');
   $('hl').querySelectorAll('.hli').forEach(b=>b.onclick=()=>{cur=b.dataset.t;tab('posts');render();});
 }
 function drawYears(){
@@ -37,59 +47,56 @@ function drawYears(){
 }
 function render(){
   drawHL();drawYears();
-  const list=WORK.filter(c=>(cur==='All'||c.t.includes(cur))&&(yr==='All'||c.y.includes(yr)));
-  $('count').textContent=list.length+' project'+(list.length===1?'':'s')+(cur==='All'?'':' · '+cur)+(yr==='All'?'':' · '+yr);
+  const list=POSTS.filter(p=>(cur==='All'||p.tags.includes(cur))&&(yr==='All'||p.date.startsWith(yr)));
+  $('count').textContent=list.length+' post'+(list.length===1?'':'s')+(cur==='All'?'':' · '+cur)+(yr==='All'?'':' · '+yr);
   const grid=$('grid');grid.innerHTML='';
-  list.forEach(c=>{
+  list.forEach(p=>{
     const b=document.createElement('button');b.className='post';
-    const vid=c.g.every(g=>g.items.every(i=>i[3]==='v'));
-    const icon=vid?'i-reel':(c.k>1?'i-multi':'');
-    b.innerHTML='<img loading="lazy" referrerpolicy="no-referrer" alt="'+esc(c.n)+'" src="'+src(c.c,600)+'">'+(icon?'<svg class="ic"><use href="#'+icon+'"/></svg>':'')+'<span class="ov"><b>'+esc(c.n)+'</b><small>'+c.k+' piece'+(c.k===1?'':'s')+' · '+mon(c.dt)+'</small></span>';
-    b.onclick=()=>open(c);grid.appendChild(b);
+    const n=p.items.length,vid=p.items.every(i=>i.k==='v');
+    const icon=vid?'i-reel':(n>1?'i-multi':'');
+    b.innerHTML='<img loading="lazy" referrerpolicy="no-referrer" alt="'+esc(p.title)+'" src="'+src(p.items[0],600)+'">'+(icon?'<svg class="ic"><use href="#'+icon+'"/></svg>':'')+'<span class="ov"><b>'+esc(p.title)+'</b><small>'+esc(p.client)+' · '+mon(p.date)+'</small></span>';
+    b.onclick=()=>open(p);grid.appendChild(b);
   });
 }
-
-// tabs
 function tab(name){
   document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===name));
   document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id==='p-'+name));
 }
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
 
-// post view
 const dlg=$('proj'),body=$('pbody');
-function open(c){
+function open(p){
   view=[];
-  let h='<div class="phead"><span class="mini">MA</span><div><b>'+esc(c.n)+'</b><small>'+mon(c.dt)+' · '+c.k+' piece'+(c.k===1?'':'s')+'</small></div></div><div class="tags">'+c.t.map(t=>'<span>#'+esc(t.replace(/\s*&\s*/g,'').replace(/\s+/g,''))+'</span>').join('')+'</div>';
-  c.g.forEach(g=>{
-    h+='<div class="sec"><h3>'+esc(g.label)+' <em>'+esc(g.tag)+'</em> <small>'+mon(g.dt)+'</small></h3><div class="pg">';
-    g.items.forEach(it=>{
-      const kind=it[3];
-      if(it[4]){
-        const [m,co,d,ch]=it[4];
-        h+='<div class="case"><img class="zoom" data-n="'+(view.push(it)-1)+'" loading="lazy" referrerpolicy="no-referrer" alt="'+esc(it[2])+'" src="'+src(it,1000)+'"><div><h4>'+esc(it[2])+'</h4><dl><dt>The message</dt><dd>'+esc(m)+'</dd><dt>The concept</dt><dd>'+esc(co)+'</dd><dt>My decision</dt><dd>'+esc(d)+'</dd><dt>The visual challenge</dt><dd>'+esc(ch)+'</dd></dl></div></div>';
-      }else if(kind==='v'){
-        h+='<div class="v" data-id="'+it[1]+'"><img loading="lazy" referrerpolicy="no-referrer" alt="" src="'+th(it[1],600)+'"><span class="cap">'+esc(it[2])+'</span></div>';
-      }else{
-        h+='<button class="ph zoom" data-n="'+(view.push(it)-1)+'"><img loading="lazy" referrerpolicy="no-referrer" alt="'+esc(it[2])+'" src="'+src(it,600)+'">'+(cap(it[2])?'<span class="cap">'+esc(it[2])+'</span>':'')+'</button>';
-      }
-    });
-    h+='</div></div>';
+  const av=PROFILE&&PROFILE.avatar?PROFILE.avatar:'avatar.jpg';
+  let h='<div class="phead"><img class="mini" alt="" src="'+esc(av)+'"><div><b>'+esc(p.title)+'</b><small>'+esc(p.client)+' · '+mon(p.date)+' · '+p.items.length+' piece'+(p.items.length===1?'':'s')+'</small></div></div>';
+  h+='<div class="tags">'+p.tags.map(t=>'<span>'+esc(tagHash(t))+'</span>').join('')+'</div>';
+  if(p.text)h+='<p class="ptext">'+esc(p.text).replace(/\n/g,'<br>')+'</p>';
+  h+='<div class="pg">';
+  p.items.forEach(it=>{
+    if(it.cs&&it.cs.some(Boolean)){
+      const [m,co,d,ch]=it.cs;
+      h+='<div class="case"><img class="zoom" data-n="'+(view.push(it)-1)+'" loading="lazy" referrerpolicy="no-referrer" alt="'+esc(it.c)+'" src="'+src(it,1000)+'"><div><h4>'+esc(it.c||p.title)+'</h4><dl>'+(m?'<dt>The message</dt><dd>'+esc(m)+'</dd>':'')+(co?'<dt>The concept</dt><dd>'+esc(co)+'</dd>':'')+(d?'<dt>My decision</dt><dd>'+esc(d)+'</dd>':'')+(ch?'<dt>The visual challenge</dt><dd>'+esc(ch)+'</dd>':'')+'</dl></div></div>';
+    }else if(it.k==='v'){
+      const [k,v]=parts(it.s);
+      h+='<div class="v" data-src="'+esc(it.s)+'">'+(k==='u'?'<video controls preload="metadata" src="'+esc(v)+'"></video>':'<img loading="lazy" referrerpolicy="no-referrer" alt="" src="'+src(it,600)+'">')+(cap(it.c)?'<span class="cap">'+esc(it.c)+'</span>':'')+'</div>';
+    }else{
+      h+='<button class="ph zoom" data-n="'+(view.push(it)-1)+'"><img loading="lazy" referrerpolicy="no-referrer" alt="'+esc(it.c)+'" src="'+src(it,600)+'">'+(cap(it.c)?'<span class="cap">'+esc(it.c)+'</span>':'')+'</button>';
+    }
   });
+  h+='</div>';
   body.innerHTML=h;
-  body.querySelectorAll('.v').forEach(v=>v.addEventListener('click',()=>{v.classList.add('play');v.innerHTML='<iframe allow="autoplay" allowfullscreen src="https://drive.google.com/file/d/'+v.dataset.id+'/preview"></iframe>';}));
+  body.querySelectorAll('.v').forEach(v=>{if(v.dataset.src.startsWith('d:'))v.addEventListener('click',()=>{v.classList.add('play');v.innerHTML='<iframe allow="autoplay" allowfullscreen src="'+preview({s:v.dataset.src})+'"></iframe>';},{once:true});});
   body.querySelectorAll('.zoom').forEach(z=>z.addEventListener('click',()=>show(+z.dataset.n)));
   body.querySelectorAll('img').forEach(im=>im.addEventListener('error',()=>{const t=im.closest('.ph,.v,.case');if(t)t.remove();}));
+  history.replaceState(null,'','#p='+encodeURIComponent(p.id));
   dlg.showModal();dlg.scrollTop=0;
 }
-// in-site viewer
-let view=[],vi=0;
+dlg.addEventListener('close',()=>history.replaceState(null,'',location.pathname+location.search));
 const lb=$('lb'),lbm=$('lbm'),lbc=$('lbc');
-function big(it){return it[0]==='d'?th(it[1],2000):src(it);}
 function show(n){
   if(!view.length)return;vi=(n+view.length)%view.length;const it=view[vi];
-  lbm.innerHTML=it[3]==='p'?'<iframe allowfullscreen src="https://drive.google.com/file/d/'+it[1]+'/preview"></iframe>':'<img referrerpolicy="no-referrer" alt="'+esc(it[2])+'" src="'+big(it)+'">';
-  lbc.textContent=(cap(it[2])?it[2]+' · ':'')+(vi+1)+' / '+view.length;
+  lbm.innerHTML=it.k==='p'?'<iframe allowfullscreen src="'+esc(preview(it))+'"></iframe>':'<img referrerpolicy="no-referrer" alt="'+esc(it.c)+'" src="'+esc(big(it))+'">';
+  lbc.textContent=(cap(it.c)?it.c+' · ':'')+(vi+1)+' / '+view.length;
   lb.classList.toggle('one',view.length<2);
   if(!lb.open)lb.showModal();
 }
@@ -99,8 +106,6 @@ lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(vi-1);if(e.key==='
 $('px').onclick=()=>dlg.close();
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();});
 
-// logo walls
 function logos(id,list){const el=$(id);if(!el||!list)return;el.innerHTML=list.map(([n,i])=>'<div class="lg" title="'+esc(n)+'"><img loading="lazy" alt="'+esc(n)+'" src="logos/'+i+'.svg"><span>'+esc(n)+'</span></div>').join('');}
 if(typeof CLIENTS!=='undefined'){logos('lclients',CLIENTS);logos('lbrands',BRANDS);}
-render();
 })();
