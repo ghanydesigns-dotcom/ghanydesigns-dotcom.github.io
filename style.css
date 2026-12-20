@@ -52,3 +52,4 @@ dialog::backdrop{background:rgba(0,0,0,.8)}
 .case dt{font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);margin-top:10px}
 .case dd{margin:2px 0 0;color:#cfd0d8;font-size:.92rem}
 @media(max-width:760px){.top{padding:12px 18px}.hero,.work,.about,.contact{padding-left:18px;padding-right:18px}.case{grid-template-columns:1fr}#pbody{padding:18px}}
+h3 small{font:400 .75rem Inter,sans-serif;color:var(--mut);margin-left:6px}

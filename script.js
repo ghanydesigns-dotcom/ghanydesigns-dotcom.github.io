@@ -21,15 +21,17 @@ function render(){
   grid.innerHTML='';
   list.forEach(c=>{
     const b=document.createElement('button');b.className='card';
-    b.innerHTML='<div class="im"><img loading="lazy" referrerpolicy="no-referrer" alt="'+esc(c.n)+'" src="'+src(c.c,600)+'"></div><div class="tx"><h3>'+esc(c.n)+'</h3><div class="n">'+c.k+' piece'+(c.k===1?'':'s')+'</div><div class="tags">'+c.t.map(t=>'<span>'+esc(t)+'</span>').join('')+'</div></div>';
+    b.innerHTML='<div class="im"><img loading="lazy" referrerpolicy="no-referrer" alt="'+esc(c.n)+'" src="'+src(c.c,600)+'"></div><div class="tx"><h3>'+esc(c.n)+'</h3><div class="n">'+c.k+' piece'+(c.k===1?'':'s')+' · '+mon(c.dt)+'</div><div class="tags">'+c.t.map(t=>'<span>'+esc(t)+'</span>').join('')+'</div></div>';
     b.onclick=()=>open(c);grid.appendChild(b);
   });
 }
+const MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function mon(d){return MN[+d.slice(5,7)-1]+' '+d.slice(0,4);}
 const dlg=document.getElementById('proj'),body=document.getElementById('pbody');
 function open(c){
   let h='<h2>'+esc(c.n)+'</h2><div class="tags">'+c.t.map(t=>'<span>'+esc(t)+'</span>').join('')+'</div>';
   c.g.forEach(g=>{
-    h+='<div class="sec"><h3>'+esc(g.label)+' <em>'+esc(g.tag)+'</em></h3><div class="pg">';
+    h+='<div class="sec"><h3>'+esc(g.label)+' <em>'+esc(g.tag)+'</em> <small>'+mon(g.dt)+'</small></h3><div class="pg">';
     g.items.forEach(it=>{
       const kind=it[3];
       if(it[4]){
