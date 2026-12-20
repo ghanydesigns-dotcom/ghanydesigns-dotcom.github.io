@@ -59,6 +59,7 @@ document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>tab(b.dataset
 // post view
 const dlg=$('proj'),body=$('pbody');
 function open(c){
+  view=[];
   let h='<div class="phead"><span class="mini">MA</span><div><b>'+esc(c.n)+'</b><small>'+mon(c.dt)+' · '+c.k+' piece'+(c.k===1?'':'s')+'</small></div></div><div class="tags">'+c.t.map(t=>'<span>#'+esc(t.replace(/\s*&\s*/g,'').replace(/\s+/g,''))+'</span>').join('')+'</div>';
   c.g.forEach(g=>{
     h+='<div class="sec"><h3>'+esc(g.label)+' <em>'+esc(g.tag)+'</em> <small>'+mon(g.dt)+'</small></h3><div class="pg">';
@@ -66,20 +67,35 @@ function open(c){
       const kind=it[3];
       if(it[4]){
         const [m,co,d,ch]=it[4];
-        h+='<div class="case"><img loading="lazy" referrerpolicy="no-referrer" alt="'+esc(it[2])+'" src="'+src(it,1000)+'"><div><h4>'+esc(it[2])+'</h4><dl><dt>The message</dt><dd>'+esc(m)+'</dd><dt>The concept</dt><dd>'+esc(co)+'</dd><dt>My decision</dt><dd>'+esc(d)+'</dd><dt>The visual challenge</dt><dd>'+esc(ch)+'</dd></dl></div></div>';
+        h+='<div class="case"><img class="zoom" data-n="'+(view.push(it)-1)+'" loading="lazy" referrerpolicy="no-referrer" alt="'+esc(it[2])+'" src="'+src(it,1000)+'"><div><h4>'+esc(it[2])+'</h4><dl><dt>The message</dt><dd>'+esc(m)+'</dd><dt>The concept</dt><dd>'+esc(co)+'</dd><dt>My decision</dt><dd>'+esc(d)+'</dd><dt>The visual challenge</dt><dd>'+esc(ch)+'</dd></dl></div></div>';
       }else if(kind==='v'){
         h+='<div class="v" data-id="'+it[1]+'"><img loading="lazy" referrerpolicy="no-referrer" alt="" src="'+th(it[1],600)+'"><span class="cap">'+esc(it[2])+'</span></div>';
       }else{
-        const link=it[0]==='d'?'https://drive.google.com/file/d/'+it[1]+'/view':src(it,1400);
-        h+='<a href="'+link+'" target="_blank" rel="noopener"><img loading="lazy" referrerpolicy="no-referrer" alt="'+esc(it[2])+'" src="'+src(it,600)+'">'+(cap(it[2])?'<span class="cap">'+esc(it[2])+'</span>':'')+'</a>';
+        h+='<button class="ph zoom" data-n="'+(view.push(it)-1)+'"><img loading="lazy" referrerpolicy="no-referrer" alt="'+esc(it[2])+'" src="'+src(it,600)+'">'+(cap(it[2])?'<span class="cap">'+esc(it[2])+'</span>':'')+'</button>';
       }
     });
     h+='</div></div>';
   });
   body.innerHTML=h;
   body.querySelectorAll('.v').forEach(v=>v.addEventListener('click',()=>{v.classList.add('play');v.innerHTML='<iframe allow="autoplay" allowfullscreen src="https://drive.google.com/file/d/'+v.dataset.id+'/preview"></iframe>';}));
+  body.querySelectorAll('.zoom').forEach(z=>z.addEventListener('click',()=>show(+z.dataset.n)));
+  body.querySelectorAll('img').forEach(im=>im.addEventListener('error',()=>{const t=im.closest('.ph,.v,.case');if(t)t.remove();}));
   dlg.showModal();dlg.scrollTop=0;
 }
+// in-site viewer
+let view=[],vi=0;
+const lb=$('lb'),lbm=$('lbm'),lbc=$('lbc');
+function big(it){return it[0]==='d'?th(it[1],2000):src(it);}
+function show(n){
+  if(!view.length)return;vi=(n+view.length)%view.length;const it=view[vi];
+  lbm.innerHTML=it[3]==='p'?'<iframe allowfullscreen src="https://drive.google.com/file/d/'+it[1]+'/preview"></iframe>':'<img referrerpolicy="no-referrer" alt="'+esc(it[2])+'" src="'+big(it)+'">';
+  lbc.textContent=(cap(it[2])?it[2]+' · ':'')+(vi+1)+' / '+view.length;
+  lb.classList.toggle('one',view.length<2);
+  if(!lb.open)lb.showModal();
+}
+$('lbx').onclick=()=>lb.close();$('lbp').onclick=()=>show(vi-1);$('lbn').onclick=()=>show(vi+1);
+lb.addEventListener('click',e=>{if(e.target===lb||e.target===lbm)lb.close();});
+lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(vi-1);if(e.key==='ArrowRight')show(vi+1);});
 $('px').onclick=()=>dlg.close();
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();});
 
