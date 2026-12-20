@@ -68,10 +68,10 @@ const dlg=$('proj'),body=$('pbody');
 function open(p){
   view=[];
   const av=PROFILE&&PROFILE.avatar?PROFILE.avatar:'avatar.jpg';
-  let h='<div class="phead"><img class="mini" alt="" src="'+esc(av)+'"><div><b>'+esc(p.title)+'</b><small>'+esc(p.client)+' · '+mon(p.date)+' · '+p.items.length+' piece'+(p.items.length===1?'':'s')+'</small></div></div>';
-  h+='<div class="tags">'+p.tags.map(t=>'<span>'+esc(tagHash(t))+'</span>').join('')+'</div>';
-  if(p.text)h+='<p class="ptext">'+esc(p.text).replace(/\n/g,'<br>')+'</p>';
-  h+='<div class="pg">';
+  let side='<div class="phead"><img class="mini" alt="" src="'+esc(av)+'"><div><b>'+esc(p.title)+'</b><small>'+esc(p.client)+' · '+mon(p.date)+' · '+p.items.length+' piece'+(p.items.length===1?'':'s')+'</small></div></div>';
+  side+='<div class="tags">'+p.tags.map(t=>'<span>'+esc(tagHash(t))+'</span>').join('')+'</div>';
+  if(p.text)side+='<p class="ptext">'+esc(p.text).replace(/\n/g,'<br>')+'</p>';
+  let h='<div class="pg">';
   p.items.forEach(it=>{
     if(it.cs&&it.cs.some(Boolean)){
       const [m,co,d,ch]=it.cs;
@@ -84,7 +84,7 @@ function open(p){
     }
   });
   h+='</div>';
-  body.innerHTML=h;
+  body.innerHTML='<div class="pv">'+h+'<aside class="pside">'+side+'</aside></div>';
   body.querySelectorAll('.v').forEach(v=>{if(v.dataset.src.startsWith('d:'))v.addEventListener('click',()=>{v.classList.add('play');v.innerHTML='<iframe allow="autoplay" allowfullscreen src="'+preview({s:v.dataset.src})+'"></iframe>';},{once:true});});
   body.querySelectorAll('.zoom').forEach(z=>z.addEventListener('click',()=>show(+z.dataset.n)));
   body.querySelectorAll('img').forEach(im=>im.addEventListener('error',()=>{const t=im.closest('.ph,.v,.case');if(t)t.remove();}));
