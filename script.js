@@ -1,4 +1,6 @@
 (function(){
+function cap(t){t=(t||'').trim();return t.length>2&&!/[-–]\s*$/.test(t)&&!/^\d+$/.test(t)&&!/^image\d*$/i.test(t)}
+
 const BEH='https://mir-s3-cdn-cf.behance.net/project_modules/';
 const th=(id,w)=>'https://drive.google.com/thumbnail?id='+id+'&sz=w'+w;
 const src=(it,w)=>it[0]==='d'?th(it[1],w):BEH+it[1];
@@ -46,7 +48,7 @@ function open(c){
         h+='<div class="v" data-id="'+it[1]+'"><img loading="lazy" referrerpolicy="no-referrer" alt="" src="'+th(it[1],600)+'"><span class="cap">'+esc(it[2])+'</span></div>';
       }else{
         const link=it[0]==='d'?'https://drive.google.com/file/d/'+it[1]+'/view':src(it,1400);
-        h+='<a href="'+link+'" target="_blank" rel="noopener"><img loading="lazy" referrerpolicy="no-referrer" alt="'+esc(it[2])+'" src="'+src(it,600)+'">'+(it[2]?'<span class="cap">'+esc(it[2])+'</span>':'')+'</a>';
+        h+='<a href="'+link+'" target="_blank" rel="noopener"><img loading="lazy" referrerpolicy="no-referrer" alt="'+esc(it[2])+'" src="'+src(it,600)+'">'+(cap(it[2])?'<span class="cap">'+esc(it[2])+'</span>':'')+'</a>';
       }
     });
     h+='</div></div>';
