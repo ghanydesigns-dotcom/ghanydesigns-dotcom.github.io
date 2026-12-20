@@ -168,3 +168,4 @@ h3 small{font-size:.72rem;color:var(--mut);margin-left:4px;text-transform:none;l
 .ah span{color:var(--mut);font-size:.82rem;white-space:nowrap}
 .as{color:#bbb;font-size:.85rem;margin-top:2px}
 .ai ul{margin:8px 0 0;padding-left:18px;color:#ddd;font-size:.88rem}.ai li{margin:3px 0}
+#pabout p{white-space:pre-line}
