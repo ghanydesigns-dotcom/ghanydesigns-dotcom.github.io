@@ -1,0 +1,46 @@
+const CDN_MOD = "https://mir-s3-cdn-cf.behance.net/project_modules/max_1200_webp/";
+const CDN_PRJ = "https://mir-s3-cdn-cf.behance.net/projects/808/";
+const VISUALS = [
+["924b35223298327.67f65af666c66.jpg","From Good to Great","Amgen"],
+["f81558223298327.67f664079df20.jpg","United in Innovation","Amico"],
+["63d2af223298327.67f664079f31c.jpg","Better Tolerance, Better Life","Aspen"],
+["2fa418223298327.67f664079cb99.jpg","The Journey to 2030","AstraZeneca"],
+["90814a223298327.67f664079eaae.jpg","Take the Lead, Act Now","AstraZeneca"],
+["b9be9c223298327.67f664079d7a9.jpg","Excellence in Respiratory Care","AstraZeneca"],
+["031ca9223298327.67f66407a0b9d.jpg","Guardians of Every Breath","AstraZeneca"],
+["69aa64223298327.67f66407a1ca0.png","Tech for Climate: A Digital Path to Net-Zero","Atos"],
+["f078a0223298327.67f66407a14dc.jpg","Beyond Boundaries, Beyond Now","Bristol Myers Squibb"],
+["1d5e81223298327.67f66407a5449.jpg","Nature's Power, Bottled in Red","Clary"],
+["b70eed223298327.67f66407a28fd.jpg","To D or Not to D","FAES Farma"],
+["614dc4223298327.67f664079f94f.jpg","Dream. Dare. Deliver.","Galderma"],
+["724f9c223298327.67f66407a3a13.jpg","Imagination Brought to Life","Haier"],
+["0d5ed7223298327.67f66407a35c2.jpg","Own the Space","Janssen"],
+["57d197223298327.67f66407a06bd.jpg","Your Way Forward","Johnson & Johnson"],
+["bb3ba8223298327.67f66407a2ecf.jpg","Your Strong Wall of Protection","Julphar"],
+["26bef7223298327.67f66407a0fe8.jpg","Free Your Next Move","Menarini"],
+["3b18b0223298327.67f66407a0076.jpg","A Great Power Without the Burn","Menarini"],
+["918b9f223298327.67f66407a45bc.jpg","Legacy of Excellence","MSD"],
+["ef0b94223298327.67f66407a4051.jpg","Revolutionizing NSCLC Care","MSD"],
+["92b030223298327.67f66407a214a.jpg","Revolutionizing NSCLC Care II","MSD"],
+["5d6372223298327.67f66407a4d36.jpg","Choose Healthy, Go Organic","Nestle"],
+["2c1ac7223298327.67f664079d302.jpg","Synergy in Every Element","Nestle"],
+["d2c521223298327.67f664079e5dc.jpg","Beauty Rooted in Nature","Olivvina"],
+["a949da223298327.67f6654b10355.jpg","Unveiling Evidence","Pfizer"],
+["cd5ad5223298327.67f6654b0fc06.jpg","Comfort That Stays. Hydration That Lasts.","Santen"],
+["4cc266223298327.67f6654b0f4a7.jpg","Dual Power That Breaks Through","Lipocomb"],
+["14228f223298327.67f6654b0ecd9.jpg","One Team, One Goal","Sobi"]
+];
+const PROJECTS = [
+["Odd's Mart","Branding proposal","32c39b103346003.Y3JvcCwxMzgwLDEwODAsMzcsMA.jpg","103346003/Odds-Mart-Branding-Proposal"],
+["Care Hub","Brand manual","094001137366007.Y3JvcCwxMDA3LDc4OCw2NCww.jpg","137366007/Care-Hub-Brand-Manual"],
+["Doza","Branding","24ff0a107914447.Y3JvcCwxMzgwLDEwODAsMjcwLDA.jpg","107914447/Doza-Branding"],
+["WAF","Branding","96b807198263891.Y3JvcCwxMDA3LDc4OCwzODksMA.jpg","198263891/WAF-Branding"],
+["Hodhod Njd Est.","Branding","fb733e182809269.Y3JvcCw1NzUzLDQ1MDAsMTEyNSww.jpg","182809269/Hodhod-Njd-Est-Branding"],
+["El Dawy Jewelry","Branding","0c9515210356963.Y3JvcCwyNDkyLDE5NDksNzQsNTU.png","210356963/El-Dawy-Jewelry-Branding"],
+["Al Tayer","Branding","950de9209086699.Y3JvcCwxMzE0LDEwMjgsMCww.png","209086699/Al-Tayer-Branding"],
+["Care Hub Hospital","Identity","1c7832152747255.Y3JvcCwxMDA3LDc4OCwxOTcsMA.png","152747255/Care-Hub-Hospital"],
+["Sherine Silver Jewelry","Branding","56abb5188936421.Y3JvcCwxMDA2LDc4NywwLDA.jpg","188936421/Sherine-Silver-Jewelry"],
+["Condom Brands","Brand family","04d02471156115.Y3JvcCwxMDA3LDc4OCwzMiww.jpg","71156115/Condom-Brands"],
+["BL80 Production","Rebranding","b70e98161701251.Y3JvcCwyODc2LDIyNTAsNTYyLDA.jpg","161701251/BL80-Production-Rebranding"],
+["WAF","Logo proposal","7eca46195629775.Y3JvcCw1ODAsNDU0LDI0Miw0MA.jpg","195629775/WAF-Logo-Proposal"]
+];
