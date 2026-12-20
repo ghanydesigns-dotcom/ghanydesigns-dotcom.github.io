@@ -12,6 +12,20 @@ Promise.all([get('data/posts.json'),get('data/profile.json').catch(()=>null)]).t
   if(pr)profile(pr);init();
 }).catch(e=>{$('count').textContent='Could not load projects.';console.error(e);});
 
+
+const MS={Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11};
+function mi(t){t=(t||'').trim();if(/present/i.test(t)){const n=new Date();return n.getFullYear()*12+n.getMonth();}const m=t.match(/([A-Za-z]{3})\w*\s+(\d{4})/);return m?(+m[2])*12+(MS[m[1]]||0):null;}
+function dur(a,b){if(a==null||b==null)return '';const n=b-a+1;if(n<1)return '';const y=Math.floor(n/12),m=n%12;return [y?y+(y>1?' yrs':' yr'):'',m?m+(m>1?' mos':' mo'):''].filter(Boolean).join(' ');}
+function rng(d){const [a,b]=(d||'').split(/\s*[–-]\s*/);return [mi(a),mi(b||a)];}
+function logo(e){const ini=(e.co||'?').replace(/[^A-Za-z0-9 ]/g,'').split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+  return e.logo?'<img class="lg2" alt="" loading="lazy" src="'+esc(e.logo)+'" onerror="this.outerHTML=\'<span class=&quot;lg2 ini&quot;>'+esc(ini)+'</span>\'">':'<span class="lg2 ini">'+esc(ini)+'</span>';}
+function roleBody(r,solo){const [a,b]=rng(r.d);const du=dur(a,b);
+  return '<div class="rt"><b>'+esc(r.h)+'</b>'+(solo?'':(r.t?'<div class="rs">'+esc(r.t)+'</div>':''))+'<div class="rd">'+esc(r.d)+(du?' · '+du:'')+'</div>'+(r.l?'<div class="rl">'+esc(r.l)+'</div>':'')+(r.b&&r.b.length?'<ul>'+r.b.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')+'</div>';}
+function workEntry(e){
+  if(e.roles.length===1){const r=e.roles[0];const [a,b]=rng(r.d);const du=dur(a,b);
+    return '<div class="we">'+logo(e)+'<div class="wb"><b>'+esc(r.h)+'</b><div class="rs">'+esc(e.co)+(r.t||e.t?' · '+esc(r.t||e.t):'')+'</div><div class="rd">'+esc(r.d)+(du?' · '+du:'')+'</div>'+(r.l?'<div class="rl">'+esc(r.l)+'</div>':'')+(r.b&&r.b.length?'<ul>'+r.b.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')+'</div></div>';}
+  let lo=1e9,hi=-1;e.roles.forEach(r=>{const [a,b]=rng(r.d);if(a!=null&&a<lo)lo=a;if(b!=null&&b>hi)hi=b;});
+  return '<div class="we">'+logo(e)+'<div class="wb"><b>'+esc(e.co)+'</b><div class="rs">'+(e.t?esc(e.t)+' · ':'')+dur(lo,hi)+'</div><div class="tl">'+e.roles.map(r=>'<div class="tr">'+roleBody(r,false)+'</div>').join('')+'</div></div></div>';}
 function profile(p){
   if(p.avatar)document.querySelectorAll('.av-img').forEach(i=>i.src=p.avatar);
   if(p.name)$('pname').textContent=p.name;
@@ -19,7 +33,9 @@ function profile(p){
   if(p.bio)$('pbio').innerHTML=esc(p.bio).replace(/\n/g,'<br>');
   if(p.handle)document.querySelectorAll('.handle-t').forEach(e=>e.textContent=p.handle);
   if(p.about&&p.about.length)$('pabout').innerHTML=p.about.map(t=>'<p>'+esc(t)+'</p>').join('');
-  if(p.sections&&p.sections.length)$('psections').innerHTML=p.sections.map((sec,n)=>'<details class="acc"'+(n===0?' open':'')+'><summary>'+esc(sec.t)+' <small>'+sec.items.length+'</small></summary><div class="accb">'+sec.items.map(i=>'<div class="ai"><div class="ah"><b>'+esc(i.h)+'</b>'+(i.d?'<span>'+esc(i.d)+'</span>':'')+'</div>'+(i.s?'<div class="as">'+esc(i.s)+'</div>':'')+(i.b&&i.b.length?'<ul>'+i.b.map(b=>'<li>'+esc(b)+'</li>').join('')+'</ul>':'')+'</div>').join('')+'</div></details>').join('');
+  if(p.sections&&p.sections.length)$('psections').innerHTML=p.sections.map((sec,n)=>{
+    const cnt=sec.kind==='work'?sec.entries.length:sec.items.length;
+    return '<details class="acc"'+(n===0?' open':'')+'><summary>'+esc(sec.t)+' <small>'+cnt+'</small></summary><div class="accb">'+(sec.kind==='work'?sec.entries.map(workEntry).join(''):sec.items.map(i=>'<div class="ai"><div class="ah"><b>'+esc(i.h)+'</b>'+(i.d?'<span>'+esc(i.d)+'</span>':'')+'</div>'+(i.s?'<div class="as">'+esc(i.s)+'</div>':'')+(i.b&&i.b.length?'<ul>'+i.b.map(b=>'<li>'+esc(b)+'</li>').join('')+'</ul>':'')+'</div>').join(''))+'</div></details>';}).join('');
   const L=p.links||{};
   document.querySelectorAll('[data-link]').forEach(a=>{const k=a.dataset.link,v=L[k];if(!v){a.remove();return;}a.href=k==='email'?'mailto:'+v:v;});
 }

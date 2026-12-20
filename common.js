@@ -13,12 +13,20 @@ const MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec
 const mon=d=>d?MN[+d.slice(5,7)-1]+' '+d.slice(0,4):'';
 const TYPES=['Key visuals','Branding','Social media','Print & events','Motion','Editorial'];
 const sortPosts=a=>a.sort((x,y)=>(y.date||'').localeCompare(x.date||'')||(x.title||'').localeCompare(y.title||''));
-function secToText(S){return (S||[]).map(s=>'## '+s.t+'\n\n'+s.items.map(i=>i.h+(i.d?' | '+i.d:'')+'\n'+(i.s||'')+(i.b&&i.b.length?'\n'+i.b.map(b=>'- '+b).join('\n'):'')).join('\n\n')).join('\n\n');}
-function textToSec(t){const out=[];let cur=null;
+function secToText(S){return (S||[]).map(s=>{
+  if(s.kind==='work')return '## '+s.t+' #work\n\n'+s.entries.map(e=>'@ '+[e.co,e.logo||'',e.t||''].join(' | ')+'\n\n'+e.roles.map(r=>'> '+[r.h,r.d||'',r.l||'',r.t||''].join(' | ')+(r.b&&r.b.length?'\n'+r.b.map(b=>'- '+b).join('\n'):'')).join('\n\n')).join('\n\n');
+  return '## '+s.t+'\n\n'+s.items.map(i=>i.h+(i.d?' | '+i.d:'')+(i.s?'\n'+i.s:'')+(i.b&&i.b.length?'\n'+i.b.map(b=>'- '+b).join('\n'):'')).join('\n\n');}).join('\n\n');}
+function textToSec(t){const out=[];let cur=null,ent=null;
   (t||'').split(/\n\s*\n/).forEach(blk=>{blk=blk.trim();if(!blk)return;
     const m=blk.match(/^##\s*(.+)\n?([\s\S]*)$/);
-    if(m){cur={t:m[1].trim(),items:[]};out.push(cur);blk=m[2].trim();if(!blk)return;}
+    if(m){let ti=m[1].trim(),work=/\s#work$/.test(ti);ti=ti.replace(/\s#work$/,'');cur=work?{t:ti,kind:'work',entries:[]}:{t:ti,items:[]};out.push(cur);ent=null;blk=m[2].trim();if(!blk)return;}
     if(!cur){cur={t:'Section',items:[]};out.push(cur);}
+    if(cur.kind==='work'){
+      const L=blk.split('\n');
+      if(L[0].startsWith('@ ')){const [co,logo,ty]=L[0].slice(2).split('|').map(x=>x.trim());ent={co:(co||'').trim(),roles:[]};if(logo&&logo.trim())ent.logo=logo.trim();if(ty&&ty.trim())ent.t=ty.trim();cur.entries.push(ent);L.shift();if(!L.length)return;}
+      if(!ent){ent={co:'',roles:[]};cur.entries.push(ent);}
+      if(L[0].startsWith('> ')){const [h,d,l,ty]=L[0].slice(2).split('|').map(x=>x.trim());const r={h:(h||'').trim(),d:(d||'').trim(),b:[]};if(l&&l.trim())r.l=l.trim();if(ty&&ty.trim())r.t=ty.trim();L.slice(1).forEach(x=>{x=x.trim();if(x.startsWith('- '))r.b.push(x.slice(2));else if(x)r.b.push(x);});ent.roles.push(r);}
+      return;}
     const L=blk.split('\n');const [h,...d]=L[0].split(' | ');const it={h:h.trim(),s:'',d:d.join(' | ').trim(),b:[]};
     L.slice(1).forEach(l=>{l=l.trim();if(l.startsWith('- '))it.b.push(l.slice(2));else if(l&&!it.s)it.s=l;else if(l)it.b.push(l);});
     cur.items.push(it);});

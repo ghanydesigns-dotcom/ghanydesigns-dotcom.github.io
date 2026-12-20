@@ -21,238 +21,398 @@
  },
  "sections": [
   {
-   "t": "Work experience",
-   "items": [
+   "t": "Experience",
+   "kind": "work",
+   "entries": [
     {
-     "h": "Medical Unit's Senior Visualizer",
-     "s": "Full-time · On-site · Alexandria, Egypt",
-     "d": "Jan 2026 – Present",
-     "b": [
-      "Lead visual execution of integrated campaigns for top pharma brands (J&J, AstraZeneca, Abbott, Bayer), driving client satisfaction and repeat business.",
-      "Coach interns and junior designers to keep craftsmanship and creative consistency high.",
-      "Recognized by Emirates Health Services (EHS) for contribution to the Seasonal Influenza Awareness and Vaccination Launch Event, 1 October 2026."
+     "co": "ntam",
+     "logo": "logos/co/ntam.jpg",
+     "t": "Full-time · On-site",
+     "roles": [
+      {
+       "h": "Medical Unit's Senior Visualizer",
+       "d": "Jan 2026 – Present",
+       "l": "Alexandria, Egypt",
+       "b": [
+        "Lead visual execution of integrated campaigns for top pharma brands (J&J, AstraZeneca, Abbott, Bayer), driving client satisfaction and repeat business.",
+        "Coach interns and junior designers to keep craftsmanship and creative consistency high.",
+        "Recognized by Emirates Health Services (EHS) for contribution to the Seasonal Influenza Awareness and Vaccination Launch Event, 1 October 2026."
+       ]
+      },
+      {
+       "h": "Medical Unit's Senior Graphic Designer",
+       "d": "Nov 2023 – Jan 2026",
+       "l": "Egypt",
+       "b": [
+        "Built digital asset management and review processes that shortened production time while meeting strict medical regulatory standards.",
+        "Pioneered AI-assisted design tools and 3D modeling workflows to raise deliverable quality and modernize the agency's creative output.",
+        "Honored as Top Performer of the Year 2025."
+       ]
+      },
+      {
+       "h": "Senior Graphic Designer",
+       "d": "Sep 2021 – Nov 2023",
+       "l": "Alexandria, Egypt",
+       "b": [
+        "Developed reusable templates and brand guidelines that improved production efficiency across multiple product lines.",
+        "Delivered creative solutions for hospitality and aviation clients (Accor Hotels, Air Arabia) that strengthened brand recognition.",
+        "Partnered with account managers and strategists on winning pitches aligned to marketing goals."
+       ]
+      }
      ]
     },
     {
-     "h": "Art Director",
-     "s": "Rawi · Part-time · Remote",
-     "d": "Apr 2026 – Sep 2026",
-     "b": [
-      "Art Director for the agency's visual identity and brand storytelling, defining its visual language across the website and service visuals (Strategy & Identity, Cinematic Production, PR & Influencer Campaigns, Personal Branding) and an AI avatar system (Rawi Sr. and Jr.).",
-      "Directed client work across real estate and hospitality, beauty, fashion and lifestyle, including Arabic logo design, campaign and product visuals, and cinematic image direction."
+     "co": "Vendo Gift Shop",
+     "logo": "logos/co/vendo.jpg",
+     "roles": [
+      {
+       "h": "Co-Founder",
+       "t": "Full-time · On-site",
+       "d": "Nov 2015 – Present",
+       "l": "Egypt",
+       "b": [
+        "Built a boutique gift retailer from the ground up, covering brand development, visual identity, e-commerce platform, product sourcing, merchandising and marketing.",
+        "Created seasonal campaigns and social content, and built supplier relationships with local artisans and international vendors.",
+        "Managed inventory, pricing, budget and contracts, and supervised a small team. Delivered steady year-over-year revenue growth and a reputation for quality service."
+       ]
+      }
      ]
     },
     {
-     "h": "Art Director",
-     "s": "Brandeers · Part-time · Remote",
-     "d": "Dec 2025 – Aug 2026",
-     "b": [
-      "Art Director for food and beverage clients in restaurants and luxury desserts.",
-      "Developed restaurant branding materials, activations and posters, created food-themed comics and illustrated characters, and directed premium dessert photography."
+     "co": "Rawi",
+     "logo": "logos/co/rawi.jpg",
+     "roles": [
+      {
+       "h": "Art Director",
+       "t": "Part-time",
+       "d": "Apr 2026 – Sep 2026",
+       "l": "Egypt · Remote",
+       "b": [
+        "Art Director for Rawi's visual identity and brand storytelling, defining the agency's visual language across its website and service visuals (Strategy & Identity, Cinematic Production, PR & Influencer Campaigns, Personal Branding) and an AI avatar system (Rawi Sr. and Jr.).",
+        "Directed client work across real estate and hospitality, beauty, fashion and lifestyle, including Arabic logo design, campaign and product visuals, and cinematic image direction."
+       ]
+      }
      ]
     },
     {
-     "h": "Art Director",
-     "s": "Growlytics · Full-time · Remote",
-     "d": "Jun 2024 – Apr 2026",
-     "b": [
-      "Led integrated campaigns and brand identity projects for MENA and GCC clients, aligned to business goals.",
-      "Managed the full creative lifecycle (resources, budget, timelines) and mentored junior designers.",
-      "Pioneered AI-assisted design and 3D workflows that sped up production and raised craftsmanship. Campaigns drove strong engagement growth and repeat business.",
-      "Joined as Senior Graphic Designer (May 2024, part-time): turned briefs into visual narratives across digital, social and print, built concepts and collateral for new business pitches, and was promoted to Art Director within 2 months."
+     "co": "Brandeers",
+     "logo": "logos/co/brandeers.jpg",
+     "roles": [
+      {
+       "h": "Art Director",
+       "t": "Part-time",
+       "d": "Dec 2025 – Aug 2026",
+       "l": "Egypt · Remote",
+       "b": [
+        "Art Director for food and beverage clients in restaurants and luxury desserts.",
+        "Developed restaurant branding materials, activations and posters, created food-themed comics and illustrated characters, and directed premium dessert photography."
+       ]
+      }
      ]
     },
     {
-     "h": "Senior Graphic Designer",
-     "s": "AlRiyadh Travel & Tourism · Part-time · Remote, Saudi Arabia",
-     "d": "Jul 2025 – Nov 2025",
-     "b": [
-      "Adapted global brand guidelines into culturally relevant visuals for the Saudi market.",
-      "Developed digital assets and print campaigns that increased bookings and conversion rates.",
-      "Coordinated workflows across time zones with digital strategists and copywriters.",
-      "Produced motion graphics and social content in Adobe Creative Suite to boost brand visibility and engagement."
+     "co": "Growlytics",
+     "logo": "logos/co/growlytics.jpg",
+     "roles": [
+      {
+       "h": "Art Director",
+       "t": "Full-time",
+       "d": "Jun 2024 – Apr 2026",
+       "l": "Egypt · Remote",
+       "b": [
+        "Led integrated campaigns and brand identity projects for MENA and GCC clients, aligned to business goals.",
+        "Managed the full creative lifecycle (resources, budget, timelines) and mentored junior designers.",
+        "Pioneered AI-assisted design and 3D workflows that sped up production and raised craftsmanship. Campaigns drove strong engagement growth and repeat business."
+       ]
+      },
+      {
+       "h": "Senior Graphic Designer",
+       "t": "Part-time",
+       "d": "May 2024 – Jun 2024",
+       "b": [
+        "Worked with account teams to turn briefs into visual narratives across digital, social and print, within brand guidelines.",
+        "Developed concepts and collateral for new business pitches under tight deadlines, expanding the agency's portfolio. Promoted to Art Director within 2 months."
+       ]
+      }
      ]
     },
     {
-     "h": "Art Director",
-     "s": "EMEA HUB Consulting · Remote",
-     "d": "Jul 2025 – Oct 2025",
-     "b": [
-      "Led branding, digital and experiential campaigns for the Travel & Tourism sector, aligned to client objectives and regional cultural nuances.",
-      "Integrated generative AI into the creative workflow to speed up concepts and delivery.",
-      "Managed designers and freelancers across time zones to deliver cohesive brand identities.",
-      "Directed marketing assets that supported market positioning and drove measurable revenue growth."
+     "co": "AlRiyadh Travel & Tourism",
+     "logo": "logos/co/alriyadh.jpg",
+     "roles": [
+      {
+       "h": "Senior Graphic Designer",
+       "t": "Part-time",
+       "d": "Jul 2025 – Nov 2025",
+       "l": "Saudi Arabia · Remote",
+       "b": [
+        "Adapted global brand guidelines into culturally relevant visuals for the Saudi market.",
+        "Developed digital assets and print campaigns that increased bookings and conversion rates.",
+        "Coordinated workflows across time zones with digital strategists and copywriters.",
+        "Produced motion graphics and social content in Adobe Creative Suite to boost brand visibility and engagement."
+       ]
+      }
      ]
     },
     {
-     "h": "Medical Unit's Senior Graphic Designer",
-     "s": "Full-time · On-site · Egypt",
-     "d": "Nov 2023 – Jan 2026",
-     "b": [
-      "Built digital asset management and review processes that shortened production time while meeting strict medical regulatory standards.",
-      "Pioneered AI-assisted design tools and 3D modeling workflows to raise deliverable quality and modernize the creative output.",
-      "Recognized as Top Performer of the Year 2025."
+     "co": "EMEA HUB Consulting",
+     "logo": "logos/co/emea.jpg",
+     "roles": [
+      {
+       "h": "Art Director",
+       "t": "Full-time",
+       "d": "Jul 2025 – Oct 2025",
+       "l": "Egypt · Remote",
+       "b": [
+        "Led branding, digital and experiential campaigns for the Travel & Tourism sector, aligned to client objectives and regional cultural nuances.",
+        "Integrated generative AI into the creative workflow to speed up concepts and delivery.",
+        "Managed designers and freelancers across time zones to deliver cohesive brand identities.",
+        "Directed marketing assets that supported market positioning and drove measurable revenue growth."
+       ]
+      }
      ]
     },
     {
-     "h": "Art Director",
-     "s": "Hulk Smash Burger · Freelance · Remote",
-     "d": "Aug 2023 – Jan 2024",
-     "b": [
-      "Built the brand identity and visual system from scratch: logo, packaging and brand guidelines for digital, print and in-store use.",
-      "Oversaw photoshoots and created social content, paid ads and offline campaigns that boosted engagement and supported a successful restaurant launch.",
-      "Worked with interior designers to bring the brand into the in-store experience."
+     "co": "Hulk Smash Burger",
+     "roles": [
+      {
+       "h": "Art Director",
+       "t": "Freelance",
+       "d": "Aug 2023 – Jan 2024",
+       "l": "Alexandria, Egypt · Remote",
+       "b": [
+        "Built the brand identity and visual system from scratch: logo, packaging and brand guidelines for digital, print and in-store use.",
+        "Oversaw photoshoots and created social content, paid ads and offline campaigns that boosted engagement and supported a successful restaurant launch.",
+        "Worked with interior designers to bring the brand into the in-store experience."
+       ]
+      }
      ]
     },
     {
-     "h": "Graphic Design Team Leader",
-     "s": "SUMT Agency · Full-time · Remote, Saudi Arabia",
-     "d": "Apr 2023 – Jul 2023",
-     "b": [
-      "Led a remote design team producing content for food & beverage, education, and health & cosmetics clients.",
-      "Managed projects from concept to delivery against client objectives, brand guidelines and regulatory requirements.",
-      "Introduced collaborative workflows and design systems that improved efficiency and consistency; ran regular feedback sessions and mentored the team in concept development, layout and digital tools.",
-      "Campaigns increased client engagement and revenue. Earlier as Senior Graphic Designer (Feb – Apr 2023) I turned briefs into visuals across social, print and digital and mentored junior designers and interns."
+     "co": "Sumt Agency",
+     "logo": "logos/co/sumt.jpg",
+     "t": "Full-time",
+     "roles": [
+      {
+       "h": "Graphic Design Team Leader",
+       "d": "Apr 2023 – Jul 2023",
+       "l": "Saudi Arabia · Remote",
+       "b": [
+        "Led a remote design team producing content for food & beverage, education, and health & cosmetics clients.",
+        "Managed projects from concept to delivery against client objectives, brand guidelines and regulatory requirements.",
+        "Introduced collaborative workflows and design systems that improved efficiency and consistency; ran regular feedback sessions and mentored the team in concept development, layout and digital tools.",
+        "Campaigns increased client engagement and revenue."
+       ]
+      },
+      {
+       "h": "Senior Graphic Designer",
+       "d": "Feb 2023 – Apr 2023",
+       "b": [
+        "Worked with account managers and creative directors to turn briefs into visuals across social, print and digital for the same sectors.",
+        "Owned design execution to match strategic goals and brand guidelines.",
+        "Introduced collaborative design tools and streamlined workflows that shortened production time and improved client satisfaction. Mentored junior designers and interns."
+       ]
+      }
      ]
     },
     {
-     "h": "Art Director",
-     "s": "BL80 Production LLC · Full-time · Remote, United States",
-     "d": "Jan 2023 – Apr 2023",
-     "b": [
-      "Led a new visual identity for the agency, defining brand guidelines with leadership and directing a remote creative team across digital, print, motion and social.",
-      "Oversaw concept, art direction and execution of campaigns that increased client engagement and brand visibility within 4 months.",
-      "Coordinated with account managers and copywriters; the work contributed to new client acquisitions."
+     "co": "BL80 Production LLC.",
+     "logo": "logos/co/bl80.jpg",
+     "roles": [
+      {
+       "h": "Art Director",
+       "t": "Full-time",
+       "d": "Jan 2023 – Apr 2023",
+       "l": "United States · Remote",
+       "b": [
+        "Led a new visual identity for the agency, defining brand guidelines with leadership and directing a remote creative team across digital, print, motion and social.",
+        "Oversaw concept, art direction and execution of campaigns that increased client engagement and brand visibility within 4 months.",
+        "Coordinated with account managers and copywriters; the work contributed to new client acquisitions."
+       ]
+      }
      ]
     },
     {
-     "h": "Senior Graphic Designer",
-     "s": "Full-time · On-site · Alexandria, Egypt",
-     "d": "Sep 2021 – Nov 2023",
-     "b": [
-      "Developed reusable templates and brand guidelines that improved production efficiency across multiple product lines.",
-      "Delivered creative solutions for hospitality and aviation clients (Accor Hotels, Air Arabia) that strengthened brand recognition.",
-      "Partnered with account managers and strategists on winning pitches aligned to marketing goals."
+     "co": "The Absolute Agency",
+     "roles": [
+      {
+       "h": "Art Director",
+       "t": "Full-time",
+       "d": "Jul 2020 – Jul 2021",
+       "l": "Egypt · On-site",
+       "b": [
+        "Art Director and equity partner providing creative leadership across branding, advertising and digital campaigns for education, hospitality and retail clients.",
+        "Oversaw concept, art direction and production for multi-channel campaigns.",
+        "Helped develop new service offerings and pitched creative solutions that grew the client base year over year.",
+        "Mentored designers and interns, implemented streamlined workflows and managed budgets."
+       ]
+      }
      ]
     },
     {
-     "h": "Art Director and equity partner",
-     "s": "The Absolute Agency · Full-time · On-site, Egypt",
-     "d": "Jul 2020 – Jul 2021",
-     "b": [
-      "Creative leadership across branding, advertising and digital campaigns for education, hospitality and retail clients.",
-      "Oversaw concept, art direction and production for multi-channel campaigns.",
-      "Helped develop new service offerings and pitched creative solutions that grew the client base year over year.",
-      "Mentored designers and interns, implemented streamlined workflows and managed budgets."
+     "co": "BL80 Production LLC.",
+     "logo": "logos/co/bl80.jpg",
+     "roles": [
+      {
+       "h": "Art Director",
+       "t": "Full-time",
+       "d": "Jan 2021 – Apr 2021",
+       "l": "United States · Remote",
+       "b": [
+        "Led the agency's visual direction during a rebranding phase, defining brand guidelines with leadership and overseeing design across digital, print and video.",
+        "Directed designers and freelancers on integrated campaigns under tight deadlines, boosting audience engagement and supporting pitches that won new clients.",
+        "Created the poster for \"Mask On\", a United Nations-nominated short film.",
+        "Introduced project management tools that improved collaboration and reduced revisions."
+       ]
+      }
      ]
     },
     {
-     "h": "Art Director",
-     "s": "BL80 Production LLC · Full-time · Remote, United States",
-     "d": "Jan 2021 – Apr 2021",
-     "b": [
-      "Led the agency's visual direction during a rebranding phase, defining brand guidelines with leadership and overseeing design across digital, print and video.",
-      "Directed designers and freelancers on integrated campaigns under tight deadlines, boosting audience engagement and supporting pitches that won new clients.",
-      "Created the poster for \"Mask On\", a United Nations-nominated short film.",
-      "Introduced project management tools that improved collaboration and reduced revisions."
+     "co": "Spots Agency",
+     "roles": [
+      {
+       "h": "Senior Graphic Designer",
+       "t": "Part-time",
+       "d": "Jul 2020 – Sep 2020",
+       "l": "Egypt · Remote",
+       "b": [
+        "Drove creative direction and execution for client campaigns across digital, print and video, turning briefs into visual stories with account managers and creative directors.",
+        "Led projects end to end, guiding freelance designers and illustrators.",
+        "Streamlined templates and review processes to cut revision cycles and speed production.",
+        "Helped retail and hospitality clients win new business and repeat engagements."
+       ]
+      }
      ]
     },
     {
-     "h": "Senior Graphic Designer",
-     "s": "Spots Agency · Part-time · Remote, Egypt",
-     "d": "Jul 2020 – Sep 2020",
-     "b": [
-      "Drove creative direction and execution for client campaigns across digital, print and video, turning briefs into visual stories with account managers and creative directors.",
-      "Led projects end to end, guiding freelance designers and illustrators.",
-      "Streamlined templates and review processes to cut revision cycles and speed production.",
-      "Helped retail and hospitality clients win new business and repeat engagements."
+     "co": "ntam",
+     "logo": "logos/co/ntam.jpg",
+     "roles": [
+      {
+       "h": "Senior Graphic Designer",
+       "t": "Full-time",
+       "d": "Mar 2019 – Aug 2020",
+       "l": "Egypt · On-site",
+       "b": [
+        "Design lead on high-impact projects for medical, hospitality and aviation clients (Allied, Accor Hotels, Air Arabia), turning complex briefs into multi-channel campaigns within brand and regulatory requirements.",
+        "Mentored interns and junior designers in typography, layout and digital tools.",
+        "Established templated systems and review processes that improved production efficiency and consistency, helping clients strengthen brand recognition and secure repeat business."
+       ]
+      }
      ]
     },
     {
-     "h": "Senior Graphic Designer",
-     "s": "Full-time · On-site · Egypt",
-     "d": "Mar 2019 – Aug 2020",
-     "b": [
-      "Design lead on high-impact projects for medical, hospitality and aviation clients (Allied, Accor Hotels, Air Arabia), turning complex briefs into multi-channel campaigns within brand and regulatory requirements.",
-      "Mentored interns and junior designers in typography, layout and digital tools.",
-      "Established templated systems and review processes that improved production efficiency and consistency, helping clients strengthen brand recognition and secure repeat business."
+     "co": "Pointers Enterprises",
+     "roles": [
+      {
+       "h": "Senior Graphic Designer",
+       "t": "Full-time",
+       "d": "Jun 2018 – Oct 2018",
+       "l": "Egypt · On-site",
+       "b": [
+        "Created concepts and designs for retail, hospitality and healthcare clients (Abo Ziada Pharmacies, Al Ahram, Dexters), managing multiple print and digital projects at once.",
+        "Guided junior designers and coordinated with vendors for quality production and on-time delivery, raising brand recognition and customer engagement."
+       ]
+      }
      ]
     },
     {
-     "h": "Senior Graphic Designer",
-     "s": "Pointers Enterprises · Full-time · On-site, Egypt",
-     "d": "Jun 2018 – Oct 2018",
-     "b": [
-      "Created concepts and designs for retail, hospitality and healthcare clients (Abo Ziada Pharmacies, Al Ahram, Dexters), managing multiple print and digital projects at once.",
-      "Guided junior designers and coordinated with vendors for quality production and on-time delivery, raising brand recognition and customer engagement."
+     "co": "I-dubai.ae",
+     "roles": [
+      {
+       "h": "Creative Art Director",
+       "t": "Full-time",
+       "d": "Mar 2018 – May 2018",
+       "l": "United Arab Emirates · Remote",
+       "b": [
+        "Remote Art Director overseeing creative direction and design strategy, aligned with the company's vision and goals."
+       ]
+      }
      ]
     },
     {
-     "h": "Creative Art Director",
-     "s": "I-dubai.ae · Full-time · Remote, United Arab Emirates",
-     "d": "Mar 2018 – May 2018",
-     "b": [
-      "Remote Art Director overseeing creative direction and design strategy, aligned with the company's vision and goals."
+     "co": "180 Studios",
+     "roles": [
+      {
+       "h": "Senior Graphic Designer",
+       "t": "Full-time",
+       "d": "Dec 2017 – Mar 2018",
+       "l": "Egypt · On-site",
+       "b": [
+        "Played a pivotal role in the agency's expansion, contributing to its merger with iDubai.ae (UAE), which led to my promotion to Art Director there."
+       ]
+      }
      ]
     },
     {
-     "h": "Senior Graphic Designer",
-     "s": "180 Studios · Full-time · On-site, Egypt",
-     "d": "Dec 2017 – Mar 2018",
-     "b": [
-      "Played a pivotal role in the agency's expansion, contributing to its merger with iDubai.ae (UAE), which led to my promotion to Art Director there."
+     "co": "Marsroof",
+     "roles": [
+      {
+       "h": "Senior Graphic Designer",
+       "t": "Full-time",
+       "d": "Aug 2017 – Nov 2017",
+       "l": "Egypt · On-site",
+       "b": [
+        "Developed campaigns across print, digital and out-of-home for food & beverage, fashion and hospitality clients, working with marketing managers and creative directors.",
+        "Managed projects from concept to production and mentored junior designers.",
+        "Implemented brand guidelines and streamlined workflows that cut turnaround times, supporting product launches and brand recognition."
+       ]
+      }
      ]
     },
     {
-     "h": "Senior Graphic Designer",
-     "s": "Marsroof · Full-time · On-site, Egypt",
-     "d": "Aug 2017 – Nov 2017",
-     "b": [
-      "Developed campaigns across print, digital and out-of-home for food & beverage, fashion and hospitality clients, working with marketing managers and creative directors.",
-      "Managed projects from concept to production and mentored junior designers.",
-      "Implemented brand guidelines and streamlined workflows that cut turnaround times, supporting product launches and brand recognition."
+     "co": "Printo",
+     "roles": [
+      {
+       "h": "Senior Graphic Designer",
+       "t": "Full-time",
+       "d": "Apr 2017 – Jun 2017",
+       "l": "Egypt · On-site",
+       "b": [
+        "Created visual designs and oversaw the print house operations: managing design projects, ensuring print quality and coordinating design with production."
+       ]
+      }
      ]
     },
     {
-     "h": "Senior Graphic Designer",
-     "s": "Printo · Full-time · On-site, Egypt",
-     "d": "Apr 2017 – Jun 2017",
-     "b": [
-      "Created visual designs and oversaw the print house operations: managing design projects, ensuring print quality and coordinating design with production."
+     "co": "CsMinds",
+     "roles": [
+      {
+       "h": "Graphic Designer",
+       "t": "Full-time",
+       "d": "Jul 2016 – Jun 2017",
+       "l": "Egypt · On-site",
+       "b": [
+        "Progressed from Junior Graphic Designer to Senior Graphic Designer, reflecting growth in skills, creativity and contribution to the agency's design projects."
+       ]
+      }
      ]
     },
     {
-     "h": "Graphic Designer",
-     "s": "CsMinds · Full-time · On-site, Egypt",
-     "d": "Jul 2016 – Jun 2017",
-     "b": [
-      "Progressed from Junior Graphic Designer to Senior Graphic Designer, reflecting growth in skills, creativity and contribution to the agency's design projects."
+     "co": "Everest",
+     "roles": [
+      {
+       "h": "Junior Graphic Designer",
+       "t": "Full-time",
+       "d": "Oct 2013 – Sep 2016",
+       "l": "Alexandria, Egypt · On-site",
+       "b": [
+        "Built foundational experience supporting the development and execution of client design projects."
+       ]
+      }
      ]
     },
     {
-     "h": "Junior Graphic Designer",
-     "s": "Everest · Full-time · On-site, Egypt",
-     "d": "Oct 2013 – Sep 2016",
-     "b": [
-      "Built foundational experience supporting the development and execution of client design projects."
-     ]
-    },
-    {
-     "h": "Intern Graphic Designer",
-     "s": "Ruffy's · On-site, Egypt",
-     "d": "May 2009 – Sep 2009",
-     "b": [
-      "Supported senior designers in developing and producing client design projects across agency deliverables."
-     ]
-    },
-    {
-     "h": "Co-Founder",
-     "s": "Vendo Gift Shop · Full-time · On-site, Egypt",
-     "d": "Nov 2015 – Present",
-     "b": [
-      "Built a boutique gift retailer from the ground up, covering brand development, visual identity, e-commerce platform, product sourcing, merchandising and marketing.",
-      "Created seasonal campaigns and social content, and built supplier relationships with local artisans and international vendors.",
-      "Managed inventory, pricing, budget and contracts, and supervised a small team. Delivered steady year-over-year revenue growth and a reputation for quality service."
+     "co": "Ruffy's",
+     "roles": [
+      {
+       "h": "Intern Graphic Designer",
+       "d": "May 2009 – Sep 2009",
+       "l": "Alexandria, Egypt · On-site",
+       "b": [
+        "Supported senior designers in developing and producing client design projects across agency deliverables."
+       ]
+      }
      ]
     }
    ]
