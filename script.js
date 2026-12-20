@@ -8,7 +8,10 @@ const all=new Set();WORK.forEach(c=>c.t.forEach(t=>all.add(t)));
 const counts={};WORK.forEach(c=>c.t.forEach(t=>counts[t]=(counts[t]||0)+1));
 const industries=[...all].filter(t=>!TYPE.includes(t)).sort((a,b)=>counts[b]-counts[a]||a.localeCompare(b));
 const fbox=document.getElementById('filters'),grid=document.getElementById('grid'),cnt=document.getElementById('count');
-let cur='All';
+let cur='All',yr='All';
+WORK.forEach(c=>{c.y=[...new Set(c.g.flatMap(g=>g.items.map(i=>i[5].slice(0,4))))].sort().reverse();});
+const ycount={};WORK.forEach(c=>c.y.forEach(y=>ycount[y]=(ycount[y]||0)+1));
+const years=Object.keys(ycount).sort().reverse();
 function chip(t,label){const b=document.createElement('button');b.className='chip'+(t===cur?' on':'');b.dataset.t=t;b.innerHTML=esc(label||t)+(t==='All'?'':'<small>'+counts[t]+'</small>');b.onclick=()=>{cur=t;render();};return b;}
 function render(){
   fbox.innerHTML='';
@@ -16,8 +19,10 @@ function render(){
   TYPE.filter(t=>counts[t]).forEach(t=>fbox.appendChild(chip(t)));
   const s=document.createElement('span');s.className='sep';fbox.appendChild(s);
   industries.forEach(t=>fbox.appendChild(chip(t)));
-  const list=WORK.filter(c=>cur==='All'||c.t.includes(cur));
-  cnt.textContent=list.length+' client'+(list.length===1?'':'s')+(cur==='All'?'':' · '+cur);
+  const s2=document.createElement('span');s2.className='sep';fbox.appendChild(s2);
+  [['All','Any year']].concat(years.map(y=>[y,y])).forEach(([y,l])=>{const b=document.createElement('button');b.className='chip'+(y===yr?' on':'');b.innerHTML=l+(y==='All'?'':'<small>'+ycount[y]+'</small>');b.onclick=()=>{yr=y;render();};fbox.appendChild(b);});
+  const list=WORK.filter(c=>(cur==='All'||c.t.includes(cur))&&(yr==='All'||c.y.includes(yr)));
+  cnt.textContent=list.length+' client'+(list.length===1?'':'s')+(cur==='All'?'':' · '+cur)+(yr==='All'?'':' · '+yr);
   grid.innerHTML='';
   list.forEach(c=>{
     const b=document.createElement('button');b.className='card';
