@@ -35,7 +35,7 @@ svg{width:24px;height:24px}
 
 .highlights{display:flex;gap:22px;overflow-x:auto;padding:4px 30px 14px;scrollbar-width:none}
 .highlights::-webkit-scrollbar{display:none}
-@media(min-width:736px){.highlights{flex-wrap:wrap;justify-content:center;row-gap:14px}}
+@media(min-width:736px){.highlights{gap:16px;padding:4px 16px 12px;scrollbar-width:thin;scrollbar-color:#333 transparent}.highlights::-webkit-scrollbar{display:block;height:6px}.highlights::-webkit-scrollbar-thumb{background:#333;border-radius:3px}.hli{width:66px}.hring{width:62px;height:62px}.hlab{max-width:66px;font-size:.7rem}}
 .hli{flex:none;background:none;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;width:82px;padding:0}
 .hring{width:77px;height:77px;border-radius:50%;padding:3px;background:var(--line);display:block}
 .hring img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid var(--bg);display:block;background:#111}
