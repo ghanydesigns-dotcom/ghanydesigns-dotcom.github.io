@@ -113,5 +113,6 @@ h3 small{font-size:.72rem;color:var(--mut);margin-left:4px;text-transform:none;l
   .tabs{gap:0;justify-content:space-around}.tabs button{font-size:0;gap:0}.tabs button svg{width:22px;height:22px}
   .feed,.lgrid{gap:2px}.lgrid{grid-template-columns:repeat(3,1fr)}
   .about{padding:10px 16px 0}
+  .icons:not(.big){gap:7px}.icons:not(.big) a{width:35px;height:35px}.icons:not(.big) a svg{width:18px;height:18px}
   #pbody{padding:16px}.case{grid-template-columns:1fr}.pg{grid-template-columns:repeat(2,1fr)}
 }
