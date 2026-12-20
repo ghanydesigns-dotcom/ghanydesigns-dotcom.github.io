@@ -24,7 +24,8 @@ $('s-brands').textContent=typeof BRANDS!=='undefined'?BRANDS.length:0;
 
 // story highlights = categories
 const hlTags=['All'].concat(TYPE.filter(t=>counts[t]),industries);
-const coverFor=t=>{const c=t==='All'?WORK[0]:WORK.find(c=>c.t.includes(t));return c?src(c.c,200):'';};
+const usedCov=new Set(),covers={};hlTags.forEach(t=>{const pool=t==='All'?WORK:WORK.filter(c=>c.t.includes(t));const c=pool.find(c=>!usedCov.has(c.n))||pool[0];if(c){usedCov.add(c.n);covers[t]=src(c.c,200);}});
+const coverFor=t=>covers[t]||'';
 const short={'Pharma & Healthcare':'Pharma','Food & Beverage':'F&B','Travel & Hospitality':'Travel','Print & outdoor':'Print','Marketing & Advertising':'Marketing','Business solutions':'Business'};
 function drawHL(){
   $('hl').innerHTML=hlTags.map(t=>'<button class="hli'+(t===cur?' on':'')+'" data-t="'+esc(t)+'" title="'+esc(t)+(t==='All'?'':' ('+counts[t]+')')+'"><span class="hring"><img loading="lazy" referrerpolicy="no-referrer" alt="" src="'+coverFor(t)+'"></span><span class="hlab">'+esc(t==='All'?'All work':(short[t]||t))+'</span></button>').join('');
