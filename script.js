@@ -53,7 +53,7 @@ function init(){
   $('s-posts').textContent=POSTS.length;
   $('s-clients').textContent=typeof CLIENTS!=='undefined'?CLIENTS.length:0;
   $('s-brands').textContent=typeof BRANDS!=='undefined'?BRANDS.length:0;
-  render();
+  render();tab('posts');
   const h=location.hash.match(/^#p=(.+)/);if(h){const p=POSTS.find(x=>x.id===decodeURIComponent(h[1]));if(p)open(p);}
 }
 function drawHL(){
@@ -80,6 +80,7 @@ function render(){
 function tab(name){
   document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===name));
   document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id==='p-'+name));
+  document.body.classList.toggle('tab-posts',name==='posts');
 }
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
 

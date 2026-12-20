@@ -183,3 +183,5 @@ h3 small{font-size:.72rem;color:var(--mut);margin-left:4px;text-transform:none;l
 .tl:before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:2px;background:#333}
 .tr{position:relative;padding-bottom:14px}.tr:last-child{padding-bottom:0}
 .tr:before{content:"";position:absolute;left:-21px;top:6px;width:10px;height:10px;border-radius:50%;background:#666;box-shadow:0 0 0 3px var(--card,#121212)}
+
+@media(min-width:736px){body:not(.tab-posts) .highlights,body:not(.tab-posts) .years{display:none}}
