@@ -6,37 +6,59 @@ const th=(id,w)=>'https://drive.google.com/thumbnail?id='+id+'&sz=w'+w;
 const src=(it,w)=>it[0]==='d'?th(it[1],w):BEH+it[1];
 const TYPE=['Key visuals','Branding','Social media','Print & outdoor','Motion'];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const $=id=>document.getElementById(id);
 const all=new Set();WORK.forEach(c=>c.t.forEach(t=>all.add(t)));
 const counts={};WORK.forEach(c=>c.t.forEach(t=>counts[t]=(counts[t]||0)+1));
 const industries=[...all].filter(t=>!TYPE.includes(t)).sort((a,b)=>counts[b]-counts[a]||a.localeCompare(b));
-const fbox=document.getElementById('filters'),grid=document.getElementById('grid'),cnt=document.getElementById('count');
-let cur='All',yr='All';
 WORK.forEach(c=>{c.y=[...new Set(c.g.flatMap(g=>g.items.map(i=>i[5].slice(0,4))))].sort().reverse();});
 const ycount={};WORK.forEach(c=>c.y.forEach(y=>ycount[y]=(ycount[y]||0)+1));
 const years=Object.keys(ycount).sort().reverse();
-function chip(t,label){const b=document.createElement('button');b.className='chip'+(t===cur?' on':'');b.dataset.t=t;b.innerHTML=esc(label||t)+(t==='All'?'':'<small>'+counts[t]+'</small>');b.onclick=()=>{cur=t;render();};return b;}
+const MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const mon=d=>MN[+d.slice(5,7)-1]+' '+d.slice(0,4);
+let cur='All',yr='All';
+
+// stats
+$('s-posts').textContent=WORK.length;
+$('s-clients').textContent=typeof CLIENTS!=='undefined'?CLIENTS.length:0;
+$('s-brands').textContent=typeof BRANDS!=='undefined'?BRANDS.length:0;
+
+// story highlights = categories
+const hlTags=['All'].concat(TYPE.filter(t=>counts[t]),industries);
+const coverFor=t=>{const c=t==='All'?WORK[0]:WORK.find(c=>c.t.includes(t));return c?src(c.c,200):'';};
+const short={'Pharma & Healthcare':'Pharma','Food & Beverage':'F&B','Travel & Hospitality':'Travel','Print & outdoor':'Print','Marketing & Advertising':'Marketing','Business solutions':'Business'};
+function drawHL(){
+  $('hl').innerHTML=hlTags.map(t=>'<button class="hli'+(t===cur?' on':'')+'" data-t="'+esc(t)+'" title="'+esc(t)+(t==='All'?'':' ('+counts[t]+')')+'"><span class="hring"><img loading="lazy" referrerpolicy="no-referrer" alt="" src="'+coverFor(t)+'"></span><span class="hlab">'+esc(t==='All'?'All work':(short[t]||t))+'</span></button>').join('');
+  $('hl').querySelectorAll('.hli').forEach(b=>b.onclick=()=>{cur=b.dataset.t;tab('posts');render();});
+}
+function drawYears(){
+  $('years').innerHTML=[['All','All years']].concat(years.map(y=>[y,y])).map(([y,l])=>'<button class="yr'+(y===yr?' on':'')+'" data-y="'+y+'">'+l+'</button>').join('');
+  $('years').querySelectorAll('.yr').forEach(b=>b.onclick=()=>{yr=b.dataset.y;tab('posts');render();});
+}
 function render(){
-  fbox.innerHTML='';
-  fbox.appendChild(chip('All','All work'));
-  TYPE.filter(t=>counts[t]).forEach(t=>fbox.appendChild(chip(t)));
-  const s=document.createElement('span');s.className='sep';fbox.appendChild(s);
-  industries.forEach(t=>fbox.appendChild(chip(t)));
-  const s2=document.createElement('span');s2.className='sep';fbox.appendChild(s2);
-  [['All','Any year']].concat(years.map(y=>[y,y])).forEach(([y,l])=>{const b=document.createElement('button');b.className='chip'+(y===yr?' on':'');b.innerHTML=l+(y==='All'?'':'<small>'+ycount[y]+'</small>');b.onclick=()=>{yr=y;render();};fbox.appendChild(b);});
+  drawHL();drawYears();
   const list=WORK.filter(c=>(cur==='All'||c.t.includes(cur))&&(yr==='All'||c.y.includes(yr)));
-  cnt.textContent=list.length+' client'+(list.length===1?'':'s')+(cur==='All'?'':' · '+cur)+(yr==='All'?'':' · '+yr);
-  grid.innerHTML='';
+  $('count').textContent=list.length+' project'+(list.length===1?'':'s')+(cur==='All'?'':' · '+cur)+(yr==='All'?'':' · '+yr);
+  const grid=$('grid');grid.innerHTML='';
   list.forEach(c=>{
-    const b=document.createElement('button');b.className='card';
-    b.innerHTML='<div class="im"><img loading="lazy" referrerpolicy="no-referrer" alt="'+esc(c.n)+'" src="'+src(c.c,600)+'"></div><div class="tx"><h3>'+esc(c.n)+'</h3><div class="n">'+c.k+' piece'+(c.k===1?'':'s')+' · '+mon(c.dt)+'</div><div class="tags">'+c.t.map(t=>'<span>'+esc(t)+'</span>').join('')+'</div></div>';
+    const b=document.createElement('button');b.className='post';
+    const vid=c.g.every(g=>g.items.every(i=>i[3]==='v'));
+    const icon=vid?'i-reel':(c.k>1?'i-multi':'');
+    b.innerHTML='<img loading="lazy" referrerpolicy="no-referrer" alt="'+esc(c.n)+'" src="'+src(c.c,600)+'">'+(icon?'<svg class="ic"><use href="#'+icon+'"/></svg>':'')+'<span class="ov"><b>'+esc(c.n)+'</b><small>'+c.k+' piece'+(c.k===1?'':'s')+' · '+mon(c.dt)+'</small></span>';
     b.onclick=()=>open(c);grid.appendChild(b);
   });
 }
-const MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-function mon(d){return MN[+d.slice(5,7)-1]+' '+d.slice(0,4);}
-const dlg=document.getElementById('proj'),body=document.getElementById('pbody');
+
+// tabs
+function tab(name){
+  document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===name));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id==='p-'+name));
+}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
+
+// post view
+const dlg=$('proj'),body=$('pbody');
 function open(c){
-  let h='<h2>'+esc(c.n)+'</h2><div class="tags">'+c.t.map(t=>'<span>'+esc(t)+'</span>').join('')+'</div>';
+  let h='<div class="phead"><span class="mini">MA</span><div><b>'+esc(c.n)+'</b><small>'+mon(c.dt)+' · '+c.k+' piece'+(c.k===1?'':'s')+'</small></div></div><div class="tags">'+c.t.map(t=>'<span>#'+esc(t.replace(/\s*&\s*/g,'').replace(/\s+/g,''))+'</span>').join('')+'</div>';
   c.g.forEach(g=>{
     h+='<div class="sec"><h3>'+esc(g.label)+' <em>'+esc(g.tag)+'</em> <small>'+mon(g.dt)+'</small></h3><div class="pg">';
     g.items.forEach(it=>{
@@ -57,9 +79,11 @@ function open(c){
   body.querySelectorAll('.v').forEach(v=>v.addEventListener('click',()=>{v.classList.add('play');v.innerHTML='<iframe allow="autoplay" allowfullscreen src="https://drive.google.com/file/d/'+v.dataset.id+'/preview"></iframe>';}));
   dlg.showModal();dlg.scrollTop=0;
 }
-document.getElementById('px').onclick=()=>dlg.close();
+$('px').onclick=()=>dlg.close();
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();});
-function logos(id,list){const el=document.getElementById(id);if(!el||!list)return;el.innerHTML=list.map(([n,i])=>'<div class="lg" title="'+esc(n)+'"><img loading="lazy" referrerpolicy="no-referrer" alt="'+esc(n)+'" src="logos/'+i+'.svg"><span>'+esc(n)+'</span></div>').join('');}
+
+// logo walls
+function logos(id,list){const el=$(id);if(!el||!list)return;el.innerHTML=list.map(([n,i])=>'<div class="lg" title="'+esc(n)+'"><img loading="lazy" alt="'+esc(n)+'" src="logos/'+i+'.svg"><span>'+esc(n)+'</span></div>').join('');}
 if(typeof CLIENTS!=='undefined'){logos('lclients',CLIENTS);logos('lbrands',BRANDS);}
 render();
 })();
