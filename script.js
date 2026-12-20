@@ -55,7 +55,6 @@ t1:"أنشئ المستندات وابنِ المودبوردات ونفّذ س�
 t2:"حزمة أدوات ذكية لفوتوشوب تسرّع خطوات الإنتاج اليومية.",t_more:"عن SPOOF ←",
 h_about:"نبذة",
 about1:"أنا سينيور فيجوالايزر متخصص في الكي فيجوال والهوية البصرية، بمهارات إضافية في الثري دي والموشن. أعمل في الرعاية الصحية والعافية والسلع الاستهلاكية والتقنية بسياقات عربية وإنجليزية، وأدرس الإدارة الإبداعية لأقود الفكرة كما أقود الصورة.",
-about2:"في NTAM أعمل مباشرة مع الرئيس التنفيذي على تنظيم عمليات التصميم: سير العمل والجودة ودمج أدوات الذكاء الاصطناعي والتأهيل وتطوير الفريق. كما أبني الأدوات التي يستخدمها فريقي ومصممون آخرون.",
 h_contact:"لنعمل معًا",c1:"متاح لمشاريع العمل الحر ونقاشات قيادة التصميم."}};
 const en={};document.querySelectorAll('[data-i18n]').forEach(e=>en[e.dataset.i18n]=e.innerHTML);
 let lang='en';try{lang=localStorage.getItem('lang')||'en'}catch(e){}
@@ -68,3 +67,25 @@ function apply(l){
 document.getElementById('lang').onclick=()=>{lang=lang==='en'?'ar':'en';apply(lang)};
 document.getElementById('yr').textContent=new Date().getFullYear();
 apply(lang);
+
+(function(){
+  const th=(id,w)=>'https://drive.google.com/thumbnail?id='+id+'&sz=w'+w;
+  const fill=(el,items,link)=>{
+    const box=document.getElementById(el); if(!box) return;
+    items.forEach(([id,t,y])=>{
+      const a=document.createElement('a');
+      a.href='https://drive.google.com/file/d/'+id+'/view'; a.target='_blank'; a.rel='noopener';
+      a.innerHTML='<img loading="lazy" referrerpolicy="no-referrer" alt="'+t.replace(/"/g,'')+'" src="'+th(id,700)+'"><span>'+t+(y?' · '+y:'')+'</span>';
+      box.appendChild(a);
+    });
+  };
+  fill('aKv',ARCHIVE.kv); fill('aEv',ARCHIVE.ev); fill('aSoc',ARCHIVE.soc);
+  const vb=document.getElementById('aVid');
+  if(vb) ARCHIVE.vid.forEach(([id,t,y])=>{
+    const d=document.createElement('div'); d.className='vid'; d.tabIndex=0;
+    d.innerHTML='<img loading="lazy" referrerpolicy="no-referrer" alt="'+t+'" src="'+th(id,700)+'"><span>'+t+(y?' · '+y:'')+'</span>';
+    const play=()=>{d.classList.remove('vid');d.innerHTML='<iframe src="https://drive.google.com/file/d/'+id+'/preview" allow="autoplay" allowfullscreen></iframe>';};
+    d.addEventListener('click',play); d.addEventListener('keydown',e=>{if(e.key==='Enter')play();});
+    vb.appendChild(d);
+  });
+})();
