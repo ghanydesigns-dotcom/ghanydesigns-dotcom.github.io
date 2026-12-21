@@ -4,120 +4,58 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Admin · Portfolio</title>
-<link rel="stylesheet" href="admin.css?v=2">
+<title>Edit · Portfolio</title>
+<link rel="stylesheet" href="admin.css?v=4" id="admincss">
 </head>
-<body>
-<header class="bar">
-  <b>Portfolio admin</b>
-  <nav id="nav" hidden>
-    <button data-view="list" class="on">Posts</button>
-    <button data-view="profile">Profile</button>
-    <a href="./" target="_blank" rel="noopener">View site ↗</a>
-    <button id="logout" class="ghost">Sign out</button>
-  </nav>
+<body class="adm">
+<!-- The live site is loaded into this page after sign-in (from index.html), so the preview always matches the real site. -->
+
+<section id="a-login" class="a-login">
+  <div class="a-card">
+    <h1>Sign in to edit</h1>
+    <p>Paste a GitHub access token that can edit the <code>ghanydesigns-dotcom.github.io</code> repository. You'll see your site exactly as visitors do, and can click anything to edit it. Changes go live about a minute after you publish them.</p>
+    <label>Access token<input id="tok" type="password" autocomplete="off" placeholder="github_pat_…"></label>
+    <label class="a-row"><input id="remember" type="checkbox" checked> Remember on this device</label>
+    <button id="login" class="a-pri">Sign in</button>
+    <p id="loginErr" class="a-err"></p>
+    <details><summary>How to get a token</summary>
+      <ol>
+        <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub › Fine-grained tokens › Generate new token</a>.</li>
+        <li>Repository access: <b>Only select repositories</b> › <code>ghanydesigns-dotcom.github.io</code>.</li>
+        <li>Permissions › Repository › <b>Contents: Read and write</b>.</li>
+        <li>Generate, copy and paste it here. Keep it private; anyone with it can edit the site.</li>
+      </ol>
+    </details>
+  </div>
+</section>
+
+<header id="a-bar" class="a-bar" hidden>
+  <b class="a-brand">Editing</b>
+  <button id="a-new" class="a-btn">+ New<span class="a-wide"> post</span></button>
+  <label class="a-tog" title="Show draft posts in the preview"><input id="a-drafts" type="checkbox" checked> Drafts</label>
+  <span class="a-grow"></span>
+  <span id="a-state" class="a-mut">No changes</span>
+  <button id="a-discard" class="a-btn a-ghost" hidden>Discard</button>
+  <button id="a-publish" class="a-pri" disabled>Publish<span class="a-wide"> changes</span><span id="a-n" class="a-n"></span></button>
+  <details class="a-more" id="a-more"><summary aria-label="More">⋯</summary>
+    <div class="a-menu">
+      <button id="a-discard2" class="a-btn a-ghost a-narrow">Discard unpublished changes</button>
+      <button id="a-sections" class="a-btn a-ghost">Edit work, education &amp; certificates</button>
+      <a href="./" target="_blank" rel="noopener">Open the live site ↗</a>
+      <button id="logout" class="a-btn a-ghost">Sign out</button>
+    </div>
+  </details>
 </header>
 
-<main>
-  <!-- sign in -->
-  <section id="v-login" class="view on">
-    <div class="card narrow">
-      <h1>Sign in</h1>
-      <p>Paste a GitHub access token that can edit the <code>ghanydesigns-dotcom.github.io</code> repository. Changes you save are committed to the site and go live in about a minute.</p>
-      <label>Access token<input id="tok" type="password" autocomplete="off" placeholder="github_pat_…"></label>
-      <label class="row"><input id="remember" type="checkbox" checked> Remember on this device</label>
-      <button id="login" class="pri">Sign in</button>
-      <p id="loginErr" class="err"></p>
-      <details><summary>How to get a token</summary>
-        <ol>
-          <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub › Fine-grained tokens › Generate new token</a>.</li>
-          <li>Repository access: <b>Only select repositories</b> › <code>ghanydesigns-dotcom.github.io</code>.</li>
-          <li>Permissions › Repository › <b>Contents: Read and write</b>.</li>
-          <li>Generate, copy and paste it here. Keep it private; anyone with it can edit the site.</li>
-        </ol>
-      </details>
-    </div>
-  </section>
+<aside id="a-drawer" class="a-drawer" hidden aria-label="Editor">
+  <div class="a-dhead"><b id="a-dtitle">Edit post</b><button id="a-dclose" class="a-x" aria-label="Close editor">×</button></div>
+  <div id="a-dbody" class="a-dbody"></div>
+</aside>
 
-  <!-- post list -->
-  <section id="v-list" class="view">
-    <div class="tools">
-      <button id="new" class="pri">+ New post</button>
-      <input id="q" type="search" placeholder="Search title, client, tag…">
-      <div class="seg" id="flt"><button data-f="all" class="on">All</button><button data-f="published">Published</button><button data-f="draft">Drafts</button><button data-f="featured">★ Featured</button></div>
-      <span id="cnt" class="mut"></span>
-    </div>
-    <div id="rows" class="rows"></div>
-  </section>
-
-  <!-- editor -->
-  <section id="v-edit" class="view">
-    <div class="tools">
-      <button id="back" class="ghost">‹ All posts</button>
-      <span class="grow"></span>
-      <button id="del" class="danger ghost">Delete</button>
-      <button id="saveDraft">Save as draft</button>
-      <button id="publish" class="pri">Publish</button>
-    </div>
-    <div class="edit">
-      <div class="card">
-        <label>Title<input id="e-title" placeholder="e.g. Spell of Clarity key visual"></label>
-        <div class="two">
-          <label>Client or brand<input id="e-client" list="clients" placeholder="e.g. AstraZeneca"></label>
-          <label>Date<input id="e-date" type="date"></label>
-        </div>
-        <datalist id="clients"></datalist>
-        <label>Tags</label>
-        <div id="e-tags" class="chips"></div>
-        <div class="row"><input id="e-newtag" placeholder="Add a new tag"><button id="addTag" class="ghost">Add tag</button></div>
-        <label>Description <small class="mut">(optional, shown above the images)</small><textarea id="e-text" rows="3"></textarea></label>
-        <label class="row feat"><input id="e-feat" type="checkbox"> <span>★ Feature this project <small class="mut">(shown in the Featured section above the other projects)</small></span></label>
-        <p class="mut" id="e-status"></p>
-      </div>
-
-      <div class="card">
-        <h2>Images and videos <small class="mut">The first one is the cover.</small></h2>
-        <div id="items" class="items"></div>
-        <div class="add">
-          <div>
-            <h3>Upload from this device</h3>
-            <input id="files" type="file" multiple accept="image/*,video/mp4,video/webm,application/pdf">
-            <p class="mut">Large photos are resized to 2400px before upload. Videos up to about 25 MB.</p>
-          </div>
-          <div>
-            <h3>Add from Google Drive</h3>
-            <textarea id="drive" rows="3" placeholder="Paste one Drive file link per line"></textarea>
-            <div class="row"><select id="driveKind"><option value="i">Image</option><option value="v">Video</option><option value="p">PDF</option></select><button id="addDrive">Add from Drive</button></div>
-            <p class="mut">The file must be shared as “Anyone with the link can view”, or it won't show on the site.</p>
-          </div>
-        </div>
-        <p id="upMsg" class="mut"></p>
-      </div>
-    </div>
-  </section>
-
-  <!-- profile -->
-  <section id="v-profile" class="view">
-    <div class="card narrow wide">
-      <h1>Profile</h1>
-      <div class="avrow"><img id="p-av" alt=""><label class="btnlike">Change photo<input id="p-avfile" type="file" accept="image/*" hidden></label></div>
-      <div class="two">
-        <label>Name<input id="p-name"></label>
-        <label>Handle<input id="p-handle"></label>
-      </div>
-      <label>Role line<input id="p-role"></label>
-      <label>Bio<textarea id="p-bio" rows="3"></textarea></label>
-      <label>About <small class="mut">(blank line between paragraphs)</small><textarea id="p-about" rows="9"></textarea></label>
-      <label>Work, education and certificates <small class="mut">(<code>## Section</code>, then each entry: <code>Title | dates</code>, next line the place, then lines starting with <code>- </code>; blank line between entries)</small><textarea id="p-sec" rows="16"></textarea></label>
-      <h2>Links</h2>
-      <div class="two" id="p-links"></div>
-      <button id="p-save" class="pri">Save profile</button>
-      <p id="p-msg" class="mut"></p>
-    </div>
-  </section>
-</main>
-<div id="toast" class="toast"></div>
+<div id="a-pop" class="a-pop" hidden></div>
+<div id="a-toast" class="a-toast" role="status"></div>
+<input id="a-avfile" type="file" accept="image/*" hidden>
 <script src="common.js?v=9"></script>
-<script src="admin.js?v=3"></script>
+<script src="admin.js?v=4"></script>
 </body>
 </html>
