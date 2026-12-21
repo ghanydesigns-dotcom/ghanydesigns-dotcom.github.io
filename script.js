@@ -7,10 +7,14 @@ const short={};
 let POSTS=[],PROFILE=null,cur='All',yr='All',view=[],vi=0,REELS=[];
 const get=u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(u);return r.json();});
 
-Promise.all([get('data/posts.json'),get('data/profile.json').catch(()=>null)]).then(([p,pr])=>{
-  POSTS=sortPosts(p.filter(x=>x.status!=='draft'&&x.items&&x.items.length));PROFILE=pr;if(pr&&pr.driveKey)cfg.driveKey=pr.driveKey;
+// The admin page (window.PF_EDIT) reuses this file as a live preview: it passes its own data in and handles clicks.
+const ED=window.PF_EDIT||null;let booted=false;
+function load(p,pr){
+  POSTS=sortPosts(p.filter(x=>ED?x.items:x.status!=='draft'&&x.items&&x.items.length));PROFILE=pr;if(pr&&pr.driveKey)cfg.driveKey=pr.driveKey;
   if(pr)profile(pr);init();
-}).catch(e=>{$('count').textContent='Could not load projects.';console.error(e);});
+}
+if(ED)ED.ready({load,open:p=>open(p),tab:go,state:()=>({tab:curTab,tag:cur,year:yr})});
+else Promise.all([get('data/posts.json'),get('data/profile.json').catch(()=>null)]).then(([p,pr])=>load(p,pr)).catch(e=>{$('count').textContent='Could not load projects.';console.error(e);});
 
 
 const MS={Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11};
@@ -38,17 +42,18 @@ function profile(p){
     const cnt=sec.kind==='work'?sec.entries.length:sec.items.length;
     return '<details class="acc"'+(n===0?' open':'')+'><summary>'+esc(sec.t)+' <small>'+cnt+'</small></summary><div class="accb">'+(sec.kind==='work'?sec.entries.map(workEntry).join(''):sec.items.map(plainItem(sec)).join(''))+'</div></details>';}).join('');
   const L=p.links||{};
-  document.querySelectorAll('[data-link]').forEach(a=>{const k=a.dataset.link,v=L[k];if(!v){a.remove();return;}a.href=k==='email'?'mailto:'+v:v;});
+  document.querySelectorAll('[data-link]').forEach(a=>{const k=a.dataset.link,v=L[k];if(!v){if(ED){a.classList.add('nolink');a.removeAttribute('href');}else a.remove();return;}a.classList.remove('nolink');a.href=k==='email'?'mailto:'+v:v;});
 }
 
 let counts,hlTags,years,covers;
 function init(){
   counts={};POSTS.forEach(p=>p.tags.forEach(t=>counts[t]=(counts[t]||0)+1));
-  hlTags=['All'].concat(INDUSTRIES.filter(t=>counts[t]));
-  years=[...new Set(POSTS.map(p=>p.date.slice(0,4)))].sort().reverse();
+  hlTags=['All'].concat(INDUSTRIES.filter(t=>counts[t]));if(!hlTags.includes(cur))cur='All';
+  years=[...new Set(POSTS.map(p=>(p.date||'').slice(0,4)).filter(Boolean))].sort().reverse();if(yr!=='All'&&!years.includes(yr))yr='All';
   const used=new Set();covers={};
-  hlTags.forEach(t=>{const pool=t==='All'?POSTS:POSTS.filter(p=>p.tags.includes(t));const p=pool.find(p=>!used.has(p.client)&&p.items[0].k!=='v')||pool[0];if(p){used.add(p.client);covers[t]=src(p.items[0],200);}});
-  render();reels();tab(fromHash()||'posts');
+  hlTags.forEach(t=>{const pool=t==='All'?POSTS:POSTS.filter(p=>p.tags.includes(t));const p=pool.find(p=>!used.has(p.client)&&p.items[0]&&p.items[0].k!=='v')||pool[0];if(p&&p.items[0]){used.add(p.client);covers[t]=src(p.items[0],200);}});
+  render();reels();
+  if(booted)return;booted=true;tab(fromHash()||'posts');
   const h=location.hash.match(/^#p=(.+)/);if(h){const p=POSTS.find(x=>x.id===decodeURIComponent(h[1]));if(p)open(p);}
 }
 function drawHL(){
@@ -61,7 +66,7 @@ function drawYears(){
 }
 function render(){
   drawHL();drawYears();
-  const list=POSTS.filter(p=>(cur==='All'||p.tags.includes(cur))&&(yr==='All'||p.date.startsWith(yr)));
+  const list=POSTS.filter(p=>(cur==='All'||p.tags.includes(cur))&&(yr==='All'||(p.date||'').startsWith(yr)));
   $('count').textContent=[cur==='All'?'':cur,yr==='All'?'':yr].filter(Boolean).join(' · ')+(list.length||cur==='All'&&yr==='All'?'':' · nothing here yet');
   const feat=list.filter(p=>p.featured),rest=list.filter(p=>!p.featured);
   $('feat').hidden=!feat.length;
@@ -79,10 +84,11 @@ function fill(grid,list,big){
   grid.innerHTML='';
   list.forEach(p=>{
     const b=document.createElement('button');b.className='post';
-    const n=p.items.length,vid=p.items.every(i=>i.k==='v');
+    const n=p.items.length,vid=n&&p.items.every(i=>i.k==='v');
     const icon=vid?'i-reel':(n>1?'i-multi':'');
-    b.innerHTML='<img loading="lazy" referrerpolicy="no-referrer" alt="'+esc(p.title)+'" src="'+src(p.items[0],big?1000:600)+'">'+(icon?'<svg class="ic"><use href="#'+icon+'"/></svg>':'')+'<span class="ov"><b>'+esc(p.title)+'</b><small>'+esc(p.client)+' · '+mon(p.date)+'</small></span>';
-    b.onclick=()=>open(p);grid.appendChild(b);
+    b.dataset.id=p.id;if(ED&&p.status==='draft')b.classList.add('isdraft');
+    b.innerHTML=(p.items[0]?'<img loading="lazy" referrerpolicy="no-referrer" alt="'+esc(p.title)+'" src="'+src(p.items[0],big?1000:600)+'">':'<span class="noitems">No images yet</span>')+(icon?'<svg class="ic"><use href="#'+icon+'"/></svg>':'')+'<span class="ov"><b>'+esc(p.title)+'</b><small>'+esc(p.client)+' · '+mon(p.date)+'</small></span>';
+    b.onclick=()=>ED?ED.post(p):open(p);grid.appendChild(b);if(ED)ED.tile(b,p);
   });
 }
 // Reels: one tile per video item, from every post that has videos (they stay in Projects too)
@@ -93,7 +99,8 @@ function reels(){
     const b=document.createElement('button');b.className='reel';
     const [k,v]=parts(r.it.s),t=r.p.title+(r.n>1?' · '+(r.i+1)+'/'+r.n:'');
     b.innerHTML=(k==='u'?'<video muted preload="metadata" src="'+esc(v)+'#t=0.5"></video>':'<img loading="lazy" referrerpolicy="no-referrer" alt="'+esc(t)+'" src="'+src(r.it,600)+'">')+'<svg class="ic"><use href="#i-play"/></svg><span class="rov"><b>'+esc(t)+'</b><small>'+esc(r.p.client)+' · '+mon(r.p.date)+'</small></span>';
-    b.onclick=()=>{g.querySelectorAll('video.prv').forEach(v=>v.pause());view=REELS.map(x=>Object.assign({},x.it,{post:x.p,rt:x.p.title+(x.n>1?' · '+(x.i+1)+'/'+x.n:'')}));show(n);};
+    b.dataset.id=r.p.id;if(ED&&r.p.status==='draft')b.classList.add('isdraft');
+    b.onclick=ED?()=>ED.post(r.p):()=>{g.querySelectorAll('video.prv').forEach(v=>v.pause());view=REELS.map(x=>Object.assign({},x.it,{post:x.p,rt:x.p.title+(x.n>1?' · '+(x.i+1)+'/'+x.n:'')}));show(n);};
     const im=b.querySelector('img');if(im)im.addEventListener('error',()=>b.classList.add('noimg'));
     b._it=r.it;g.appendChild(b);
   });
