@@ -1,5 +1,5 @@
 (function(){
-const {src,big,preview,stream,parts,esc,mon,TYPES,sortPosts}=PF;
+const {cfg,src,big,preview,stream,parts,esc,mon,TYPES,sortPosts}=PF;
 const $=id=>document.getElementById(id);
 const cap=t=>{t=(t||'').trim();return t.length>2&&!/[-–]\s*$/.test(t)&&!/^\d+$/.test(t)&&!/^image\d*$/i.test(t)&&!/^(img|dsc|untitled)/i.test(t)};
 const tagHash=t=>'#'+t.replace(/\s*&\s*/g,'').replace(/[^\w]+/g,'');
@@ -8,7 +8,7 @@ let POSTS=[],PROFILE=null,cur='All',yr='All',view=[],vi=0,REELS=[];
 const get=u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(u);return r.json();});
 
 Promise.all([get('data/posts.json'),get('data/profile.json').catch(()=>null)]).then(([p,pr])=>{
-  POSTS=sortPosts(p.filter(x=>x.status!=='draft'&&x.items&&x.items.length));PROFILE=pr;
+  POSTS=sortPosts(p.filter(x=>x.status!=='draft'&&x.items&&x.items.length));PROFILE=pr;if(pr&&pr.driveKey)cfg.driveKey=pr.driveKey;
   if(pr)profile(pr);init();
 }).catch(e=>{$('count').textContent='Could not load projects.';console.error(e);});
 
@@ -98,6 +98,7 @@ function reels(){
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches||(navigator.connection&&navigator.connection.saveData);
 function prev(b,on){
   if(on){
+    if(!stream(b._it))return;
     if(!b._pv){const vd=document.createElement('video');vd.className='prv';vd.muted=true;vd.loop=true;vd.playsInline=true;vd.preload='auto';vd.src=stream(b._it);
       vd.addEventListener('playing',()=>b.classList.add('anim'));vd.addEventListener('error',()=>{b._bad=true;vd.remove();b.classList.remove('anim');});
       b.appendChild(vd);b._pv=vd;}
@@ -128,6 +129,7 @@ document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>tab(b.dataset
 
 // Plays a video item straight away; falls back to Drive's own player if the file can't stream
 function player(el,it){
+  if(!stream(it)){el.innerHTML='<iframe allow="autoplay; fullscreen" allowfullscreen src="'+esc(preview(it))+'"></iframe>';return;}
   const vd=document.createElement('video');vd.controls=true;vd.autoplay=true;vd.playsInline=true;vd.src=stream(it);
   vd.addEventListener('error',()=>{const [k]=parts(it.s);if(k==='d')el.innerHTML='<iframe allow="autoplay; fullscreen" allowfullscreen src="'+esc(preview(it))+'"></iframe>';},{once:true});
   el.innerHTML='';el.appendChild(vd);const p=vd.play();if(p&&p.catch)p.catch(()=>{});
