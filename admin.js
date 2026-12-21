@@ -1,6 +1,6 @@
 (function(){
 'use strict';
-const {src,driveId,esc,mon,TYPES,sortPosts}=PF;
+const {src,driveId,esc,mon,TYPES,INDUSTRIES,sortPosts}=PF;
 const OWNER='ghanydesigns-dotcom',REPO='ghanydesigns-dotcom.github.io',BRANCH='main';
 const API='https://api.github.com/repos/'+OWNER+'/'+REPO;
 const $=id=>document.getElementById(id);
@@ -73,7 +73,7 @@ $('flt').querySelectorAll('button').forEach(b=>b.onclick=()=>{filter=b.dataset.f
 $('new').onclick=()=>{isNew=true;edit({id:'',title:'',client:'',date:today(),tags:[],status:'draft',items:[]},true);};
 
 // ---------- editor ----------
-function allTags(){const s=new Set(TYPES);posts.forEach(p=>(p.tags||[]).forEach(t=>s.add(t)));return [...s];}
+function allTags(){const s=new Set([...TYPES,...INDUSTRIES,'Motion']);posts.forEach(p=>(p.tags||[]).forEach(t=>s.add(t)));return [...s];}
 function edit(p,fresh){
   isNew=!!fresh;cur=JSON.parse(JSON.stringify(p));
   $('e-title').value=cur.title||'';$('e-client').value=cur.client||'';$('e-date').value=cur.date||today();$('e-text').value=cur.text||'';$('e-feat').checked=!!cur.featured;
