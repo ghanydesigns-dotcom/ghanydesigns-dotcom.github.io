@@ -7,8 +7,10 @@ function parts(s){const i=s.indexOf(':');return [s.slice(0,i),s.slice(i+1)];}
 function src(it,w){const [k,v]=parts(it.s);return k==='d'?th(v,w||1000):k==='b'?BEH+v:v;}
 function big(it){const [k,v]=parts(it.s);return k==='d'?th(v,2000):src(it);}
 function preview(it){const [k,v]=parts(it.s);return k==='d'?'https://drive.google.com/file/d/'+v+'/preview':src(it);}
-// direct video file (for <video>); Drive files must be link-shared
-function stream(it){const [k,v]=parts(it.s);return k==='d'?'https://drive.google.com/uc?export=download&id='+v:v;}
+// direct video file (for <video>). Drive blocks direct playback from other sites, so Drive videos
+// stream through the Drive API, which needs a browser API key (profile.json "driveKey"). Files must be link-shared.
+const cfg={driveKey:''};
+function stream(it){const [k,v]=parts(it.s);if(k!=='d')return v;return cfg.driveKey?'https://www.googleapis.com/drive/v3/files/'+v+'?alt=media&key='+encodeURIComponent(cfg.driveKey):'';}
 function driveId(t){t=(t||'').trim();const m=t.match(/\/d\/([\w-]{20,})/)||t.match(/[?&]id=([\w-]{20,})/)||t.match(/^([\w-]{25,})$/);return m?m[1]:null;}
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -33,5 +35,5 @@ function textToSec(t){const out=[];let cur=null,ent=null;
     L.slice(1).forEach(l=>{l=l.trim();if(l.startsWith('- '))it.b.push(l.slice(2));else if(l&&!it.s)it.s=l;else if(l)it.b.push(l);});
     cur.items.push(it);});
   return out;}
-return {secToText,textToSec,BEH,th,parts,src,big,preview,stream,driveId,esc,mon,TYPES,sortPosts};
+return {cfg,secToText,textToSec,BEH,th,parts,src,big,preview,stream,driveId,esc,mon,TYPES,sortPosts};
 })();
