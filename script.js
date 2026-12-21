@@ -33,7 +33,6 @@ function profile(p){
   if(p.name)$('pname').textContent=p.name;
   if(p.role)$('prole').textContent=p.role;
   if(p.bio)$('pbio').innerHTML=esc(p.bio).replace(/\n/g,'<br>');
-  if(p.handle)document.querySelectorAll('.handle-t').forEach(e=>e.textContent=p.handle);
   if(p.about&&p.about.length)$('pabout').innerHTML=p.about.map(t=>'<p>'+esc(t)+'</p>').join('');
   if(p.sections&&p.sections.length)$('psections').innerHTML=p.sections.map((sec,n)=>{
     const cnt=sec.kind==='work'?sec.entries.length:sec.items.length;
