@@ -1,0 +1,728 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_2" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 11.63 4.86">
+  <defs>
+    <style>
+      .cls-1 {
+        clip-path: url(#clippath-6);
+      }
+
+      .cls-2 {
+        clip-path: url(#clippath-7);
+      }
+
+      .cls-3 {
+        clip-path: url(#clippath-4);
+      }
+
+      .cls-4 {
+        fill: #fff;
+      }
+
+      .cls-5 {
+        clip-path: url(#clippath-1);
+      }
+
+      .cls-6 {
+        clip-path: url(#clippath-5);
+      }
+
+      .cls-7 {
+        clip-path: url(#clippath-3);
+      }
+
+      .cls-8 {
+        clip-path: url(#clippath-2);
+      }
+
+      .cls-9 {
+        clip-path: url(#clippath);
+      }
+    </style>
+    <clipPath id="clippath">
+      <path class="cls-4" d="M6.84.48c-.1.07-.16.11-.17.11.12.05.22.05.32.04.03-.03.05-.05.08-.08.19-.22.31-.21.36-.21-.03-.02-.07-.03-.13-.03C7.19.31,7.03.35,6.84.48"/>
+    </clipPath>
+    <clipPath id="clippath-1">
+      <rect class="cls-4" x="6.73" y=".07" width=".64" height=".82" transform="translate(3.46 6.57) rotate(-63.38)"/>
+    </clipPath>
+    <clipPath id="clippath-2">
+      <path class="cls-4" d="M5.6.1c.1.04.28.11.48.36.1.12.2.2.29.26,0,0,0,0,0,0,0,0,0,0,0,0,.02,0,.14-.02.28-.11-.13-.05-.26-.14-.43-.29-.2-.18-.39-.22-.54-.22C5.65.1,5.63.1,5.6.1"/>
+    </clipPath>
+    <clipPath id="clippath-3">
+      <rect class="cls-4" x="5.77" y="-.14" width=".71" height="1.1" transform="translate(5.13 6.47) rotate(-84.5)"/>
+    </clipPath>
+    <clipPath id="clippath-4">
+      <path class="cls-4" d="M6.37.72s0,0,0,0c.3.18.53,0,.6-.07h0c-.1.01-.21,0-.32-.04C6.51.7,6.38.71,6.37.72"/>
+    </clipPath>
+    <clipPath id="clippath-5">
+      <rect class="cls-4" x="6.43" y=".42" width=".48" height=".67" transform="translate(3.7 6.77) rotate(-70.21)"/>
+    </clipPath>
+    <clipPath id="clippath-6">
+      <path class="cls-4" d="M5.54.09s.04,0,.06.01c.15-.01.38,0,.62.22.32.28.53.36.75.33,0,0,.02-.02.02-.02-.1.01-.2,0-.32-.04-.12-.05-.27-.14-.44-.29-.2-.18-.39-.23-.53-.23C5.64.07,5.58.08,5.54.09"/>
+    </clipPath>
+    <clipPath id="clippath-7">
+      <rect class="cls-4" x="5.54" y=".07" width="1.45" height=".61"/>
+    </clipPath>
+  </defs>
+  <g id="Layer_1-2" data-name="Layer 1">
+    <g>
+      <path class="cls-4" d="M2.93.99c-.53,0-.68.41-.68.69s.15.71.68.71.68-.41.68-.71S3.45.99,2.93.99M2.93,2.17c-.39,0-.45-.36-.45-.49s.06-.48.45-.48.44.36.44.48S3.31,2.17,2.93,2.17"/>
+      <polygon class="cls-4" points="4.23 1.93 3.85 1 3.61 1 4.22 2.39 4.24 2.39 4.86 1 4.61 1 4.23 1.93"/>
+      <polygon class="cls-4" points="5 2.38 5.91 2.38 5.91 2.17 5.23 2.17 5.23 1.8 5.77 1.8 5.77 1.59 5.23 1.59 5.23 1.21 5.91 1.21 5.91 1 5 1 5 2.38"/>
+      <polygon class="cls-4" points="7.02 1.84 6.15 .99 6.14 .99 6.14 2.38 6.37 2.38 6.37 1.54 7.24 2.4 7.26 2.39 7.26 1 7.02 1 7.02 1.84"/>
+      <path class="cls-4" d="M8.03,1h-.52v1.38h.24v-.5h.31c.21,0,.45-.18.45-.44C8.51,1.26,8.4,1,8.03,1M8.05,1.67h-.3v-.46h.29c.19,0,.24.15.24.23C8.28,1.51,8.23,1.67,8.05,1.67"/>
+      <rect class="cls-4" x="8.7" y="1" width=".23" height="1.37"/>
+      <path class="cls-4" d="M9.83,1.19c.14,0,.29.08.37.17l.15-.14c-.13-.15-.29-.24-.52-.24-.52,0-.68.42-.68.7s.16.72.68.72c.23,0,.38-.08.52-.21l-.14-.17c-.09.08-.23.16-.38.16-.38,0-.44-.37-.44-.5S9.45,1.19,9.83,1.19"/>
+      <polygon class="cls-4" points="10.95 1.67 11.58 1.01 11.58 1 11.3 1 10.78 1.55 10.78 1 10.54 1 10.54 2.38 10.78 2.38 10.78 1.78 11.34 2.38 11.62 2.38 11.63 2.37 10.95 1.67"/>
+      <path class="cls-4" d="M2.61.84c.08,0,.14-.06.14-.13s-.06-.14-.14-.14-.13.06-.13.14S2.54.84,2.61.84"/>
+      <path class="cls-4" d="M3.17.84c.08,0,.14-.06.14-.13s-.06-.14-.14-.14-.13.06-.13.14S3.1.84,3.17.84"/>
+      <path class="cls-4" d="M1.65.72l-.53,1.15L.58.72h-.01l-.57,1.65h.08s.18,0,.23-.16l.29-.88.51,1.07h.02l.5-1.07.29.88c.05.17.23.16.23.16h.08l-.56-1.65H1.65Z"/>
+      <g>
+        <path class="cls-4" d="M6.84.48c-.1.07-.16.11-.17.11.12.05.22.05.32.04.03-.03.05-.05.08-.08.19-.22.31-.21.36-.21-.03-.02-.07-.03-.13-.03C7.19.31,7.03.35,6.84.48"/>
+        <g class="cls-9">
+          <g>
+            <rect class="cls-4" x="6.73" y=".07" width=".64" height=".82" transform="translate(3.46 6.57) rotate(-63.38)"/>
+            <g class="cls-5">
+              <polygon class="cls-4" points="7.56 .02 7.55 .01 7.56 .01 7.56 .02"/>
+              <polygon class="cls-4" points="7.56 .02 7.53 .01 7.55 .01 7.56 .02 7.56 .02"/>
+              <polygon class="cls-4" points="7.56 .03 7.51 .01 7.53 .01 7.56 .02 7.56 .03"/>
+              <polygon class="cls-4" points="7.56 .04 7.5 .01 7.51 .01 7.56 .03 7.56 .04"/>
+              <polygon class="cls-4" points="7.56 .05 7.48 .01 7.5 .01 7.56 .04 7.56 .05"/>
+              <polygon class="cls-4" points="7.56 .06 7.46 .01 7.48 .01 7.56 .05 7.56 .06"/>
+              <polygon class="cls-4" points="7.56 .07 7.44 .01 7.46 .01 7.56 .06 7.56 .07"/>
+              <polygon class="cls-4" points="7.56 .08 7.42 .01 7.44 .01 7.56 .07 7.56 .08"/>
+              <polygon class="cls-4" points="7.56 .09 7.41 .01 7.42 .01 7.56 .08 7.56 .09"/>
+              <polygon class="cls-4" points="7.56 .1 7.39 .01 7.41 .01 7.56 .09 7.56 .1"/>
+              <polygon class="cls-4" points="7.56 .11 7.37 .01 7.39 .01 7.56 .1 7.56 .11"/>
+              <polygon class="cls-4" points="7.56 .12 7.35 .01 7.37 .01 7.56 .11 7.56 .12"/>
+              <polygon class="cls-4" points="7.56 .12 7.33 .01 7.35 .01 7.56 .12 7.56 .12"/>
+              <polygon class="cls-4" points="7.56 .13 7.31 .01 7.33 .01 7.56 .12 7.56 .13"/>
+              <polygon class="cls-4" points="7.56 .14 7.3 .01 7.31 .01 7.56 .13 7.56 .14"/>
+              <polygon class="cls-4" points="7.56 .15 7.28 .01 7.3 .01 7.56 .14 7.56 .15"/>
+              <polygon class="cls-4" points="7.56 .16 7.26 .01 7.28 .01 7.56 .15 7.56 .16"/>
+              <polygon class="cls-4" points="7.56 .17 7.24 .01 7.26 .01 7.56 .16 7.56 .17"/>
+              <polygon class="cls-4" points="7.56 .18 7.22 .01 7.24 .01 7.56 .17 7.56 .18"/>
+              <polygon class="cls-4" points="7.56 .19 7.21 .01 7.22 .01 7.56 .18 7.56 .19"/>
+              <polygon class="cls-4" points="7.56 .2 7.19 .01 7.21 .01 7.56 .19 7.56 .2"/>
+              <polygon class="cls-4" points="7.56 .21 7.17 .01 7.19 .01 7.56 .2 7.56 .21"/>
+              <polygon class="cls-4" points="7.56 .22 7.15 .01 7.17 .01 7.56 .21 7.56 .22"/>
+              <polygon class="cls-4" points="7.56 .22 7.13 .01 7.15 .01 7.56 .22 7.56 .22"/>
+              <polygon class="cls-4" points="7.56 .23 7.12 .01 7.13 .01 7.56 .22 7.56 .23"/>
+              <polygon class="cls-4" points="7.56 .24 7.1 .01 7.12 .01 7.56 .23 7.56 .24"/>
+              <polygon class="cls-4" points="7.56 .25 7.08 .01 7.1 .01 7.56 .24 7.56 .25"/>
+              <polygon class="cls-4" points="7.56 .26 7.06 .01 7.08 .01 7.56 .25 7.56 .26"/>
+              <polygon class="cls-4" points="7.56 .27 7.04 .01 7.06 .01 7.56 .26 7.56 .27"/>
+              <polygon class="cls-4" points="7.56 .28 7.02 .01 7.04 .01 7.56 .27 7.56 .28"/>
+              <polygon class="cls-4" points="7.56 .29 7.01 .01 7.02 .01 7.56 .28 7.56 .29"/>
+              <polygon class="cls-4" points="7.56 .3 6.99 .01 7.01 .01 7.56 .29 7.56 .3"/>
+              <polygon class="cls-4" points="7.56 .31 6.97 .01 6.99 .01 7.56 .3 7.56 .31"/>
+              <polygon class="cls-4" points="7.56 .32 6.95 .01 6.97 .01 7.56 .31 7.56 .32"/>
+              <polygon class="cls-4" points="7.56 .33 6.93 .01 6.95 .01 7.56 .32 7.56 .33"/>
+              <polygon class="cls-4" points="7.56 .33 6.92 .01 6.93 .01 7.56 .33 7.56 .33"/>
+              <polygon class="cls-4" points="7.56 .34 6.9 .01 6.92 .01 7.56 .33 7.56 .34"/>
+              <polygon class="cls-4" points="7.56 .35 6.88 .01 6.9 .01 7.56 .34 7.56 .35"/>
+              <polygon class="cls-4" points="7.56 .36 6.86 .01 6.88 .01 7.56 .35 7.56 .36"/>
+              <polygon class="cls-4" points="7.56 .37 6.84 .01 6.86 .01 7.56 .36 7.56 .37"/>
+              <polygon class="cls-4" points="7.56 .38 6.82 .01 6.84 .01 7.56 .37 7.56 .38"/>
+              <polygon class="cls-4" points="7.56 .39 6.81 .01 6.82 .01 7.56 .38 7.56 .39"/>
+              <polygon class="cls-4" points="7.56 .4 6.79 .01 6.81 .01 7.56 .39 7.56 .4"/>
+              <polygon class="cls-4" points="7.56 .41 6.77 .01 6.79 .01 7.56 .4 7.56 .41"/>
+              <polygon class="cls-4" points="7.56 .42 6.75 .01 6.77 .01 7.56 .41 7.56 .42"/>
+              <polygon class="cls-4" points="7.56 .43 6.73 .01 6.75 .01 7.56 .42 7.56 .43"/>
+              <polygon class="cls-4" points="7.56 .43 6.72 .01 6.73 .01 7.56 .43 7.56 .43"/>
+              <polygon class="cls-4" points="7.56 .44 6.7 .01 6.72 .01 7.56 .43 7.56 .44"/>
+              <polygon class="cls-4" points="7.56 .45 6.68 .01 6.7 .01 7.56 .44 7.56 .45"/>
+              <polygon class="cls-4" points="7.56 .46 6.66 .01 6.68 .01 7.56 .45 7.56 .46"/>
+              <polygon class="cls-4" points="7.56 .47 6.64 .01 6.66 .01 7.56 .46 7.56 .47"/>
+              <polygon class="cls-4" points="7.56 .48 6.62 .01 6.64 .01 7.56 .47 7.56 .48"/>
+              <polygon class="cls-4" points="7.56 .49 6.61 .01 6.62 .01 7.56 .48 7.56 .49"/>
+              <polygon class="cls-4" points="7.56 .5 6.59 .01 6.61 .01 7.56 .49 7.56 .5"/>
+              <polygon class="cls-4" points="7.56 .51 6.57 .01 6.59 .01 7.56 .5 7.56 .51"/>
+              <polygon class="cls-4" points="7.56 .52 6.55 .01 6.57 .01 7.56 .51 7.56 .52"/>
+              <polygon class="cls-4" points="7.56 .53 6.54 .01 6.54 .01 6.55 .01 7.56 .52 7.56 .53"/>
+              <polygon class="cls-4" points="7.56 .53 6.54 .02 6.54 .01 7.56 .53 7.56 .53"/>
+              <polygon class="cls-4" points="7.56 .54 6.54 .03 6.54 .02 7.56 .53 7.56 .54"/>
+              <polygon class="cls-4" points="7.56 .55 6.54 .04 6.54 .03 7.56 .54 7.56 .55"/>
+              <polygon class="cls-4" points="7.56 .56 6.54 .05 6.54 .04 7.56 .55 7.56 .56"/>
+              <polygon class="cls-4" points="7.56 .57 6.54 .06 6.54 .05 7.56 .56 7.56 .57"/>
+              <polygon class="cls-4" points="7.56 .58 6.54 .07 6.54 .06 7.56 .57 7.56 .58"/>
+              <polygon class="cls-4" points="7.56 .59 6.54 .08 6.54 .07 7.56 .58 7.56 .59"/>
+              <polygon class="cls-4" points="7.56 .6 6.54 .09 6.54 .08 7.56 .59 7.56 .6"/>
+              <polygon class="cls-4" points="7.56 .61 6.54 .1 6.54 .09 7.56 .6 7.56 .61"/>
+              <polygon class="cls-4" points="7.56 .62 6.54 .1 6.54 .1 7.56 .61 7.56 .62"/>
+              <polygon class="cls-4" points="7.56 .63 6.54 .11 6.54 .1 7.56 .62 7.56 .63"/>
+              <polygon class="cls-4" points="7.56 .63 6.54 .12 6.54 .11 7.56 .63 7.56 .63"/>
+              <polygon class="cls-4" points="7.56 .64 6.54 .13 6.54 .12 7.56 .63 7.56 .64"/>
+              <polygon class="cls-4" points="7.56 .65 6.54 .14 6.54 .13 7.56 .64 7.56 .65"/>
+              <polygon class="cls-4" points="7.56 .66 6.54 .15 6.54 .14 7.56 .65 7.56 .66"/>
+              <polygon class="cls-4" points="7.56 .67 6.54 .16 6.54 .15 7.56 .66 7.56 .67"/>
+              <polygon class="cls-4" points="7.56 .68 6.54 .17 6.54 .16 7.56 .67 7.56 .68"/>
+              <polygon class="cls-4" points="7.56 .69 6.54 .18 6.54 .17 7.56 .68 7.56 .69"/>
+              <polygon class="cls-4" points="7.56 .7 6.54 .19 6.54 .18 7.56 .69 7.56 .7"/>
+              <polygon class="cls-4" points="7.56 .71 6.54 .2 6.54 .19 7.56 .7 7.56 .71"/>
+              <polygon class="cls-4" points="7.56 .72 6.54 .2 6.54 .2 7.56 .71 7.56 .72"/>
+              <polygon class="cls-4" points="7.56 .73 6.54 .21 6.54 .2 7.56 .72 7.56 .73"/>
+              <polygon class="cls-4" points="7.56 .73 6.54 .22 6.54 .21 7.56 .73 7.56 .73"/>
+              <polygon class="cls-4" points="7.56 .74 6.54 .23 6.54 .22 7.56 .73 7.56 .74"/>
+              <polygon class="cls-4" points="7.56 .75 6.54 .24 6.54 .23 7.56 .74 7.56 .75"/>
+              <polygon class="cls-4" points="7.56 .76 6.54 .25 6.54 .24 7.56 .75 7.56 .76"/>
+              <polygon class="cls-4" points="7.56 .77 6.54 .26 6.54 .25 7.56 .76 7.56 .77"/>
+              <polygon class="cls-4" points="7.56 .78 6.54 .27 6.54 .26 7.56 .77 7.56 .78"/>
+              <polygon class="cls-4" points="7.56 .79 6.54 .28 6.54 .27 7.56 .78 7.56 .79"/>
+              <polygon class="cls-4" points="7.56 .8 6.54 .29 6.54 .28 7.56 .79 7.56 .8"/>
+              <polygon class="cls-4" points="7.56 .81 6.54 .3 6.54 .29 7.56 .8 7.56 .81"/>
+              <polygon class="cls-4" points="7.56 .82 6.54 .3 6.54 .3 7.56 .81 7.56 .82"/>
+              <polygon class="cls-4" points="7.56 .83 6.54 .31 6.54 .3 7.56 .82 7.56 .83"/>
+              <polygon class="cls-4" points="7.56 .83 6.54 .32 6.54 .31 7.56 .83 7.56 .83"/>
+              <polygon class="cls-4" points="7.56 .84 6.54 .33 6.54 .32 7.56 .83 7.56 .84"/>
+              <polygon class="cls-4" points="7.56 .85 6.54 .34 6.54 .33 7.56 .84 7.56 .85"/>
+              <polygon class="cls-4" points="7.56 .86 6.54 .35 6.54 .34 7.56 .85 7.56 .86"/>
+              <polygon class="cls-4" points="7.56 .87 6.54 .36 6.54 .35 7.56 .86 7.56 .87"/>
+              <polygon class="cls-4" points="7.56 .88 6.54 .37 6.54 .36 7.56 .87 7.56 .88"/>
+              <polygon class="cls-4" points="7.56 .89 6.54 .38 6.54 .37 7.56 .88 7.56 .89"/>
+              <polygon class="cls-4" points="7.56 .9 6.54 .39 6.54 .38 7.56 .89 7.56 .9"/>
+              <polygon class="cls-4" points="7.56 .91 6.54 .4 6.54 .39 7.56 .9 7.56 .91"/>
+              <polygon class="cls-4" points="7.56 .92 6.54 .4 6.54 .4 7.56 .91 7.56 .92"/>
+              <polygon class="cls-4" points="7.56 .93 6.54 .41 6.54 .4 7.56 .92 7.56 .93"/>
+              <polygon class="cls-4" points="7.56 .94 6.54 .42 6.54 .41 7.56 .93 7.56 .94"/>
+              <polygon class="cls-4" points="7.56 .94 6.54 .43 6.54 .42 7.56 .94 7.56 .94"/>
+              <polygon class="cls-4" points="7.55 .95 6.54 .44 6.54 .43 7.56 .94 7.56 .95 7.55 .95"/>
+              <polygon class="cls-4" points="7.53 .95 6.54 .45 6.54 .44 7.55 .95 7.53 .95"/>
+              <polygon class="cls-4" points="7.51 .95 6.54 .46 6.54 .45 7.53 .95 7.51 .95"/>
+              <polygon class="cls-4" points="7.49 .95 6.54 .47 6.54 .46 7.51 .95 7.49 .95"/>
+              <polygon class="cls-4" points="7.48 .95 6.54 .48 6.54 .47 7.49 .95 7.48 .95"/>
+              <polygon class="cls-4" points="7.46 .95 6.54 .49 6.54 .48 7.48 .95 7.46 .95"/>
+              <polygon class="cls-4" points="7.44 .95 6.54 .5 6.54 .49 7.46 .95 7.44 .95"/>
+              <polygon class="cls-4" points="7.42 .95 6.54 .51 6.54 .5 7.44 .95 7.42 .95"/>
+              <polygon class="cls-4" points="7.4 .95 6.54 .51 6.54 .51 7.42 .95 7.4 .95"/>
+              <polygon class="cls-4" points="7.39 .95 6.54 .52 6.54 .51 7.4 .95 7.39 .95"/>
+              <polygon class="cls-4" points="7.37 .95 6.54 .53 6.54 .52 7.39 .95 7.37 .95"/>
+              <polygon class="cls-4" points="7.35 .95 6.54 .54 6.54 .53 7.37 .95 7.35 .95"/>
+              <polygon class="cls-4" points="7.33 .95 6.54 .55 6.54 .54 7.35 .95 7.33 .95"/>
+              <polygon class="cls-4" points="7.31 .95 6.54 .56 6.54 .55 7.33 .95 7.31 .95"/>
+              <polygon class="cls-4" points="7.3 .95 6.54 .57 6.54 .56 7.31 .95 7.3 .95"/>
+              <polygon class="cls-4" points="7.28 .95 6.54 .58 6.54 .57 7.3 .95 7.28 .95"/>
+              <polygon class="cls-4" points="7.26 .95 6.54 .59 6.54 .58 7.28 .95 7.26 .95"/>
+              <polygon class="cls-4" points="7.24 .95 6.54 .6 6.54 .59 7.26 .95 7.24 .95"/>
+              <polygon class="cls-4" points="7.22 .95 6.54 .61 6.54 .6 7.24 .95 7.22 .95"/>
+              <polygon class="cls-4" points="7.2 .95 6.54 .61 6.54 .61 7.22 .95 7.2 .95"/>
+              <polygon class="cls-4" points="7.19 .95 6.54 .62 6.54 .61 7.2 .95 7.19 .95"/>
+              <polygon class="cls-4" points="7.17 .95 6.54 .63 6.54 .62 7.19 .95 7.17 .95"/>
+              <polygon class="cls-4" points="7.15 .95 6.54 .64 6.54 .63 7.17 .95 7.15 .95"/>
+              <polygon class="cls-4" points="7.13 .95 6.54 .65 6.54 .64 7.15 .95 7.13 .95"/>
+              <polygon class="cls-4" points="7.11 .95 6.54 .66 6.54 .65 7.13 .95 7.11 .95"/>
+              <polygon class="cls-4" points="7.1 .95 6.54 .67 6.54 .66 7.11 .95 7.1 .95"/>
+              <polygon class="cls-4" points="7.08 .95 6.54 .68 6.54 .67 7.1 .95 7.08 .95"/>
+              <polygon class="cls-4" points="7.06 .95 6.54 .69 6.54 .68 7.08 .95 7.06 .95"/>
+              <polygon class="cls-4" points="7.04 .95 6.54 .7 6.54 .69 7.06 .95 7.04 .95"/>
+              <polygon class="cls-4" points="7.02 .95 6.54 .71 6.54 .7 7.04 .95 7.02 .95"/>
+              <polygon class="cls-4" points="7 .95 6.54 .71 6.54 .71 7.02 .95 7 .95"/>
+              <polygon class="cls-4" points="6.99 .95 6.54 .72 6.54 .71 7 .95 6.99 .95"/>
+              <polygon class="cls-4" points="6.97 .95 6.54 .73 6.54 .72 6.99 .95 6.97 .95"/>
+              <polygon class="cls-4" points="6.95 .95 6.54 .74 6.54 .73 6.97 .95 6.95 .95"/>
+              <polygon class="cls-4" points="6.93 .95 6.54 .75 6.54 .74 6.95 .95 6.93 .95"/>
+              <polygon class="cls-4" points="6.91 .95 6.54 .76 6.54 .75 6.93 .95 6.91 .95"/>
+              <polygon class="cls-4" points="6.9 .95 6.54 .77 6.54 .76 6.91 .95 6.9 .95"/>
+              <polygon class="cls-4" points="6.88 .95 6.54 .78 6.54 .77 6.9 .95 6.88 .95"/>
+              <polygon class="cls-4" points="6.86 .95 6.54 .79 6.54 .78 6.88 .95 6.86 .95"/>
+              <polygon class="cls-4" points="6.84 .95 6.54 .8 6.54 .79 6.86 .95 6.84 .95"/>
+              <polygon class="cls-4" points="6.82 .95 6.54 .81 6.54 .8 6.84 .95 6.82 .95"/>
+              <polygon class="cls-4" points="6.8 .95 6.54 .81 6.54 .81 6.82 .95 6.8 .95"/>
+              <polygon class="cls-4" points="6.79 .95 6.54 .82 6.54 .81 6.8 .95 6.79 .95"/>
+              <polygon class="cls-4" points="6.77 .95 6.54 .83 6.54 .82 6.79 .95 6.77 .95"/>
+              <polygon class="cls-4" points="6.75 .95 6.54 .84 6.54 .83 6.77 .95 6.75 .95"/>
+              <polygon class="cls-4" points="6.73 .95 6.54 .85 6.54 .84 6.75 .95 6.73 .95"/>
+              <polygon class="cls-4" points="6.71 .95 6.54 .86 6.54 .85 6.73 .95 6.71 .95"/>
+              <polygon class="cls-4" points="6.7 .95 6.54 .87 6.54 .86 6.71 .95 6.7 .95"/>
+              <polygon class="cls-4" points="6.68 .95 6.54 .88 6.54 .87 6.7 .95 6.68 .95"/>
+              <polygon class="cls-4" points="6.66 .95 6.54 .89 6.54 .88 6.68 .95 6.66 .95"/>
+              <polygon class="cls-4" points="6.64 .95 6.54 .9 6.54 .89 6.66 .95 6.64 .95"/>
+              <polygon class="cls-4" points="6.62 .95 6.54 .91 6.54 .9 6.64 .95 6.62 .95"/>
+              <polygon class="cls-4" points="6.6 .95 6.54 .91 6.54 .91 6.62 .95 6.6 .95"/>
+              <polygon class="cls-4" points="6.54 .91 6.6 .95 6.54 .95 6.54 .91"/>
+            </g>
+          </g>
+        </g>
+      </g>
+      <g>
+        <path class="cls-4" d="M5.6.1c.1.04.28.11.48.36.1.12.2.2.29.26,0,0,0,0,0,0,0,0,0,0,0,0,.02,0,.14-.02.28-.11-.13-.05-.26-.14-.43-.29-.2-.18-.39-.22-.54-.22C5.65.1,5.63.1,5.6.1"/>
+        <g class="cls-8">
+          <g>
+            <rect class="cls-4" x="5.77" y="-.14" width=".71" height="1.1" transform="translate(5.13 6.47) rotate(-84.5)"/>
+            <g class="cls-7">
+              <polygon class="cls-4" points="5.54 .81 5.59 .82 5.54 .82 5.54 .81"/>
+              <polygon class="cls-4" points="5.54 .8 5.66 .82 5.59 .82 5.54 .81 5.54 .8"/>
+              <polygon class="cls-4" points="5.54 .8 5.73 .82 5.66 .82 5.54 .8 5.54 .8"/>
+              <polygon class="cls-4" points="5.54 .79 5.8 .82 5.73 .82 5.54 .8 5.54 .79"/>
+              <polygon class="cls-4" points="5.54 .78 5.87 .82 5.8 .82 5.54 .79 5.54 .78"/>
+              <polygon class="cls-4" points="5.54 .78 5.94 .82 5.87 .82 5.54 .78 5.54 .78"/>
+              <polygon class="cls-4" points="5.54 .77 6.02 .82 5.94 .82 5.54 .78 5.54 .77"/>
+              <polygon class="cls-4" points="5.54 .76 6.09 .82 6.02 .82 5.54 .77 5.54 .76"/>
+              <polygon class="cls-4" points="5.54 .76 6.16 .82 6.09 .82 5.54 .76 5.54 .76"/>
+              <polygon class="cls-4" points="5.54 .75 6.23 .82 6.16 .82 5.54 .76 5.54 .75"/>
+              <polygon class="cls-4" points="5.54 .74 6.3 .82 6.23 .82 5.54 .75 5.54 .74"/>
+              <polygon class="cls-4" points="5.54 .74 6.37 .82 6.3 .82 5.54 .74 5.54 .74"/>
+              <polygon class="cls-4" points="5.54 .73 6.45 .82 6.37 .82 5.54 .74 5.54 .73"/>
+              <polygon class="cls-4" points="5.54 .72 6.52 .82 6.45 .82 5.54 .73 5.54 .72"/>
+              <polygon class="cls-4" points="5.54 .71 6.59 .82 6.52 .82 5.54 .72 5.54 .71"/>
+              <polygon class="cls-4" points="5.54 .71 6.66 .82 6.59 .82 5.54 .71 5.54 .71"/>
+              <polygon class="cls-4" points="5.54 .7 6.71 .81 6.71 .82 6.66 .82 5.54 .71 5.54 .7"/>
+              <rect class="cls-4" x="6.12" y=".17" width="0" height="1.17" transform="translate(4.79 6.78) rotate(-84.5)"/>
+              <rect class="cls-4" x="6.12" y=".16" width="0" height="1.17" transform="translate(4.79 6.77) rotate(-84.5)"/>
+              <rect class="cls-4" x="6.12" y=".15" width="0" height="1.17" transform="translate(4.8 6.77) rotate(-84.5)"/>
+              <rect class="cls-4" x="6.12" y=".15" width="0" height="1.17" transform="translate(4.81 6.76) rotate(-84.5)"/>
+              <rect class="cls-4" x="6.12" y=".14" width="0" height="1.17" transform="translate(4.82 6.75) rotate(-84.5)"/>
+              <rect class="cls-4" x="6.12" y=".13" width="0" height="1.17" transform="translate(4.82 6.75) rotate(-84.5)"/>
+              <rect class="cls-4" x="6.12" y=".13" width="0" height="1.17" transform="translate(4.83 6.74) rotate(-84.5)"/>
+              <rect class="cls-4" x="6.12" y=".12" width="0" height="1.17" transform="translate(4.84 6.73) rotate(-84.5)"/>
+              <rect class="cls-4" x="6.12" y=".11" width="0" height="1.17" transform="translate(4.84 6.73) rotate(-84.5)"/>
+              <rect class="cls-4" x="6.12" y=".11" width="0" height="1.17" transform="translate(4.85 6.72) rotate(-84.5)"/>
+              <rect class="cls-4" x="6.12" y=".1" width="0" height="1.17" transform="translate(4.86 6.72) rotate(-84.5)"/>
+              <rect class="cls-4" x="6.12" y=".09" width="0" height="1.17" transform="translate(4.86 6.71) rotate(-84.5)"/>
+              <rect class="cls-4" x="6.12" y=".09" width="0" height="1.17" transform="translate(4.87 6.7) rotate(-84.5)"/>
+              <rect class="cls-4" x="6.12" y=".08" width="0" height="1.17" transform="translate(4.88 6.7) rotate(-84.5)"/>
+              <rect class="cls-4" x="6.12" y=".07" width="0" height="1.17" transform="translate(4.88 6.69) rotate(-84.5)"/>
+              <rect class="cls-4" x="6.12" y=".07" width="0" height="1.17" transform="translate(4.89 6.68) rotate(-84.5)"/>
+              <rect class="cls-4" x="6.12" y=".06" width="0" height="1.17" transform="translate(4.9 6.68) rotate(-84.5)"/>
+              <rect class="cls-4" x="6.12" y=".05" width="0" height="1.17" transform="translate(4.9 6.67) rotate(-84.5)"/>
+              <rect class="cls-4" x="6.12" y=".04" width="0" height="1.17" transform="translate(4.91 6.67) rotate(-84.5)"/>
+              <rect class="cls-4" x="6.12" y=".04" width="0" height="1.17" transform="translate(4.92 6.66) rotate(-84.5)"/>
+              <rect class="cls-4" x="6.12" y=".03" width="0" height="1.17" transform="translate(4.93 6.65) rotate(-84.5)"/>
+              <rect class="cls-4" x="6.12" y=".02" width="0" height="1.17" transform="translate(4.93 6.65) rotate(-84.5)"/>
+              <rect class="cls-4" x="6.12" y=".02" width="0" height="1.17" transform="translate(4.94 6.64) rotate(-84.5)"/>
+              <rect class="cls-4" x="6.12" y=".01" width="0" height="1.17" transform="translate(4.95 6.64) rotate(-84.5)"/>
+              <rect class="cls-4" x="6.12" y="0" width="0" height="1.17" transform="translate(4.95 6.63) rotate(-84.5)"/>
+              <rect class="cls-4" x="6.12" y="0" width="0" height="1.17" transform="translate(4.96 6.62) rotate(-84.5)"/>
+              <rect class="cls-4" x="6.12" y="-.01" width="0" height="1.17" transform="translate(4.97 6.62) rotate(-84.5)"/>
+              <rect class="cls-4" x="6.12" y="-.02" width="0" height="1.17" transform="translate(4.97 6.61) rotate(-84.5)"/>
+              <rect class="cls-4" x="6.12" y="-.02" width="0" height="1.17" transform="translate(4.98 6.6) rotate(-84.5)"/>
+              <rect class="cls-4" x="6.12" y="-.03" width="0" height="1.17" transform="translate(4.99 6.6) rotate(-84.5)"/>
+              <rect class="cls-4" x="6.12" y="-.04" width="0" height="1.17" transform="translate(4.99 6.59) rotate(-84.5)"/>
+              <rect class="cls-4" x="6.12" y="-.05" width="0" height="1.17" transform="translate(5 6.59) rotate(-84.5)"/>
+              <rect class="cls-4" x="6.12" y="-.05" width="0" height="1.17" transform="translate(5.01 6.58) rotate(-84.5)"/>
+              <rect class="cls-4" x="6.12" y="-.06" width="0" height="1.17" transform="translate(5.01 6.57) rotate(-84.5)"/>
+              <rect class="cls-4" x="6.12" y="-.07" width="0" height="1.17" transform="translate(5.02 6.57) rotate(-84.5)"/>
+              <rect class="cls-4" x="6.12" y="-.07" width="0" height="1.17" transform="translate(5.03 6.56) rotate(-84.5)"/>
+              <rect class="cls-4" x="6.12" y="-.08" width="0" height="1.17" transform="translate(5.03 6.55) rotate(-84.5)"/>
+              <rect class="cls-4" x="6.12" y="-.09" width="0" height="1.17" transform="translate(5.04 6.55) rotate(-84.5)"/>
+              <rect class="cls-4" x="6.12" y="-.09" width="0" height="1.17" transform="translate(5.05 6.54) rotate(-84.5)"/>
+              <rect class="cls-4" x="6.12" y="-.1" width="0" height="1.17" transform="translate(5.06 6.54) rotate(-84.5)"/>
+              <rect class="cls-4" x="6.12" y="-.11" width="0" height="1.17" transform="translate(5.06 6.53) rotate(-84.5)"/>
+              <rect class="cls-4" x="6.12" y="-.11" width="0" height="1.17" transform="translate(5.07 6.52) rotate(-84.5)"/>
+              <rect class="cls-4" x="6.12" y="-.12" width="0" height="1.17" transform="translate(5.08 6.52) rotate(-84.5)"/>
+              <rect class="cls-4" x="6.12" y="-.13" width="0" height="1.17" transform="translate(5.08 6.51) rotate(-84.5)"/>
+              <rect class="cls-4" x="6.12" y="-.13" width="0" height="1.17" transform="translate(5.09 6.5) rotate(-84.5)"/>
+              <rect class="cls-4" x="6.12" y="-.14" width="0" height="1.17" transform="translate(5.1 6.5) rotate(-84.5)"/>
+              <rect class="cls-4" x="6.12" y="-.15" width="0" height="1.17" transform="translate(5.1 6.49) rotate(-84.5)"/>
+              <rect class="cls-4" x="6.12" y="-.16" width="0" height="1.17" transform="translate(5.11 6.49) rotate(-84.5)"/>
+              <rect class="cls-4" x="6.12" y="-.16" width="0" height="1.17" transform="translate(5.12 6.48) rotate(-84.5)"/>
+              <rect class="cls-4" x="6.12" y="-.17" width="0" height="1.17" transform="translate(5.12 6.47) rotate(-84.5)"/>
+              <rect class="cls-4" x="6.12" y="-.18" width="0" height="1.17" transform="translate(5.13 6.47) rotate(-84.5)"/>
+              <rect class="cls-4" x="6.12" y="-.18" width="0" height="1.17" transform="translate(5.14 6.46) rotate(-84.5)"/>
+              <rect class="cls-4" x="6.12" y="-.19" width="0" height="1.17" transform="translate(5.14 6.45) rotate(-84.5)"/>
+              <rect class="cls-4" x="6.12" y="-.2" width="0" height="1.17" transform="translate(5.15 6.45) rotate(-84.5)"/>
+              <rect class="cls-4" x="6.12" y="-.2" width="0" height="1.17" transform="translate(5.16 6.44) rotate(-84.5)"/>
+              <rect class="cls-4" x="6.12" y="-.21" width="0" height="1.17" transform="translate(5.17 6.44) rotate(-84.5)"/>
+              <rect class="cls-4" x="6.12" y="-.22" width="0" height="1.17" transform="translate(5.17 6.43) rotate(-84.5)"/>
+              <rect class="cls-4" x="6.12" y="-.22" width="0" height="1.17" transform="translate(5.18 6.42) rotate(-84.5)"/>
+              <rect class="cls-4" x="6.12" y="-.23" width="0" height="1.17" transform="translate(5.19 6.42) rotate(-84.5)"/>
+              <rect class="cls-4" x="6.12" y="-.24" width="0" height="1.17" transform="translate(5.19 6.41) rotate(-84.5)"/>
+              <rect class="cls-4" x="6.12" y="-.24" width="0" height="1.17" transform="translate(5.2 6.4) rotate(-84.5)"/>
+              <rect class="cls-4" x="6.12" y="-.25" width="0" height="1.17" transform="translate(5.21 6.4) rotate(-84.5)"/>
+              <rect class="cls-4" x="6.12" y="-.26" width="0" height="1.17" transform="translate(5.21 6.39) rotate(-84.5)"/>
+              <rect class="cls-4" x="6.12" y="-.27" width="0" height="1.17" transform="translate(5.22 6.39) rotate(-84.5)"/>
+              <rect class="cls-4" x="6.12" y="-.27" width="0" height="1.17" transform="translate(5.23 6.38) rotate(-84.5)"/>
+              <rect class="cls-4" x="6.12" y="-.28" width="0" height="1.17" transform="translate(5.23 6.37) rotate(-84.5)"/>
+              <rect class="cls-4" x="6.12" y="-.29" width="0" height="1.17" transform="translate(5.24 6.37) rotate(-84.5)"/>
+              <rect class="cls-4" x="6.12" y="-.29" width="0" height="1.17" transform="translate(5.25 6.36) rotate(-84.5)"/>
+              <rect class="cls-4" x="6.12" y="-.3" width="0" height="1.17" transform="translate(5.25 6.35) rotate(-84.5)"/>
+              <rect class="cls-4" x="6.12" y="-.31" width="0" height="1.17" transform="translate(5.26 6.35) rotate(-84.5)"/>
+              <rect class="cls-4" x="6.12" y="-.31" width="0" height="1.17" transform="translate(5.27 6.34) rotate(-84.5)"/>
+              <rect class="cls-4" x="6.12" y="-.32" width="0" height="1.17" transform="translate(5.27 6.34) rotate(-84.5)"/>
+              <rect class="cls-4" x="6.12" y="-.33" width="0" height="1.17" transform="translate(5.28 6.33) rotate(-84.5)"/>
+              <rect class="cls-4" x="6.12" y="-.33" width="0" height="1.17" transform="translate(5.29 6.32) rotate(-84.5)"/>
+              <rect class="cls-4" x="6.12" y="-.34" width="0" height="1.17" transform="translate(5.3 6.32) rotate(-84.5)"/>
+              <rect class="cls-4" x="6.12" y="-.35" width="0" height="1.17" transform="translate(5.3 6.31) rotate(-84.5)"/>
+              <rect class="cls-4" x="6.12" y="-.36" width="0" height="1.17" transform="translate(5.31 6.3) rotate(-84.5)"/>
+              <rect class="cls-4" x="6.12" y="-.36" width="0" height="1.17" transform="translate(5.32 6.3) rotate(-84.5)"/>
+              <rect class="cls-4" x="6.12" y="-.37" width="0" height="1.17" transform="translate(5.32 6.29) rotate(-84.5)"/>
+              <rect class="cls-4" x="6.12" y="-.38" width="0" height="1.17" transform="translate(5.33 6.29) rotate(-84.5)"/>
+              <rect class="cls-4" x="6.12" y="-.38" width="0" height="1.17" transform="translate(5.34 6.28) rotate(-84.5)"/>
+              <rect class="cls-4" x="6.12" y="-.39" width="0" height="1.17" transform="translate(5.34 6.27) rotate(-84.5)"/>
+              <rect class="cls-4" x="6.12" y="-.4" width="0" height="1.17" transform="translate(5.35 6.27) rotate(-84.5)"/>
+              <rect class="cls-4" x="6.12" y="-.4" width="0" height="1.17" transform="translate(5.36 6.26) rotate(-84.5)"/>
+              <rect class="cls-4" x="6.12" y="-.41" width="0" height="1.17" transform="translate(5.36 6.26) rotate(-84.5)"/>
+              <rect class="cls-4" x="6.12" y="-.42" width="0" height="1.17" transform="translate(5.37 6.25) rotate(-84.5)"/>
+              <rect class="cls-4" x="6.12" y="-.42" width="0" height="1.17" transform="translate(5.38 6.24) rotate(-84.5)"/>
+              <rect class="cls-4" x="6.12" y="-.43" width="0" height="1.17" transform="translate(5.38 6.24) rotate(-84.5)"/>
+              <rect class="cls-4" x="6.12" y="-.44" width="0" height="1.17" transform="translate(5.39 6.23) rotate(-84.5)"/>
+              <rect class="cls-4" x="6.12" y="-.44" width="0" height="1.17" transform="translate(5.4 6.22) rotate(-84.5)"/>
+              <rect class="cls-4" x="6.12" y="-.45" width="0" height="1.17" transform="translate(5.41 6.22) rotate(-84.5)"/>
+              <rect class="cls-4" x="6.12" y="-.46" width="0" height="1.17" transform="translate(5.41 6.21) rotate(-84.5)"/>
+              <rect class="cls-4" x="6.12" y="-.47" width="0" height="1.17" transform="translate(5.42 6.21) rotate(-84.5)"/>
+              <rect class="cls-4" x="6.12" y="-.47" width="0" height="1.17" transform="translate(5.43 6.2) rotate(-84.5)"/>
+              <rect class="cls-4" x="6.12" y="-.48" width="0" height="1.17" transform="translate(5.43 6.19) rotate(-84.5)"/>
+              <rect class="cls-4" x="6.12" y="-.49" width="0" height="1.17" transform="translate(5.44 6.19) rotate(-84.5)"/>
+              <rect class="cls-4" x="6.12" y="-.49" width="0" height="1.17" transform="translate(5.45 6.18) rotate(-84.5)"/>
+              <rect class="cls-4" x="6.12" y="-.5" width="0" height="1.17" transform="translate(5.45 6.17) rotate(-84.5)"/>
+              <rect class="cls-4" x="6.12" y="-.51" width="0" height="1.17" transform="translate(5.46 6.17) rotate(-84.5)"/>
+              <rect class="cls-4" x="6.12" y="-.51" width="0" height="1.17" transform="translate(5.47 6.16) rotate(-84.5)"/>
+              <rect class="cls-4" x="6.12" y="-.52" width="0" height="1.17" transform="translate(5.47 6.16) rotate(-84.5)"/>
+              <polygon class="cls-4" points="5.56 0 6.71 .11 6.71 .12 5.54 0 5.54 0 5.56 0"/>
+              <polygon class="cls-4" points="5.63 0 6.71 .1 6.71 .11 5.56 0 5.63 0"/>
+              <polygon class="cls-4" points="5.71 0 6.71 .1 6.71 .1 5.63 0 5.71 0"/>
+              <polygon class="cls-4" points="5.78 0 6.71 .09 6.71 .1 5.71 0 5.78 0"/>
+              <polygon class="cls-4" points="5.85 0 6.71 .08 6.71 .09 5.78 0 5.85 0"/>
+              <polygon class="cls-4" points="5.92 0 6.71 .08 6.71 .08 5.85 0 5.92 0"/>
+              <polygon class="cls-4" points="5.99 0 6.71 .07 6.71 .08 5.92 0 5.99 0"/>
+              <polygon class="cls-4" points="6.06 0 6.71 .06 6.71 .07 5.99 0 6.06 0"/>
+              <polygon class="cls-4" points="6.13 0 6.71 .06 6.71 .06 6.06 0 6.13 0"/>
+              <polygon class="cls-4" points="6.21 0 6.71 .05 6.71 .06 6.13 0 6.21 0"/>
+              <polygon class="cls-4" points="6.28 0 6.71 .04 6.71 .05 6.21 0 6.28 0"/>
+              <polygon class="cls-4" points="6.35 0 6.71 .03 6.71 .04 6.28 0 6.35 0"/>
+              <polygon class="cls-4" points="6.42 0 6.71 .03 6.71 .03 6.35 0 6.42 0"/>
+              <polygon class="cls-4" points="6.49 0 6.71 .02 6.71 .03 6.42 0 6.49 0"/>
+              <polygon class="cls-4" points="6.56 0 6.71 .01 6.71 .02 6.49 0 6.56 0"/>
+              <polygon class="cls-4" points="6.64 0 6.71 0 6.71 .01 6.56 0 6.64 0"/>
+              <polygon class="cls-4" points="6.71 0 6.71 0 6.71 0 6.64 0 6.71 0"/>
+              <polygon class="cls-4" points="6.71 0 6.71 0 6.71 0 6.71 0"/>
+            </g>
+          </g>
+        </g>
+      </g>
+      <g>
+        <path class="cls-4" d="M6.37.72s0,0,0,0c.3.18.53,0,.6-.07h0c-.1.01-.21,0-.32-.04C6.51.7,6.38.71,6.37.72"/>
+        <g class="cls-3">
+          <g>
+            <rect class="cls-4" x="6.43" y=".42" width=".48" height=".67" transform="translate(3.7 6.77) rotate(-70.21)"/>
+            <g class="cls-6">
+              <polygon class="cls-4" points="6.28 .41 6.27 .42 6.27 .41 6.28 .41"/>
+              <polygon class="cls-4" points="6.28 .41 6.27 .44 6.27 .42 6.28 .41 6.28 .41"/>
+              <polygon class="cls-4" points="6.29 .41 6.27 .46 6.27 .44 6.28 .41 6.29 .41"/>
+              <polygon class="cls-4" points="6.3 .41 6.27 .47 6.27 .46 6.29 .41 6.3 .41"/>
+              <polygon class="cls-4" points="6.3 .41 6.27 .49 6.27 .47 6.3 .41 6.3 .41"/>
+              <polygon class="cls-4" points="6.31 .41 6.27 .51 6.27 .49 6.3 .41 6.31 .41"/>
+              <polygon class="cls-4" points="6.32 .41 6.27 .53 6.27 .51 6.31 .41 6.32 .41"/>
+              <polygon class="cls-4" points="6.32 .41 6.27 .55 6.27 .53 6.32 .41 6.32 .41"/>
+              <polygon class="cls-4" points="6.33 .41 6.27 .56 6.27 .55 6.32 .41 6.33 .41"/>
+              <polygon class="cls-4" points="6.34 .41 6.27 .58 6.27 .56 6.33 .41 6.34 .41"/>
+              <polygon class="cls-4" points="6.34 .41 6.27 .6 6.27 .58 6.34 .41 6.34 .41"/>
+              <polygon class="cls-4" points="6.35 .41 6.27 .62 6.27 .6 6.34 .41 6.35 .41"/>
+              <polygon class="cls-4" points="6.35 .41 6.27 .64 6.27 .62 6.35 .41 6.35 .41"/>
+              <polygon class="cls-4" points="6.36 .41 6.27 .66 6.27 .64 6.35 .41 6.36 .41"/>
+              <polygon class="cls-4" points="6.37 .41 6.27 .67 6.27 .66 6.36 .41 6.37 .41"/>
+              <polygon class="cls-4" points="6.37 .41 6.27 .69 6.27 .67 6.37 .41 6.37 .41"/>
+              <polygon class="cls-4" points="6.38 .41 6.27 .71 6.27 .69 6.37 .41 6.38 .41"/>
+              <polygon class="cls-4" points="6.39 .41 6.27 .73 6.27 .71 6.38 .41 6.39 .41"/>
+              <polygon class="cls-4" points="6.39 .41 6.27 .75 6.27 .73 6.39 .41 6.39 .41"/>
+              <polygon class="cls-4" points="6.4 .41 6.27 .77 6.27 .75 6.39 .41 6.4 .41"/>
+              <polygon class="cls-4" points="6.41 .41 6.27 .78 6.27 .77 6.4 .41 6.41 .41"/>
+              <polygon class="cls-4" points="6.41 .41 6.27 .8 6.27 .78 6.41 .41 6.41 .41"/>
+              <polygon class="cls-4" points="6.42 .41 6.27 .82 6.27 .8 6.41 .41 6.42 .41"/>
+              <polygon class="cls-4" points="6.43 .41 6.27 .84 6.27 .82 6.42 .41 6.43 .41"/>
+              <polygon class="cls-4" points="6.43 .41 6.27 .86 6.27 .84 6.43 .41 6.43 .41"/>
+              <polygon class="cls-4" points="6.44 .41 6.27 .87 6.27 .86 6.43 .41 6.44 .41"/>
+              <polygon class="cls-4" points="6.45 .41 6.27 .89 6.27 .87 6.44 .41 6.45 .41"/>
+              <polygon class="cls-4" points="6.45 .41 6.27 .91 6.27 .89 6.45 .41 6.45 .41"/>
+              <polygon class="cls-4" points="6.46 .41 6.27 .93 6.27 .91 6.45 .41 6.46 .41"/>
+              <polygon class="cls-4" points="6.47 .41 6.27 .95 6.27 .93 6.46 .41 6.47 .41"/>
+              <polygon class="cls-4" points="6.47 .41 6.27 .97 6.27 .95 6.47 .41 6.47 .41"/>
+              <polygon class="cls-4" points="6.48 .41 6.27 .98 6.27 .97 6.47 .41 6.48 .41"/>
+              <polygon class="cls-4" points="6.49 .41 6.27 1 6.27 .98 6.48 .41 6.49 .41"/>
+              <polygon class="cls-4" points="6.49 .41 6.27 1.02 6.27 1 6.49 .41 6.49 .41"/>
+              <polygon class="cls-4" points="6.5 .41 6.27 1.04 6.27 1.02 6.49 .41 6.5 .41"/>
+              <polygon class="cls-4" points="6.51 .41 6.27 1.06 6.27 1.04 6.5 .41 6.51 .41"/>
+              <polygon class="cls-4" points="6.51 .41 6.27 1.08 6.27 1.06 6.51 .41 6.51 .41"/>
+              <polygon class="cls-4" points="6.52 .41 6.28 1.09 6.27 1.09 6.27 1.08 6.51 .41 6.52 .41"/>
+              <rect class="cls-4" x="6.04" y=".75" width=".72" height="0" transform="translate(3.53 6.52) rotate(-70.21)"/>
+              <rect class="cls-4" x="6.05" y=".75" width=".72" height="0" transform="translate(3.53 6.53) rotate(-70.21)"/>
+              <rect class="cls-4" x="6.05" y=".75" width=".72" height="0" transform="translate(3.53 6.53) rotate(-70.21)"/>
+              <rect class="cls-4" x="6.06" y=".75" width=".72" height="0" transform="translate(3.54 6.54) rotate(-70.21)"/>
+              <rect class="cls-4" x="6.07" y=".75" width=".72" height="0" transform="translate(3.54 6.54) rotate(-70.21)"/>
+              <rect class="cls-4" x="6.07" y=".75" width=".72" height="0" transform="translate(3.55 6.55) rotate(-70.21)"/>
+              <rect class="cls-4" x="6.08" y=".75" width=".72" height="0" transform="translate(3.55 6.56) rotate(-70.21)"/>
+              <rect class="cls-4" x="6.09" y=".75" width=".72" height="0" transform="translate(3.56 6.56) rotate(-70.21)"/>
+              <rect class="cls-4" x="6.09" y=".75" width=".72" height="0" transform="translate(3.56 6.57) rotate(-70.21)"/>
+              <rect class="cls-4" x="6.1" y=".75" width=".72" height="0" transform="translate(3.57 6.57) rotate(-70.21)"/>
+              <rect class="cls-4" x="6.11" y=".75" width=".72" height="0" transform="translate(3.57 6.58) rotate(-70.21)"/>
+              <rect class="cls-4" x="6.11" y=".75" width=".72" height="0" transform="translate(3.57 6.59) rotate(-70.21)"/>
+              <rect class="cls-4" x="6.12" y=".75" width=".72" height="0" transform="translate(3.58 6.59) rotate(-70.21)"/>
+              <rect class="cls-4" x="6.13" y=".75" width=".72" height="0" transform="translate(3.58 6.6) rotate(-70.21)"/>
+              <rect class="cls-4" x="6.13" y=".75" width=".72" height="0" transform="translate(3.59 6.61) rotate(-70.21)"/>
+              <rect class="cls-4" x="6.14" y=".75" width=".72" height="0" transform="translate(3.59 6.61) rotate(-70.21)"/>
+              <rect class="cls-4" x="6.15" y=".75" width=".72" height="0" transform="translate(3.6 6.62) rotate(-70.21)"/>
+              <rect class="cls-4" x="6.15" y=".75" width=".72" height="0" transform="translate(3.6 6.62) rotate(-70.21)"/>
+              <rect class="cls-4" x="6.16" y=".75" width=".72" height="0" transform="translate(3.6 6.63) rotate(-70.21)"/>
+              <rect class="cls-4" x="6.17" y=".75" width=".72" height="0" transform="translate(3.61 6.64) rotate(-70.21)"/>
+              <rect class="cls-4" x="6.17" y=".75" width=".72" height="0" transform="translate(3.61 6.64) rotate(-70.21)"/>
+              <rect class="cls-4" x="6.18" y=".75" width=".72" height="0" transform="translate(3.62 6.65) rotate(-70.21)"/>
+              <rect class="cls-4" x="6.18" y=".75" width=".72" height="0" transform="translate(3.62 6.66) rotate(-70.21)"/>
+              <rect class="cls-4" x="6.19" y=".75" width=".72" height="0" transform="translate(3.63 6.66) rotate(-70.21)"/>
+              <rect class="cls-4" x="6.2" y=".75" width=".72" height="0" transform="translate(3.63 6.67) rotate(-70.21)"/>
+              <rect class="cls-4" x="6.2" y=".75" width=".72" height="0" transform="translate(3.63 6.67) rotate(-70.21)"/>
+              <rect class="cls-4" x="6.21" y=".75" width=".72" height="0" transform="translate(3.64 6.68) rotate(-70.21)"/>
+              <rect class="cls-4" x="6.22" y=".75" width=".72" height="0" transform="translate(3.64 6.69) rotate(-70.21)"/>
+              <rect class="cls-4" x="6.22" y=".75" width=".72" height="0" transform="translate(3.65 6.69) rotate(-70.21)"/>
+              <rect class="cls-4" x="6.23" y=".75" width=".72" height="0" transform="translate(3.65 6.7) rotate(-70.21)"/>
+              <rect class="cls-4" x="6.24" y=".75" width=".72" height="0" transform="translate(3.66 6.7) rotate(-70.21)"/>
+              <rect class="cls-4" x="6.24" y=".75" width=".72" height="0" transform="translate(3.66 6.71) rotate(-70.21)"/>
+              <rect class="cls-4" x="6.25" y=".75" width=".72" height="0" transform="translate(3.67 6.72) rotate(-70.21)"/>
+              <rect class="cls-4" x="6.26" y=".75" width=".72" height="0" transform="translate(3.67 6.72) rotate(-70.21)"/>
+              <rect class="cls-4" x="6.26" y=".75" width=".72" height="0" transform="translate(3.67 6.73) rotate(-70.21)"/>
+              <rect class="cls-4" x="6.27" y=".75" width=".72" height="0" transform="translate(3.68 6.74) rotate(-70.21)"/>
+              <rect class="cls-4" x="6.28" y=".75" width=".72" height="0" transform="translate(3.68 6.74) rotate(-70.21)"/>
+              <rect class="cls-4" x="6.28" y=".75" width=".72" height="0" transform="translate(3.69 6.75) rotate(-70.21)"/>
+              <rect class="cls-4" x="6.29" y=".75" width=".72" height="0" transform="translate(3.69 6.75) rotate(-70.21)"/>
+              <rect class="cls-4" x="6.3" y=".75" width=".72" height="0" transform="translate(3.7 6.76) rotate(-70.21)"/>
+              <rect class="cls-4" x="6.3" y=".75" width=".72" height="0" transform="translate(3.7 6.77) rotate(-70.21)"/>
+              <rect class="cls-4" x="6.31" y=".75" width=".72" height="0" transform="translate(3.7 6.77) rotate(-70.21)"/>
+              <rect class="cls-4" x="6.32" y=".75" width=".72" height="0" transform="translate(3.71 6.78) rotate(-70.21)"/>
+              <rect class="cls-4" x="6.32" y=".75" width=".72" height="0" transform="translate(3.71 6.78) rotate(-70.21)"/>
+              <rect class="cls-4" x="6.33" y=".75" width=".72" height="0" transform="translate(3.72 6.79) rotate(-70.21)"/>
+              <rect class="cls-4" x="6.34" y=".75" width=".72" height="0" transform="translate(3.72 6.8) rotate(-70.21)"/>
+              <rect class="cls-4" x="6.34" y=".75" width=".72" height="0" transform="translate(3.73 6.8) rotate(-70.21)"/>
+              <rect class="cls-4" x="6.35" y=".75" width=".72" height="0" transform="translate(3.73 6.81) rotate(-70.21)"/>
+              <rect class="cls-4" x="6.36" y=".75" width=".72" height="0" transform="translate(3.73 6.82) rotate(-70.21)"/>
+              <rect class="cls-4" x="6.36" y=".75" width=".72" height="0" transform="translate(3.74 6.82) rotate(-70.21)"/>
+              <rect class="cls-4" x="6.37" y=".75" width=".72" height="0" transform="translate(3.74 6.83) rotate(-70.21)"/>
+              <rect class="cls-4" x="6.38" y=".75" width=".72" height="0" transform="translate(3.75 6.83) rotate(-70.21)"/>
+              <rect class="cls-4" x="6.38" y=".75" width=".72" height="0" transform="translate(3.75 6.84) rotate(-70.21)"/>
+              <rect class="cls-4" x="6.39" y=".75" width=".72" height="0" transform="translate(3.76 6.85) rotate(-70.21)"/>
+              <rect class="cls-4" x="6.39" y=".75" width=".72" height="0" transform="translate(3.76 6.85) rotate(-70.21)"/>
+              <rect class="cls-4" x="6.4" y=".75" width=".72" height="0" transform="translate(3.76 6.86) rotate(-70.21)"/>
+              <rect class="cls-4" x="6.41" y=".75" width=".72" height="0" transform="translate(3.77 6.87) rotate(-70.21)"/>
+              <rect class="cls-4" x="6.41" y=".75" width=".72" height="0" transform="translate(3.77 6.87) rotate(-70.21)"/>
+              <rect class="cls-4" x="6.42" y=".75" width=".72" height="0" transform="translate(3.78 6.88) rotate(-70.21)"/>
+              <rect class="cls-4" x="6.43" y=".75" width=".72" height="0" transform="translate(3.78 6.88) rotate(-70.21)"/>
+              <rect class="cls-4" x="6.43" y=".75" width=".72" height="0" transform="translate(3.79 6.89) rotate(-70.21)"/>
+              <rect class="cls-4" x="6.44" y=".75" width=".72" height="0" transform="translate(3.79 6.9) rotate(-70.21)"/>
+              <rect class="cls-4" x="6.45" y=".75" width=".72" height="0" transform="translate(3.8 6.9) rotate(-70.21)"/>
+              <rect class="cls-4" x="6.45" y=".75" width=".72" height="0" transform="translate(3.8 6.91) rotate(-70.21)"/>
+              <rect class="cls-4" x="6.46" y=".75" width=".72" height="0" transform="translate(3.8 6.91) rotate(-70.21)"/>
+              <rect class="cls-4" x="6.47" y=".75" width=".72" height="0" transform="translate(3.81 6.92) rotate(-70.21)"/>
+              <rect class="cls-4" x="6.47" y=".75" width=".72" height="0" transform="translate(3.81 6.93) rotate(-70.21)"/>
+              <rect class="cls-4" x="6.48" y=".75" width=".72" height="0" transform="translate(3.82 6.93) rotate(-70.21)"/>
+              <rect class="cls-4" x="6.49" y=".75" width=".72" height="0" transform="translate(3.82 6.94) rotate(-70.21)"/>
+              <rect class="cls-4" x="6.49" y=".75" width=".72" height="0" transform="translate(3.83 6.95) rotate(-70.21)"/>
+              <rect class="cls-4" x="6.5" y=".75" width=".72" height="0" transform="translate(3.83 6.95) rotate(-70.21)"/>
+              <rect class="cls-4" x="6.51" y=".75" width=".72" height="0" transform="translate(3.83 6.96) rotate(-70.21)"/>
+              <rect class="cls-4" x="6.51" y=".75" width=".72" height="0" transform="translate(3.84 6.96) rotate(-70.21)"/>
+              <rect class="cls-4" x="6.52" y=".75" width=".72" height="0" transform="translate(3.84 6.97) rotate(-70.21)"/>
+              <rect class="cls-4" x="6.53" y=".75" width=".72" height="0" transform="translate(3.85 6.98) rotate(-70.21)"/>
+              <rect class="cls-4" x="6.53" y=".75" width=".72" height="0" transform="translate(3.85 6.98) rotate(-70.21)"/>
+              <rect class="cls-4" x="6.54" y=".75" width=".72" height="0" transform="translate(3.86 6.99) rotate(-70.21)"/>
+              <rect class="cls-4" x="6.55" y=".75" width=".72" height="0" transform="translate(3.86 6.99) rotate(-70.21)"/>
+              <rect class="cls-4" x="6.55" y=".75" width=".72" height="0" transform="translate(3.86 7) rotate(-70.21)"/>
+              <rect class="cls-4" x="6.56" y=".75" width=".72" height="0" transform="translate(3.87 7.01) rotate(-70.21)"/>
+              <rect class="cls-4" x="6.57" y=".75" width=".72" height="0" transform="translate(3.87 7.01) rotate(-70.21)"/>
+              <rect class="cls-4" x="6.57" y=".75" width=".72" height="0" transform="translate(3.88 7.02) rotate(-70.21)"/>
+              <rect class="cls-4" x="6.58" y=".75" width=".72" height="0" transform="translate(3.88 7.03) rotate(-70.21)"/>
+              <polygon class="cls-4" points="7.07 .42 6.83 1.09 6.82 1.09 7.06 .41 7.07 .41 7.07 .42"/>
+              <polygon class="cls-4" points="7.07 .44 6.83 1.09 6.83 1.09 7.07 .42 7.07 .44"/>
+              <polygon class="cls-4" points="7.07 .46 6.84 1.09 6.83 1.09 7.07 .44 7.07 .46"/>
+              <polygon class="cls-4" points="7.07 .48 6.85 1.09 6.84 1.09 7.07 .46 7.07 .48"/>
+              <polygon class="cls-4" points="7.07 .5 6.85 1.09 6.85 1.09 7.07 .48 7.07 .5"/>
+              <polygon class="cls-4" points="7.07 .51 6.86 1.09 6.85 1.09 7.07 .5 7.07 .51"/>
+              <polygon class="cls-4" points="7.07 .53 6.87 1.09 6.86 1.09 7.07 .51 7.07 .53"/>
+              <polygon class="cls-4" points="7.07 .55 6.87 1.09 6.87 1.09 7.07 .53 7.07 .55"/>
+              <polygon class="cls-4" points="7.07 .57 6.88 1.09 6.87 1.09 7.07 .55 7.07 .57"/>
+              <polygon class="cls-4" points="7.07 .59 6.89 1.09 6.88 1.09 7.07 .57 7.07 .59"/>
+              <polygon class="cls-4" points="7.07 .61 6.89 1.09 6.89 1.09 7.07 .59 7.07 .61"/>
+              <polygon class="cls-4" points="7.07 .62 6.9 1.09 6.89 1.09 7.07 .61 7.07 .62"/>
+              <polygon class="cls-4" points="7.07 .64 6.91 1.09 6.9 1.09 7.07 .62 7.07 .64"/>
+              <polygon class="cls-4" points="7.07 .66 6.91 1.09 6.91 1.09 7.07 .64 7.07 .66"/>
+              <polygon class="cls-4" points="7.07 .68 6.92 1.09 6.91 1.09 7.07 .66 7.07 .68"/>
+              <polygon class="cls-4" points="7.07 .7 6.92 1.09 6.92 1.09 7.07 .68 7.07 .7"/>
+              <polygon class="cls-4" points="7.07 .72 6.93 1.09 6.92 1.09 7.07 .7 7.07 .72"/>
+              <polygon class="cls-4" points="6.93 1.09 7.07 .72 7.07 1.09 6.93 1.09"/>
+            </g>
+          </g>
+        </g>
+      </g>
+      <g>
+        <path class="cls-4" d="M5.54.09s.04,0,.06.01c.15-.01.38,0,.62.22.32.28.53.36.75.33,0,0,.02-.02.02-.02-.1.01-.2,0-.32-.04-.12-.05-.27-.14-.44-.29-.2-.18-.39-.23-.53-.23C5.64.07,5.58.08,5.54.09"/>
+        <g class="cls-1">
+          <g>
+            <rect class="cls-4" x="5.54" y=".07" width="1.45" height=".61"/>
+            <g class="cls-2">
+              <rect class="cls-4" x="5.54" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="5.55" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="5.56" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="5.57" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="5.58" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="5.59" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="5.6" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="5.61" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="5.62" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="5.63" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="5.64" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="5.65" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="5.66" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="5.67" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="5.68" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="5.69" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="5.7" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="5.71" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="5.72" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="5.72" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="5.73" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="5.74" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="5.75" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="5.76" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="5.77" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="5.78" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="5.79" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="5.8" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="5.81" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="5.82" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="5.83" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="5.84" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="5.85" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="5.86" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="5.87" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="5.88" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="5.89" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="5.89" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="5.9" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="5.91" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="5.92" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="5.93" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="5.94" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="5.95" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="5.96" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="5.97" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="5.98" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="5.99" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.01" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.02" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.03" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.04" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.05" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.06" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.07" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.07" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.08" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.09" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.1" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.11" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.12" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.13" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.14" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.15" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.16" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.17" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.18" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.19" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.2" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.21" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.22" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.23" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.24" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.24" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.25" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.26" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.27" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.28" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.29" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.3" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.31" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.32" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.33" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.34" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.35" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.36" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.37" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.38" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.39" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.4" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.41" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.42" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.42" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.43" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.44" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.45" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.46" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.47" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.48" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.49" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.5" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.51" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.52" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.53" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.54" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.55" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.56" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.57" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.58" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.59" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.59" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.6" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.61" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.62" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.63" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.64" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.65" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.66" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.67" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.68" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.69" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.7" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.71" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.72" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.73" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.74" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.75" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.76" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.77" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.77" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.78" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.79" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.8" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.81" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.82" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.83" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.84" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.85" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.86" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.87" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.88" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.89" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.9" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.91" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.92" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.93" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.94" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.94" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.95" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.96" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.97" y=".07" width="0" height=".61"/>
+              <rect class="cls-4" x="6.98" y=".07" width="0" height=".61"/>
+            </g>
+          </g>
+        </g>
+      </g>
+      <polygon class="cls-4" points=".4 3.75 .4 3.49 .12 3.49 .12 3.75 .05 3.75 .05 3.2 .12 3.2 .12 3.43 .4 3.43 .4 3.2 .48 3.2 .48 3.75 .4 3.75"/>
+      <path class="cls-4" d="M.92,3.76c-.17,0-.25-.11-.25-.28,0-.19.12-.29.26-.29s.25.09.25.28S1.06,3.76.92,3.76M.93,3.25c-.1,0-.18.08-.18.22,0,.13.06.22.18.22.09,0,.17-.07.17-.21S1.04,3.25.93,3.25"/>
+      <polygon class="cls-4" points="1.52 3.26 1.52 3.75 1.44 3.75 1.44 3.26 1.28 3.26 1.28 3.2 1.68 3.2 1.68 3.26 1.52 3.26"/>
+      <polygon class="cls-4" points="1.84 3.75 1.84 3.2 2.13 3.2 2.13 3.26 1.92 3.26 1.92 3.43 2.12 3.43 2.12 3.49 1.92 3.49 1.92 3.69 2.13 3.69 2.13 3.75 1.84 3.75"/>
+      <polygon class="cls-4" points="2.34 3.75 2.34 3.2 2.42 3.2 2.42 3.68 2.62 3.68 2.62 3.75 2.34 3.75"/>
+      <path class="cls-4" d="M3.54,3.76s-.09-.06-.12-.08c-.05.04-.13.08-.22.08-.11,0-.18-.07-.18-.16,0-.08.05-.13.12-.18-.06-.07-.08-.11-.08-.15,0-.07.05-.12.15-.12.08,0,.13.04.13.11,0,.05-.03.1-.1.16.04.05.11.11.18.16h0c.03-.05.06-.12.05-.2h.08c0,.09-.03.18-.08.25.04.03.08.06.11.08L3.54,3.76ZM3.18,3.46c-.06.05-.08.08-.08.13,0,.05.04.1.12.1.06,0,.11-.02.15-.05C3.3,3.58,3.23,3.51,3.18,3.46M3.2,3.2s-.07.03-.07.07c0,.02.02.05.06.1.05-.03.08-.06.08-.11C3.27,3.23,3.25,3.2,3.2,3.2"/>
+      <path class="cls-4" d="M4.32,3.75l-.18-.25h0v.25h-.08v-.55s.07,0,.13,0c.11,0,.19.03.19.14,0,.09-.07.15-.16.15.02.02.03.04.05.06l.15.2H4.32ZM4.18,3.25s-.03,0-.05,0v.19s.03,0,.05,0c.08,0,.12-.03.12-.09C4.3,3.28,4.26,3.25,4.18,3.25"/>
+      <polygon class="cls-4" points="4.61 3.75 4.61 3.2 4.89 3.2 4.89 3.26 4.68 3.26 4.68 3.43 4.88 3.43 4.88 3.49 4.68 3.49 4.68 3.69 4.89 3.69 4.89 3.75 4.61 3.75"/>
+      <path class="cls-4" d="M5.21,3.76s-.09,0-.13-.02v-.07s.09.02.13.02c.06,0,.12-.03.12-.09,0-.13-.25-.08-.25-.26,0-.09.07-.15.19-.15.03,0,.07,0,.1,0v.08s-.07-.02-.1-.02c-.08,0-.11.03-.11.09,0,.12.25.07.25.25C5.41,3.69,5.33,3.76,5.21,3.76"/>
+      <rect class="cls-4" x="5.61" y="3.2" width=".08" height=".55"/>
+      <path class="cls-4" d="M6.07,3.75c-.06,0-.1,0-.14,0v-.55s.1,0,.16,0c.18,0,.29.08.29.27S6.25,3.75,6.07,3.75M6.09,3.25s-.07,0-.09,0v.43s.05,0,.08,0c.12,0,.22-.06.22-.21C6.3,3.33,6.23,3.25,6.09,3.25"/>
+      <polygon class="cls-4" points="6.57 3.75 6.57 3.2 6.86 3.2 6.86 3.26 6.65 3.26 6.65 3.43 6.85 3.43 6.85 3.49 6.65 3.49 6.65 3.69 6.86 3.69 6.86 3.75 6.57 3.75"/>
+      <path class="cls-4" d="M7.41,3.75l-.21-.34s-.04-.08-.06-.12c0,.06,0,.19,0,.28v.18h-.07v-.55h.1l.21.33s.04.08.06.12c0-.07,0-.21,0-.3v-.15h.07v.55H7.41Z"/>
+      <path class="cls-4" d="M7.96,3.76c-.18,0-.25-.12-.25-.27,0-.17.08-.3.27-.3.04,0,.09,0,.13.02v.07c-.06-.02-.1-.02-.14-.02-.13,0-.18.09-.18.21,0,.14.06.22.19.22.04,0,.09-.01.12-.03v.07S8.02,3.76,7.96,3.76"/>
+      <polygon class="cls-4" points="8.32 3.75 8.32 3.2 8.6 3.2 8.6 3.26 8.39 3.26 8.39 3.43 8.59 3.43 8.59 3.49 8.39 3.49 8.39 3.69 8.6 3.69 8.6 3.75 8.32 3.75"/>
+      <path class="cls-4" d="M8.91,3.76s-.08,0-.12-.02v-.07s.09.02.13.02c.06,0,.12-.03.12-.09,0-.13-.25-.08-.25-.26,0-.09.07-.15.19-.15.03,0,.07,0,.1,0v.08s-.07-.02-.1-.02c-.08,0-.11.03-.11.09,0,.12.25.07.25.25C9.12,3.69,9.04,3.76,8.91,3.76"/>
+      <path class="cls-4" d="M.31,4.85l-.18-.25h0v.25H.05v-.55s.07,0,.14,0c.1,0,.18.03.18.14,0,.09-.07.15-.16.16.02.02.03.04.05.05l.15.2H.31ZM.17,4.36s-.03,0-.05,0v.19s.03,0,.05,0c.08,0,.12-.04.12-.1C.29,4.38.25,4.36.17,4.36"/>
+      <rect class="cls-4" x=".6" y="4.3" width=".08" height=".55"/>
+      <path class="cls-4" d="M1.08,4.65v.2h-.08v-.2l-.17-.35h.08l.09.19s.03.06.04.09h0s.03-.07.05-.1l.09-.18h.07L1.08,4.65Z"/>
+      <path class="cls-4" d="M1.7,4.85l-.04-.13h-.24l-.04.13h-.08l.2-.55h.09l.2.55H1.7ZM1.56,4.46s-.01-.05-.02-.08h0s-.01.05-.02.08l-.08.2h.2L1.56,4.46Z"/>
+      <path class="cls-4" d="M2.09,4.86c-.05,0-.09,0-.14,0v-.56s.11,0,.17,0c.18,0,.28.08.28.27S2.28,4.86,2.09,4.86M2.11,4.36s-.06,0-.08,0v.43s.05,0,.07,0c.13,0,.22-.07.22-.22C2.32,4.43,2.26,4.36,2.11,4.36"/>
+      <polygon class="cls-4" points="2.96 4.85 2.96 4.6 2.67 4.6 2.67 4.85 2.6 4.85 2.6 4.3 2.67 4.3 2.67 4.53 2.96 4.53 2.96 4.3 3.03 4.3 3.03 4.85 2.96 4.85"/>
+    </g>
+  </g>
+</svg>
