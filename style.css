@@ -232,3 +232,7 @@ h3 small{font-size:.72rem;color:var(--mut);margin-left:4px;text-transform:none;l
   .layout>.profile .row1 .btn{flex:1;text-align:center;padding:8px 16px}
   .content{min-width:0}
 }
+.btn.wa,.btn.em{display:inline-flex;align-items:center;justify-content:center;gap:7px;color:#fff}
+.btn.wa svg,.btn.em svg{width:17px;height:17px}
+.btn.wa{background:#25d366}.btn.wa:hover{background:#1ebe5a}
+.btn.em{background:#e53935}.btn.em:hover{background:#c62828}
