@@ -220,3 +220,8 @@ h3 small{font-size:.72rem;color:var(--mut);margin-left:4px;text-transform:none;l
   .lbo{bottom:62px}.lb:has(.lbo:not([hidden])) .lbm{bottom:112px}
   .tabs button{flex-direction:column;gap:5px;padding:11px 2px;font-size:.62rem;letter-spacing:.04em}.tabs button svg{width:18px;height:18px}
 }
+.reel video.prv{position:absolute;inset:0;opacity:0;transition:opacity .3s}
+.reel.anim video.prv{opacity:1}
+.lb.vid .lbm video{width:100%;height:100%;object-fit:contain}
+.pg .v video{width:100%;height:100%;object-fit:contain;background:#000}
+.reel .rov,.reel .ic{z-index:1}
