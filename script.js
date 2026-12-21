@@ -99,7 +99,7 @@ const calm=matchMedia('(prefers-reduced-motion: reduce)').matches||(navigator.co
 function prev(b,on){
   if(on){
     if(!stream(b._it))return;
-    if(!b._pv){const vd=document.createElement('video');vd.className='prv';vd.muted=true;vd.loop=true;vd.playsInline=true;vd.preload='auto';vd.src=stream(b._it);
+    if(!b._pv){const vd=document.createElement('video');vd.className='prv';vd.muted=true;vd.loop=true;vd.playsInline=true;vd.preload='metadata';vd.src=stream(b._it);
       vd.addEventListener('playing',()=>b.classList.add('anim'));vd.addEventListener('error',()=>{b._bad=true;vd.remove();b.classList.remove('anim');});
       b.appendChild(vd);b._pv=vd;}
     if(!b._bad){const p=b._pv.play();if(p&&p.catch)p.catch(()=>{});}
@@ -108,16 +108,8 @@ function prev(b,on){
 function previews(g){
   if(calm)return;
   const tiles=[...g.querySelectorAll('.reel')];
-  if(matchMedia('(hover: hover)').matches){tiles.forEach(b=>{b.addEventListener('mouseenter',()=>prev(b,true));b.addEventListener('mouseleave',()=>prev(b,false));});return;}
-  const seen=new Map();let cur=null;
-  const io=new IntersectionObserver(es=>{
-    es.forEach(e=>seen.set(e.target,e.isIntersecting?e.intersectionRatio:0));
-    let best=null,br=.6;seen.forEach((r,b)=>{if(r>br){br=r;best=b;}});
-    if(!$('p-reels').classList.contains('on'))best=null;
-    if(best!==cur){if(cur)prev(cur,false);cur=best;if(cur)prev(cur,true);}
-  },{threshold:[0,.6,.8,1]});
-  tiles.forEach(b=>io.observe(b));
-  g._stop=()=>{if(cur)prev(cur,false);cur=null;};
+  // hover only: Drive throttles visitors who stream many videos at once, so no scroll-triggered previews
+  if(matchMedia('(hover: hover)').matches)tiles.forEach(b=>{let h;b.addEventListener('mouseenter',()=>{h=setTimeout(()=>prev(b,true),350);});b.addEventListener('mouseleave',()=>{clearTimeout(h);prev(b,false);});});
 }
 function tab(name){
   document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===name));
