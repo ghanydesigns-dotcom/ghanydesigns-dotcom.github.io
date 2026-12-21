@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Admin · Portfolio</title>
-<link rel="stylesheet" href="admin.css?v=1">
+<link rel="stylesheet" href="admin.css?v=2">
 </head>
 <body>
 <header class="bar">
@@ -44,7 +44,7 @@
     <div class="tools">
       <button id="new" class="pri">+ New post</button>
       <input id="q" type="search" placeholder="Search title, client, tag…">
-      <div class="seg" id="flt"><button data-f="all" class="on">All</button><button data-f="published">Published</button><button data-f="draft">Drafts</button></div>
+      <div class="seg" id="flt"><button data-f="all" class="on">All</button><button data-f="published">Published</button><button data-f="draft">Drafts</button><button data-f="featured">★ Featured</button></div>
       <span id="cnt" class="mut"></span>
     </div>
     <div id="rows" class="rows"></div>
@@ -71,6 +71,7 @@
         <div id="e-tags" class="chips"></div>
         <div class="row"><input id="e-newtag" placeholder="Add a new tag"><button id="addTag" class="ghost">Add tag</button></div>
         <label>Description <small class="mut">(optional, shown above the images)</small><textarea id="e-text" rows="3"></textarea></label>
+        <label class="row feat"><input id="e-feat" type="checkbox"> <span>★ Feature this project <small class="mut">(shown in the Featured section above the other projects)</small></span></label>
         <p class="mut" id="e-status"></p>
       </div>
 
@@ -117,6 +118,6 @@
 </main>
 <div id="toast" class="toast"></div>
 <script src="common.js?v=5"></script>
-<script src="admin.js?v=2"></script>
+<script src="admin.js?v=3"></script>
 </body>
 </html>

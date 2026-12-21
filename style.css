@@ -180,3 +180,20 @@ h3 small{font-size:.72rem;color:var(--mut);margin-left:4px;text-transform:none;l
 
 @media(max-width:359px){.tabs button{flex-direction:column;gap:5px;padding:12px 2px;font-size:.62rem;letter-spacing:.04em}.tabs button svg{width:18px;height:18px}}
 @media(min-width:736px){body:not(.tab-posts) .highlights,body:not(.tab-posts) .years{display:none}}
+
+/* featured projects */
+.sech{display:flex;align-items:center;gap:7px;margin:0 auto 10px;padding:0 4px;font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.sech svg{width:15px;height:15px;color:#f5c518}
+#feat .feed{margin-bottom:26px}
+.feed.big{grid-template-columns:repeat(2,1fr)}
+@media(min-width:1000px){.feed.big{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1300px){.feed.big{grid-template-columns:repeat(4,1fr)}}
+.feed.big .post .ov{opacity:1;justify-content:flex-end;align-items:flex-start;text-align:left;background:linear-gradient(transparent 45%,rgba(0,0,0,.8));padding:12px 14px}
+@media(max-width:735px){.sech{padding:0 12px;font-size:.72rem}#feat .feed{margin-bottom:20px}.feed.big{grid-template-columns:1fr}.feed.big .post{aspect-ratio:16/10}.feed.big .post .ov b{font-size:.92rem}}
+
+/* share */
+.phead>div{flex:1;min-width:0}
+.share{flex:none;display:inline-flex;align-items:center;gap:6px;background:#1c1c1c;border:1px solid var(--line);color:var(--txt);border-radius:999px;padding:7px 13px;font:inherit;font-size:.82rem;cursor:pointer}
+.share:hover{background:#262626}.share svg{width:16px;height:16px}
+.toast{position:fixed;left:50%;bottom:24px;z-index:1000;transform:translate(-50%,20px);opacity:0;background:#262626;border:1px solid #3a3a3a;color:var(--txt);padding:10px 16px;border-radius:10px;font-size:.85rem;transition:.25s;pointer-events:none;max-width:90vw}
+.toast.on{opacity:1;transform:translate(-50%,0)}

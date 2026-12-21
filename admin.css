@@ -56,4 +56,6 @@ details{margin-top:16px;color:var(--mut)}details ol{padding-left:18px}
 .toast.on{opacity:1;transform:translateX(-50%)}
 .toast.bad{border-color:var(--red)}
 @media (max-width:720px){.two,.add{grid-template-columns:1fr}.r{grid-template-columns:52px 1fr auto}.r .d{display:none}.r img{width:52px;height:52px}}
+.pill.feat{background:#3a3415;color:#f5c518;margin-right:6px}
+label.feat{margin-top:16px;font-size:.9rem}
 [hidden]{display:none!important}
