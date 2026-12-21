@@ -115,7 +115,7 @@ h3 small{font-size:.72rem;color:var(--mut);margin-left:4px;text-transform:none;l
   .stats{gap:18px;margin-bottom:10px;font-size:.88rem}
   .highlights{padding:4px 16px 10px;gap:14px}
   .hli{width:66px}.hring{width:62px;height:62px}.hlab{max-width:66px}
-  .tabs{gap:0;justify-content:space-around}.tabs button{font-size:0;gap:0}.tabs button svg{width:22px;height:22px}
+  .tabs{gap:0;justify-content:space-around}.tabs button{flex:1;justify-content:center;gap:6px;padding:14px 2px;font-size:.7rem;letter-spacing:.06em;white-space:nowrap}.tabs button svg{width:15px;height:15px;flex:none}
   .feed,.lgrid{gap:2px}.feed{grid-template-columns:repeat(2,1fr)}.lgrid{grid-template-columns:repeat(3,1fr)}
   .about{padding:10px 16px 0}
   .icons:not(.big){gap:7px}.icons:not(.big) a{width:35px;height:35px}.icons:not(.big) a svg{width:18px;height:18px}
@@ -185,4 +185,5 @@ h3 small{font-size:.72rem;color:var(--mut);margin-left:4px;text-transform:none;l
 .tr{position:relative;padding-bottom:14px}.tr:last-child{padding-bottom:0}
 .tr:before{content:"";position:absolute;left:-21px;top:6px;width:10px;height:10px;border-radius:50%;background:#666;box-shadow:0 0 0 3px var(--card,#121212)}
 
+@media(max-width:359px){.tabs button{flex-direction:column;gap:5px;padding:12px 2px;font-size:.62rem;letter-spacing:.04em}.tabs button svg{width:18px;height:18px}}
 @media(min-width:736px){body:not(.tab-posts) .highlights,body:not(.tab-posts) .years{display:none}}
