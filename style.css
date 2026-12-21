@@ -197,3 +197,26 @@ h3 small{font-size:.72rem;color:var(--mut);margin-left:4px;text-transform:none;l
 .share:hover{background:#262626}.share svg{width:16px;height:16px}
 .toast{position:fixed;left:50%;bottom:24px;z-index:1000;transform:translate(-50%,20px);opacity:0;background:#262626;border:1px solid #3a3a3a;color:var(--txt);padding:10px 16px;border-radius:10px;font-size:.85rem;transition:.25s;pointer-events:none;max-width:90vw}
 .toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* reels */
+.reels{max-width:935px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+@media(min-width:1000px){.reels{grid-template-columns:repeat(4,1fr)}}
+.reel{position:relative;display:block;aspect-ratio:9/16;padding:0;border:0;background:#111;cursor:pointer;overflow:hidden;color:var(--txt);text-align:left}
+.reel img,.reel video{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.reel:hover img,.reel:hover video{transform:scale(1.04)}
+.reel .ic{position:absolute;top:8px;right:8px;width:20px;height:20px;color:#fff;filter:drop-shadow(0 0 2px rgba(0,0,0,.8))}
+.reel .rov{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;gap:2px;padding:28px 10px 10px;background:linear-gradient(transparent,rgba(0,0,0,.85))}
+.reel .rov b{font-size:.85rem;line-height:1.2;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.reel .rov small{color:#ccc;font-size:.72rem}
+.reel.noimg{background:linear-gradient(160deg,#2a1a3a,#111)}.reel.noimg img{visibility:hidden}
+.lbm video{max-width:100%;max-height:100%;display:block;background:#000}
+.lb.vid .lbm iframe{background:#000}
+.lbo{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);z-index:2;background:#1c1c1c;border:1px solid #3a3a3a;color:var(--txt);border-radius:999px;padding:7px 16px;font:inherit;font-size:.82rem;cursor:pointer}
+.lbo:hover{background:#262626}
+.lb:has(.lbo:not([hidden])) .lbm{bottom:96px}
+.lbc{padding:0 14px}
+@media(max-width:735px){
+  .reels{gap:2px}.reel .rov{padding:22px 7px 7px}.reel .rov b{font-size:.74rem}.reel .rov small{font-size:.64rem}.reel .ic{width:17px;height:17px;top:6px;right:6px}
+  .lbo{bottom:62px}.lb:has(.lbo:not([hidden])) .lbm{bottom:112px}
+  .tabs button{flex-direction:column;gap:5px;padding:11px 2px;font-size:.62rem;letter-spacing:.04em}.tabs button svg{width:18px;height:18px}
+}

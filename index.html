@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mohamed Abdelghany — Senior Visualizer | Key Visuals, 3D & Motion</title>
 <meta name="description" content="Senior visualizer: key visuals, branding, social and motion for pharma, healthcare, FMCG and tech brands.">
-<link rel="stylesheet" href="style.css?v=23">
+<link rel="stylesheet" href="style.css?v=24">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -23,6 +23,8 @@
   <symbol id="i-star" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></symbol>
   <symbol id="i-starf" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></symbol>
   <symbol id="i-share" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M21 3 10 14"/><path d="M21 3l-7 18-4-7-7-4z"/></g></symbol>
+  <symbol id="i-reels" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 8.5h18M8.5 3l3 5.5M14.5 3l3 5.5"/><path fill="currentColor" stroke="none" d="M10 11.5v6l5-3z"/></g></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.5v15l12-7.5z"/></symbol>
   <symbol id="i-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.2-6 8-6s7 2 8 6"/></g></symbol>
   <symbol id="i-multi" viewBox="0 0 24 24"><path fill="currentColor" d="M8 3h11a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM4 7v12a2 2 0 0 0 2 2h12v-1.6H6a.4.4 0 0 1-.4-.4V7z"/></symbol>
   <symbol id="i-reel" viewBox="0 0 24 24"><path fill="currentColor" d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm5 6v6l5-3z"/></symbol>
@@ -57,6 +59,7 @@
 
   <nav class="tabs" role="tablist">
     <button role="tab" data-tab="posts" class="on"><svg><use href="#i-grid"/></svg>Projects</button>
+    <button role="tab" data-tab="reels"><svg><use href="#i-reels"/></svg>Reels</button>
     <button role="tab" data-tab="clients"><svg><use href="#i-tag"/></svg>Clients</button>
     <button role="tab" data-tab="brands"><svg><use href="#i-star"/></svg>Brands</button>
     <button role="tab" data-tab="about"><svg><use href="#i-user"/></svg>About</button>
@@ -70,6 +73,10 @@
       <h2 class="sech">More projects</h2>
     </div>
     <div class="feed" id="grid"></div>
+  </section>
+  <section class="panel" id="p-reels">
+    <p class="count">Motion and video work. Tap a reel to play it.</p>
+    <div class="reels" id="rgrid"></div>
   </section>
   <section class="panel" id="p-clients">
     <p class="count">Companies and organizations I've designed for.</p>
@@ -109,9 +116,10 @@
   <div class="lbm" id="lbm"></div>
   <button class="lba r" id="lbn" aria-label="Next">›</button>
   <p class="lbc" id="lbc"></p>
+  <button class="lbo" id="lbo" hidden>View project</button>
 </dialog>
 <script src="common.js?v=6"></script>
 <script src="logos.js?v=5"></script>
-<script src="script.js?v=21"></script>
+<script src="script.js?v=22"></script>
 </body>
 </html>
