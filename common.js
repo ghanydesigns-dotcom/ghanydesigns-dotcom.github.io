@@ -15,7 +15,9 @@ function driveId(t){t=(t||'').trim();const m=t.match(/\/d\/([\w-]{20,})/)||t.mat
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const mon=d=>d?MN[+d.slice(5,7)-1]+' '+d.slice(0,4):'';
-const TYPES=['Key visuals','Branding','Social media','Print & events','Motion','Editorial'];
+// Project categories (story circles) and industries (filter row). "Motion" is an extra tag for video posts.
+const TYPES=['Master Visuals & Posters','Logos & Branding','Company Profiles','Social Media','Printing'];
+const INDUSTRIES=['Medical','Hospitality','Food and beverages','Travel','Beauty','Education','Jewellery','Gov','Real estate','Logistics','Law'];
 const sortPosts=a=>a.sort((x,y)=>(y.date||'').localeCompare(x.date||'')||(x.title||'').localeCompare(y.title||''));
 function secToText(S){return (S||[]).map(s=>{
   if(s.kind==='work')return '## '+s.t+' #work\n\n'+s.entries.map(e=>'@ '+[e.co,e.logo||'',e.t||''].join(' | ')+'\n\n'+e.roles.map(r=>'> '+[r.h,r.d||'',r.l||'',r.t||''].join(' | ')+(r.b&&r.b.length?'\n'+r.b.map(b=>'- '+b).join('\n'):'')).join('\n\n')).join('\n\n');
@@ -35,5 +37,5 @@ function textToSec(t){const out=[];let cur=null,ent=null;
     L.slice(1).forEach(l=>{l=l.trim();if(l.startsWith('- '))it.b.push(l.slice(2));else if(l&&!it.s)it.s=l;else if(l)it.b.push(l);});
     cur.items.push(it);});
   return out;}
-return {cfg,secToText,textToSec,BEH,th,parts,src,big,preview,stream,driveId,esc,mon,TYPES,sortPosts};
+return {cfg,secToText,textToSec,BEH,th,parts,src,big,preview,stream,driveId,esc,mon,TYPES,INDUSTRIES,sortPosts};
 })();

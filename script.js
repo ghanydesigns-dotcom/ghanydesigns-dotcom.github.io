@@ -1,10 +1,10 @@
 (function(){
-const {cfg,src,big,preview,stream,parts,esc,mon,TYPES,sortPosts}=PF;
+const {cfg,src,big,preview,stream,parts,esc,mon,TYPES,INDUSTRIES,sortPosts}=PF;
 const $=id=>document.getElementById(id);
 const cap=t=>{t=(t||'').trim();return t.length>2&&!/[-–]\s*$/.test(t)&&!/^\d+$/.test(t)&&!/^image\d*$/i.test(t)&&!/^(img|dsc|untitled)/i.test(t)};
 const tagHash=t=>'#'+t.replace(/\s*&\s*/g,'').replace(/[^\w]+/g,'');
-const short={'Pharma & Healthcare':'Pharma','Food & Beverage':'F&B','Travel & Hospitality':'Travel','Print & events':'Print','Marketing & Advertising':'Marketing','Business solutions':'Business'};
-let POSTS=[],PROFILE=null,cur='All',yr='All',view=[],vi=0,REELS=[];
+const short={};
+let POSTS=[],PROFILE=null,cur='All',ind='All',yr='All',view=[],vi=0,REELS=[];
 const get=u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(u);return r.json();});
 
 Promise.all([get('data/posts.json'),get('data/profile.json').catch(()=>null)]).then(([p,pr])=>{
@@ -41,11 +41,11 @@ function profile(p){
   document.querySelectorAll('[data-link]').forEach(a=>{const k=a.dataset.link,v=L[k];if(!v){a.remove();return;}a.href=k==='email'?'mailto:'+v:v;});
 }
 
-let counts,hlTags,years,covers;
+let counts,hlTags,inds,years,covers;
 function init(){
   counts={};POSTS.forEach(p=>p.tags.forEach(t=>counts[t]=(counts[t]||0)+1));
-  const inds=Object.keys(counts).filter(t=>!TYPES.includes(t)).sort((a,b)=>counts[b]-counts[a]||a.localeCompare(b));
-  hlTags=['All'].concat(TYPES.filter(t=>counts[t]),inds);
+  hlTags=['All'].concat(TYPES.filter(t=>counts[t]));
+  inds=INDUSTRIES.filter(t=>counts[t]);
   years=[...new Set(POSTS.map(p=>p.date.slice(0,4)))].sort().reverse();
   const used=new Set();covers={};
   hlTags.forEach(t=>{const pool=t==='All'?POSTS:POSTS.filter(p=>p.tags.includes(t));const p=pool.find(p=>!used.has(p.client)&&p.items[0].k!=='v')||pool[0];if(p){used.add(p.client);covers[t]=src(p.items[0],200);}});
@@ -56,14 +56,18 @@ function drawHL(){
   $('hl').innerHTML=hlTags.map(t=>'<button class="hli'+(t===cur?' on':'')+'" data-t="'+esc(t)+'" title="'+esc(t)+'"><span class="hring"><img loading="lazy" referrerpolicy="no-referrer" alt="" src="'+(covers[t]||'')+'"></span><span class="hlab">'+esc(t==='All'?'All work':(short[t]||t))+'</span></button>').join('');
   $('hl').querySelectorAll('.hli').forEach(b=>b.onclick=()=>{cur=b.dataset.t;go('posts');render();});
 }
+function drawInds(){
+  $('inds').innerHTML=[['All','All industries']].concat(inds.map(t=>[t,t])).map(([t,l])=>'<button class="yr ind'+(t===ind?' on':'')+'" data-i="'+esc(t)+'">'+esc(l)+'</button>').join('');
+  $('inds').querySelectorAll('.ind').forEach(b=>b.onclick=()=>{ind=b.dataset.i;go('posts');render();});
+}
 function drawYears(){
   $('years').innerHTML=[['All','All years']].concat(years.map(y=>[y,y])).map(([y,l])=>'<button class="yr'+(y===yr?' on':'')+'" data-y="'+y+'">'+l+'</button>').join('');
   $('years').querySelectorAll('.yr').forEach(b=>b.onclick=()=>{yr=b.dataset.y;go('posts');render();});
 }
 function render(){
-  drawHL();drawYears();
-  const list=POSTS.filter(p=>(cur==='All'||p.tags.includes(cur))&&(yr==='All'||p.date.startsWith(yr)));
-  $('count').textContent=[cur==='All'?'':cur,yr==='All'?'':yr].filter(Boolean).join(' · ');
+  drawHL();drawInds();drawYears();
+  const list=POSTS.filter(p=>(cur==='All'||p.tags.includes(cur))&&(ind==='All'||p.tags.includes(ind))&&(yr==='All'||p.date.startsWith(yr)));
+  $('count').textContent=[cur==='All'?'':cur,ind==='All'?'':ind,yr==='All'?'':yr].filter(Boolean).join(' · ')+(list.length?'':(cur!=='All'||ind!=='All'||yr!=='All'?' · nothing here yet':''));
   const feat=list.filter(p=>p.featured),rest=list.filter(p=>!p.featured);
   $('feat').hidden=!feat.length;
   fill($('fgrid'),feat,false);fill($('grid'),rest,false);
