@@ -66,7 +66,7 @@ function render(){
   $('count').textContent=[cur==='All'?'':cur,yr==='All'?'':yr].filter(Boolean).join(' · ');
   const feat=list.filter(p=>p.featured),rest=list.filter(p=>!p.featured);
   $('feat').hidden=!feat.length;
-  fill($('fgrid'),feat,true);fill($('grid'),rest,false);
+  fill($('fgrid'),feat,false);fill($('grid'),rest,false);
 }
 function fill(grid,list,big){
   grid.innerHTML='';
