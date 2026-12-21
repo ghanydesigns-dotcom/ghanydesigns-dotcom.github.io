@@ -50,16 +50,16 @@ function init(){
   years=[...new Set(POSTS.map(p=>p.date.slice(0,4)))].sort().reverse();
   const used=new Set();covers={};
   hlTags.forEach(t=>{const pool=t==='All'?POSTS:POSTS.filter(p=>p.tags.includes(t));const p=pool.find(p=>!used.has(p.client)&&p.items[0].k!=='v')||pool[0];if(p){used.add(p.client);covers[t]=src(p.items[0],200);}});
-  render();reels();tab(location.hash==='#reels'?'reels':'posts');
+  render();reels();tab(fromHash()||'posts');
   const h=location.hash.match(/^#p=(.+)/);if(h){const p=POSTS.find(x=>x.id===decodeURIComponent(h[1]));if(p)open(p);}
 }
 function drawHL(){
   $('hl').innerHTML=hlTags.map(t=>'<button class="hli'+(t===cur?' on':'')+'" data-t="'+esc(t)+'" title="'+esc(t)+'"><span class="hring"><img loading="lazy" referrerpolicy="no-referrer" alt="" src="'+(covers[t]||'')+'"></span><span class="hlab">'+esc(t==='All'?'All work':(short[t]||t))+'</span></button>').join('');
-  $('hl').querySelectorAll('.hli').forEach(b=>b.onclick=()=>{cur=b.dataset.t;tab('posts');render();});
+  $('hl').querySelectorAll('.hli').forEach(b=>b.onclick=()=>{cur=b.dataset.t;go('posts');render();});
 }
 function drawYears(){
   $('years').innerHTML=[['All','All years']].concat(years.map(y=>[y,y])).map(([y,l])=>'<button class="yr'+(y===yr?' on':'')+'" data-y="'+y+'">'+l+'</button>').join('');
-  $('years').querySelectorAll('.yr').forEach(b=>b.onclick=()=>{yr=b.dataset.y;tab('posts');render();});
+  $('years').querySelectorAll('.yr').forEach(b=>b.onclick=()=>{yr=b.dataset.y;go('posts');render();});
 }
 function render(){
   drawHL();drawYears();
@@ -111,13 +111,19 @@ function previews(g){
   // hover only: Drive throttles visitors who stream many videos at once, so no scroll-triggered previews
   if(matchMedia('(hover: hover)').matches)tiles.forEach(b=>{let h;b.addEventListener('mouseenter',()=>{h=setTimeout(()=>prev(b,true),350);});b.addEventListener('mouseleave',()=>{clearTimeout(h);prev(b,false);});});
 }
-function tab(name){
+// Each tab has its own URL: / (Projects), #reels, #clients, #brands, #about
+const TABS=['posts','reels','clients','brands','about'];let curTab='posts';
+function fromHash(){const h=decodeURIComponent(location.hash.slice(1)).toLowerCase();if(h==='projects')return 'posts';return TABS.includes(h)&&h!=='posts'?h:'';}
+function tabUrl(name){return name==='posts'?location.pathname+location.search:'#'+name;}
+function go(name){const was=curTab;tab(name);if(name!==was||location.hash)history.pushState(null,'',tabUrl(name));}
+addEventListener('popstate',()=>{const h=location.hash.match(/^#p=(.+)/);if(h){const p=POSTS.find(x=>x.id===decodeURIComponent(h[1]));if(p&&!dlg.open)open(p);return;}if(dlg.open)dlg.close();tab(fromHash()||'posts');});
+function tab(name){curTab=name;
   document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===name));
   document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id==='p-'+name));
   document.body.classList.toggle('tab-posts',name==='posts');
   const g=$('rgrid');if(name!=='reels'){if(g._stop)g._stop();g.querySelectorAll('video.prv').forEach(v=>v.pause());}
 }
-document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>go(b.dataset.tab));
 
 // Plays a video item straight away; falls back to Drive's own player if the file can't stream
 function player(el,it){
@@ -162,7 +168,7 @@ async function share(p){
   try{await navigator.clipboard.writeText(url);toast('Link copied. Paste it anywhere to share.');}
   catch(e){window.prompt('Copy this link to share:',url);}
 }
-dlg.addEventListener('close',()=>history.replaceState(null,'',location.pathname+location.search));
+dlg.addEventListener('close',()=>history.replaceState(null,'',tabUrl(curTab)));
 const lb=$('lb'),lbm=$('lbm'),lbc=$('lbc');
 function show(n){
   if(!view.length)return;vi=(n+view.length)%view.length;const it=view[vi];
