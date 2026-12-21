@@ -50,14 +50,11 @@ function init(){
   years=[...new Set(POSTS.map(p=>p.date.slice(0,4)))].sort().reverse();
   const used=new Set();covers={};
   hlTags.forEach(t=>{const pool=t==='All'?POSTS:POSTS.filter(p=>p.tags.includes(t));const p=pool.find(p=>!used.has(p.client)&&p.items[0].k!=='v')||pool[0];if(p){used.add(p.client);covers[t]=src(p.items[0],200);}});
-  $('s-posts').textContent=POSTS.length;
-  $('s-clients').textContent=typeof CLIENTS!=='undefined'?CLIENTS.length:0;
-  $('s-brands').textContent=typeof BRANDS!=='undefined'?BRANDS.length:0;
   render();tab('posts');
   const h=location.hash.match(/^#p=(.+)/);if(h){const p=POSTS.find(x=>x.id===decodeURIComponent(h[1]));if(p)open(p);}
 }
 function drawHL(){
-  $('hl').innerHTML=hlTags.map(t=>'<button class="hli'+(t===cur?' on':'')+'" data-t="'+esc(t)+'" title="'+esc(t)+(t==='All'?'':' ('+counts[t]+')')+'"><span class="hring"><img loading="lazy" referrerpolicy="no-referrer" alt="" src="'+(covers[t]||'')+'"></span><span class="hlab">'+esc(t==='All'?'All work':(short[t]||t))+'</span></button>').join('');
+  $('hl').innerHTML=hlTags.map(t=>'<button class="hli'+(t===cur?' on':'')+'" data-t="'+esc(t)+'" title="'+esc(t)+'"><span class="hring"><img loading="lazy" referrerpolicy="no-referrer" alt="" src="'+(covers[t]||'')+'"></span><span class="hlab">'+esc(t==='All'?'All work':(short[t]||t))+'</span></button>').join('');
   $('hl').querySelectorAll('.hli').forEach(b=>b.onclick=()=>{cur=b.dataset.t;tab('posts');render();});
 }
 function drawYears(){
@@ -67,7 +64,7 @@ function drawYears(){
 function render(){
   drawHL();drawYears();
   const list=POSTS.filter(p=>(cur==='All'||p.tags.includes(cur))&&(yr==='All'||p.date.startsWith(yr)));
-  $('count').textContent=list.length+' post'+(list.length===1?'':'s')+(cur==='All'?'':' · '+cur)+(yr==='All'?'':' · '+yr);
+  $('count').textContent=[cur==='All'?'':cur,yr==='All'?'':yr].filter(Boolean).join(' · ');
   const grid=$('grid');grid.innerHTML='';
   list.forEach(p=>{
     const b=document.createElement('button');b.className='post';
@@ -127,6 +124,6 @@ $('px').onclick=()=>dlg.close();
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();});
 
 function logos(id,list){const el=$(id);if(!el||!list)return;el.innerHTML=list.map(([n,i])=>'<div class="lg" title="'+esc(n)+'"><img loading="lazy" alt="'+esc(n)+'" src="logos/'+i+'.svg"><span>'+esc(n)+'</span></div>').join('');}
-function logoGroups(id,groups){const el=$(id);if(!el||!groups)return;el.innerHTML=groups.map(([g,l],k)=>'<h3 class="lgh">'+esc(g)+' <small>'+l.length+'</small></h3><div class="lgrid" id="'+id+'-'+k+'"></div>').join('');groups.forEach(([g,l],k)=>logos(id+'-'+k,l));}
+function logoGroups(id,groups){const el=$(id);if(!el||!groups)return;el.innerHTML=groups.map(([g,l],k)=>'<h3 class="lgh">'+esc(g)+'</h3><div class="lgrid" id="'+id+'-'+k+'"></div>').join('');groups.forEach(([g,l],k)=>logos(id+'-'+k,l));}
 if(typeof CLIENTS!=='undefined'){if(typeof CLIENT_GROUPS!=='undefined')logoGroups('lclients',CLIENT_GROUPS);else logos('lclients',CLIENTS);logos('lbrands',BRANDS);}
 })();
