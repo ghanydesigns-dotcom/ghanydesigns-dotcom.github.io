@@ -62,10 +62,10 @@ document.querySelectorAll('#nav [data-view]').forEach(b=>b.onclick=()=>{if(b.dat
 // ---------- list ----------
 function list(){
   const q=$('q').value.trim().toLowerCase();
-  const a=sortPosts(posts.slice()).filter(p=>(filter==='all'||(p.status||'published')===filter)&&(!q||[p.title,p.client,(p.tags||[]).join(' ')].join(' ').toLowerCase().includes(q)));
-  const nd=posts.filter(p=>p.status==='draft').length;
-  $('cnt').textContent=a.length+' shown · '+posts.length+' total · '+nd+' draft'+(nd===1?'':'s');
-  $('rows').innerHTML=a.map(p=>{const c=p.items&&p.items[0];return '<button class="r" data-id="'+esc(p.id)+'">'+(c?'<img loading="lazy" referrerpolicy="no-referrer" alt="" src="'+esc(thumb(c))+'">':'<span></span>')+'<span><b>'+esc(p.title||'(untitled)')+'</b><small>'+esc(p.client||'')+' · '+(p.items||[]).length+' items · '+esc((p.tags||[]).join(', '))+'</small></span><small class="d">'+esc(p.date?mon(p.date):'')+'</small><span class="pill'+(p.status==='draft'?' draft':'')+'">'+(p.status==='draft'?'Draft':'Published')+'</span></button>';}).join('')||'<p class="mut">No posts match.</p>';
+  const a=sortPosts(posts.slice()).filter(p=>(filter==='all'||(filter==='featured'?p.featured:(p.status||'published')===filter))&&(!q||[p.title,p.client,(p.tags||[]).join(' ')].join(' ').toLowerCase().includes(q)));
+  const nd=posts.filter(p=>p.status==='draft').length,nf=posts.filter(p=>p.featured).length;
+  $('cnt').textContent=a.length+' shown · '+posts.length+' total · '+nd+' draft'+(nd===1?'':'s')+' · '+nf+' featured';
+  $('rows').innerHTML=a.map(p=>{const c=p.items&&p.items[0];return '<button class="r" data-id="'+esc(p.id)+'">'+(c?'<img loading="lazy" referrerpolicy="no-referrer" alt="" src="'+esc(thumb(c))+'">':'<span></span>')+'<span><b>'+esc(p.title||'(untitled)')+'</b><small>'+esc(p.client||'')+' · '+(p.items||[]).length+' items · '+esc((p.tags||[]).join(', '))+'</small></span><small class="d">'+esc(p.date?mon(p.date):'')+'</small><span>'+(p.featured?'<span class="pill feat">★ Featured</span>':'')+'<span class="pill'+(p.status==='draft'?' draft':'')+'">'+(p.status==='draft'?'Draft':'Published')+'</span></span></button>';}).join('')||'<p class="mut">No posts match.</p>';
   $('rows').querySelectorAll('.r').forEach(r=>r.onclick=()=>edit(posts.find(p=>p.id===r.dataset.id)));
 }
 $('q').oninput=list;
@@ -76,7 +76,7 @@ $('new').onclick=()=>{isNew=true;edit({id:'',title:'',client:'',date:today(),tag
 function allTags(){const s=new Set(TYPES);posts.forEach(p=>(p.tags||[]).forEach(t=>s.add(t)));return [...s];}
 function edit(p,fresh){
   isNew=!!fresh;cur=JSON.parse(JSON.stringify(p));
-  $('e-title').value=cur.title||'';$('e-client').value=cur.client||'';$('e-date').value=cur.date||today();$('e-text').value=cur.text||'';
+  $('e-title').value=cur.title||'';$('e-client').value=cur.client||'';$('e-date').value=cur.date||today();$('e-text').value=cur.text||'';$('e-feat').checked=!!cur.featured;
   $('clients').innerHTML=[...new Set(posts.map(p=>p.client).filter(Boolean))].sort().map(c=>'<option value="'+esc(c)+'">').join('');
   $('e-status').textContent=isNew?'New post, not saved yet.':(cur.status==='draft'?'This post is a draft and is hidden on the site.':'This post is live on the site.')+(isNew?'':' Link: /#p='+cur.id);
   $('del').hidden=isNew;
@@ -152,6 +152,7 @@ function collect(status){
   cur.title=$('e-title').value.trim();cur.client=$('e-client').value.trim();cur.date=$('e-date').value||today();
   const tx=$('e-text').value.trim();if(tx)cur.text=tx;else delete cur.text;
   cur.items.forEach(it=>{if(!it.c)delete it.c;if(it.cs&&!it.cs.some(x=>x&&x.trim()))delete it.cs;});
+  if($('e-feat').checked)cur.featured=true;else delete cur.featured;
   cur.status=status;
   if(!cur.id){let s=slug(cur.client+' '+cur.title+' '+cur.date.slice(0,4)),b=s,i=2;while(posts.some(p=>p.id===s))s=b+'-'+i++;cur.id=s;}
 }

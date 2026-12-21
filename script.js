@@ -65,12 +65,17 @@ function render(){
   drawHL();drawYears();
   const list=POSTS.filter(p=>(cur==='All'||p.tags.includes(cur))&&(yr==='All'||p.date.startsWith(yr)));
   $('count').textContent=[cur==='All'?'':cur,yr==='All'?'':yr].filter(Boolean).join(' · ');
-  const grid=$('grid');grid.innerHTML='';
+  const feat=list.filter(p=>p.featured),rest=list.filter(p=>!p.featured);
+  $('feat').hidden=!feat.length;
+  fill($('fgrid'),feat,true);fill($('grid'),rest,false);
+}
+function fill(grid,list,big){
+  grid.innerHTML='';
   list.forEach(p=>{
     const b=document.createElement('button');b.className='post';
     const n=p.items.length,vid=p.items.every(i=>i.k==='v');
     const icon=vid?'i-reel':(n>1?'i-multi':'');
-    b.innerHTML='<img loading="lazy" referrerpolicy="no-referrer" alt="'+esc(p.title)+'" src="'+src(p.items[0],600)+'">'+(icon?'<svg class="ic"><use href="#'+icon+'"/></svg>':'')+'<span class="ov"><b>'+esc(p.title)+'</b><small>'+esc(p.client)+' · '+mon(p.date)+'</small></span>';
+    b.innerHTML='<img loading="lazy" referrerpolicy="no-referrer" alt="'+esc(p.title)+'" src="'+src(p.items[0],big?1000:600)+'">'+(icon?'<svg class="ic"><use href="#'+icon+'"/></svg>':'')+'<span class="ov"><b>'+esc(p.title)+'</b><small>'+esc(p.client)+' · '+mon(p.date)+'</small></span>';
     b.onclick=()=>open(p);grid.appendChild(b);
   });
 }
@@ -85,7 +90,7 @@ const dlg=$('proj'),body=$('pbody');
 function open(p){
   view=[];
   const av=PROFILE&&PROFILE.avatar?PROFILE.avatar:'avatar.jpg';
-  let side='<div class="phead"><img class="mini" alt="" src="'+esc(av)+'"><div><b>'+esc(p.title)+'</b><small>'+esc(p.client)+' · '+mon(p.date)+' · '+p.items.length+' piece'+(p.items.length===1?'':'s')+'</small></div></div>';
+  let side='<div class="phead"><img class="mini" alt="" src="'+esc(av)+'"><div><b>'+esc(p.title)+'</b><small>'+esc(p.client)+' · '+mon(p.date)+' · '+p.items.length+' piece'+(p.items.length===1?'':'s')+'</small></div><button class="share" id="pshare" title="Share this project" aria-label="Share this project"><svg><use href="#i-share"/></svg>Share</button></div>';
   side+='<div class="tags">'+p.tags.map(t=>'<span>'+esc(tagHash(t))+'</span>').join('')+'</div>';
   if(p.text)side+='<p class="ptext">'+esc(p.text).replace(/\n/g,'<br>')+'</p>';
   let h='<div class="pg">';
@@ -106,7 +111,16 @@ function open(p){
   body.querySelectorAll('.zoom').forEach(z=>z.addEventListener('click',()=>show(+z.dataset.n)));
   body.querySelectorAll('img').forEach(im=>im.addEventListener('error',()=>{const t=im.closest('.ph,.v,.case');if(t)t.remove();}));
   history.replaceState(null,'','#p='+encodeURIComponent(p.id));
+  $('pshare').onclick=()=>share(p);
   dlg.showModal();dlg.scrollTop=0;
+}
+function toast(m){const t=$('toast');const host=lb.open?lb:dlg.open?dlg:document.body;if(t.parentNode!==host)host.appendChild(t);t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2500);}
+async function share(p){
+  const url=location.origin+location.pathname+'#p='+encodeURIComponent(p.id);
+  const title=p.title+' · '+p.client;
+  if(navigator.share){try{await navigator.share({title,text:title,url});return;}catch(e){if(e.name==='AbortError')return;}}
+  try{await navigator.clipboard.writeText(url);toast('Link copied. Paste it anywhere to share.');}
+  catch(e){window.prompt('Copy this link to share:',url);}
 }
 dlg.addEventListener('close',()=>history.replaceState(null,'',location.pathname+location.search));
 const lb=$('lb'),lbm=$('lbm'),lbc=$('lbc');
