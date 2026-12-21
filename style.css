@@ -69,6 +69,7 @@ svg{width:24px;height:24px}
 .post:hover .ov,.post:focus-visible .ov{opacity:1}
 .post:hover img{transform:scale(1.03)}
 
+.lgh{max-width:935px;margin:28px auto 10px;padding:0 12px;font-size:.8rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}.lgh small{font-weight:400;margin-left:4px;opacity:.7}.lgroups .lgh:first-child{margin-top:8px}
 .lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:4px}
 .lg{background:var(--card);aspect-ratio:1;display:flex;align-items:center;justify-content:center;padding:22px;position:relative}
 .lg img{max-width:100%;max-height:60%;object-fit:contain;opacity:.8;transition:.2s}
