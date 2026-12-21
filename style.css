@@ -238,5 +238,7 @@ h3 small{font-size:.72rem;color:var(--mut);margin-left:4px;text-transform:none;l
 .btn.em{background:#e53935}.btn.em:hover{background:#c62828}
 .years.inds{padding:2px 0 4px}
 .hlab{white-space:normal;line-height:1.2;text-align:center;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
-@media(min-width:736px){.highlights{justify-content:center;gap:22px}.hli{width:96px}.hring{width:80px;height:80px}.hlab{max-width:96px;font-size:.74rem}}
+@media(min-width:736px){.highlights{justify-content:flex-start;gap:18px}.hli:first-child{margin-left:auto}.hli:last-child{margin-right:auto}.hli{width:96px}.hring{width:80px;height:80px}.hlab{max-width:96px;font-size:.74rem}}
 @media(max-width:735px){.years.inds{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding:2px 16px 8px;scrollbar-width:none}.years.inds::-webkit-scrollbar{display:none}.years.inds .yr{flex:none}.hli{width:80px}.hlab{max-width:80px;font-size:.72rem}}
+.sech.cat{margin-top:6px}.sech small{font-weight:400;opacity:.6;letter-spacing:0;margin-left:2px}
+#cats .feed{margin-bottom:26px}
