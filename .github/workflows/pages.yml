@@ -1,5 +1,7 @@
 name: Publish site
-# Publishes the current site exactly as it is in the repository, plus the new Astro site under /next/.
+# Publishes the Astro site (site/) at the main address, together with the plain files in the repository root:
+# the all-projects page (/projects/), the admin page, data and uploads. If the build fails nothing is published,
+# so the last good version stays online.
 # Needs Settings > Pages > Source set to "GitHub Actions". Until then the publish step is skipped.
 on:
   push:
@@ -27,9 +29,6 @@ jobs:
           cache: npm
           cache-dependency-path: site/package-lock.json
       - name: Build the new site
-        id: next
-        # On main, a broken preview must never stop the live site from publishing
-        continue-on-error: ${{ github.event_name != 'pull_request' }}
         working-directory: site
         run: |
           npm ci
@@ -37,7 +36,7 @@ jobs:
       - name: Put both sites together
         run: |
           rsync -a --exclude /.git --exclude /.github --exclude /site --exclude /_public ./ _public/
-          if [ "${{ steps.next.outcome }}" = "success" ]; then cp -r site/dist _public/next; else echo "::warning::The /next/ build failed, publishing the current site only"; fi
+          cp -r site/dist/. _public/
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _public
@@ -48,7 +47,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           type=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type || true)
-          if [ "$type" = "workflow" ]; then echo "ready=true" >> "$GITHUB_OUTPUT"; else echo "::notice::Set Settings > Pages > Source to GitHub Actions to publish /next/"; fi
+          if [ "$type" = "workflow" ]; then echo "ready=true" >> "$GITHUB_OUTPUT"; else echo "::notice::Set Settings > Pages > Source to GitHub Actions to publish the site"; fi
   deploy:
     needs: build
     if: needs.build.outputs.ready == 'true'

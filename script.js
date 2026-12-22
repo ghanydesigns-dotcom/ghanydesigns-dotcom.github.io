@@ -1,5 +1,5 @@
 (function(){
-const {cfg,src,big,preview,stream,parts,esc,mon,TYPES,INDUSTRIES,sortPosts}=PF;
+const {cfg,abs,src,big,preview,stream,parts,esc,mon,TYPES,INDUSTRIES,sortPosts}=PF;
 const $=id=>document.getElementById(id);
 const cap=t=>{t=(t||'').trim();return t.length>2&&!/[-–]\s*$/.test(t)&&!/^\d+$/.test(t)&&!/^image\d*$/i.test(t)&&!/^(img|dsc|untitled|psd)/i.test(t)};
 const tagHash=t=>'#'+t.replace(/\s*&\s*/g,'').replace(/[^\w]+/g,'');
@@ -15,7 +15,7 @@ function load(p,pr){
   if(pr)profile(pr);init();
 }
 if(ED)ED.ready({load,open:p=>open(p),tab:go,state:()=>({tab:curTab,tag:cur,year:yr})});
-else Promise.all([get('data/posts.json'),get('data/profile.json').catch(()=>null)]).then(([p,pr])=>load(p,pr)).catch(e=>{$('count').textContent='Could not load projects.';console.error(e);});
+else Promise.all([get('/data/posts.json'),get('/data/profile.json').catch(()=>null)]).then(([p,pr])=>load(p,pr)).catch(e=>{$('count').textContent='Could not load projects.';console.error(e);});
 
 
 const MS={Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11};
@@ -23,7 +23,7 @@ function mi(t){t=(t||'').trim();if(/present/i.test(t)){const n=new Date();return
 function dur(a,b){if(a==null||b==null)return '';const n=b-a+1;if(n<1)return '';const y=Math.floor(n/12),m=n%12;return [y?y+(y>1?' yrs':' yr'):'',m?m+(m>1?' mos':' mo'):''].filter(Boolean).join(' ');}
 function rng(d){const [a,b]=(d||'').split(/\s*[–-]\s*/);return [mi(a),mi(b||a)];}
 function logo(e){const ini=(e.co||'?').replace(/[^A-Za-z0-9 ]/g,'').split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();
-  return e.logo?'<img class="lg2" alt="" loading="lazy" src="'+esc(e.logo)+'" onerror="this.outerHTML=\'<span class=&quot;lg2 ini&quot;>'+esc(ini)+'</span>\'">':'<span class="lg2 ini">'+esc(ini)+'</span>';}
+  return e.logo?'<img class="lg2" alt="" loading="lazy" src="'+esc(abs(e.logo))+'" onerror="this.outerHTML=\'<span class=&quot;lg2 ini&quot;>'+esc(ini)+'</span>\'">':'<span class="lg2 ini">'+esc(ini)+'</span>';}
 function roleBody(r,solo){const [a,b]=rng(r.d);const du=dur(a,b);
   return '<div class="rt"><b>'+esc(r.h)+'</b>'+(solo?'':(r.t?'<div class="rs">'+esc(r.t)+'</div>':''))+'<div class="rd">'+esc(r.d)+(du?' · '+du:'')+'</div>'+(r.l?'<div class="rl">'+esc(r.l)+'</div>':'')+(r.b&&r.b.length?'<ul>'+r.b.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')+'</div>';}
 function plainItem(sec){return i=>{const e={co:i.s||i.h,logo:i.logo};const icon=i.logo||/^(Education|Certificates)$/.test(sec.t);
@@ -34,7 +34,7 @@ function workEntry(e){
   let lo=1e9,hi=-1;e.roles.forEach(r=>{const [a,b]=rng(r.d);if(a!=null&&a<lo)lo=a;if(b!=null&&b>hi)hi=b;});
   return '<div class="we">'+logo(e)+'<div class="wb"><b>'+esc(e.co)+'</b><div class="rs">'+(e.t?esc(e.t)+' · ':'')+dur(lo,hi)+'</div><div class="tl">'+e.roles.map(r=>'<div class="tr">'+roleBody(r,false)+'</div>').join('')+'</div></div></div>';}
 function profile(p){
-  if(p.avatar)document.querySelectorAll('.av-img').forEach(i=>i.src=p.avatar);
+  if(p.avatar)document.querySelectorAll('.av-img').forEach(i=>i.src=abs(p.avatar));
   if(p.name)$('pname').textContent=p.name;
   if(p.role)$('prole').textContent=p.role;
   if(p.bio)$('pbio').innerHTML=esc(p.bio).replace(/\n/g,'<br>');
@@ -112,7 +112,7 @@ function reels(){
   REELS.forEach((r,n)=>{
     const b=document.createElement('button');b.className='reel';
     const [k,v]=parts(r.it.s),t=r.p.title+(r.n>1?' · '+(r.i+1)+'/'+r.n:'');
-    b.innerHTML=(k==='u'?'<video muted preload="metadata" src="'+esc(v)+'#t=0.5"></video>':'<img loading="lazy" referrerpolicy="no-referrer" alt="'+esc(t)+'" src="'+src(r.it,600)+'">')+'<svg class="ic"><use href="#i-play"/></svg><span class="rov"><b>'+esc(t)+'</b><small>'+esc(r.p.client)+' · '+mon(r.p.date)+'</small></span>';
+    b.innerHTML=(k==='u'?'<video muted preload="metadata" src="'+esc(abs(v))+'#t=0.5"></video>':'<img loading="lazy" referrerpolicy="no-referrer" alt="'+esc(t)+'" src="'+src(r.it,600)+'">')+'<svg class="ic"><use href="#i-play"/></svg><span class="rov"><b>'+esc(t)+'</b><small>'+esc(r.p.client)+' · '+mon(r.p.date)+'</small></span>';
     b.dataset.id=r.p.id;if(ED&&r.p.status==='draft')b.classList.add('isdraft');
     b.onclick=ED?()=>ED.post(r.p):()=>{g.querySelectorAll('video.prv').forEach(v=>v.pause());view=REELS.map(x=>Object.assign({},x.it,{post:x.p,rt:x.p.title+(x.n>1?' · '+(x.i+1)+'/'+x.n:'')}));show(n);};
     const im=b.querySelector('img');if(im)im.addEventListener('error',()=>b.classList.add('noimg'));
@@ -167,7 +167,7 @@ const SHOW=8;
 // nav: true when the address already points at this project (Back/Forward)
 function open(p,nav){
   view=[];
-  const av=PROFILE&&PROFILE.avatar?PROFILE.avatar:'avatar.jpg';
+  const av=PROFILE&&PROFILE.avatar?abs(PROFILE.avatar):'/avatar.jpg';
   let head='<div class="phead"><img class="mini" alt="" src="'+esc(av)+'"><div><b>'+esc(p.title)+'</b><small>'+esc(p.client)+' · '+mon(p.date)+'</small></div><button class="share" id="pshare" title="Share this project" aria-label="Share this project"><svg><use href="#i-share"/></svg>Share</button></div>';
   let side='<div class="tags">'+p.tags.map(t=>'<button type="button" data-t="'+esc(t)+'">'+esc(tagHash(t))+'</button>').join('')+'</div>';
   if(p.text)side+='<p class="ptext">'+esc(p.text).replace(/\n/g,'<br>')+'</p>';
@@ -180,7 +180,7 @@ function open(p,nav){
     }
     if(it.k==='v'){
       const [k,v]=parts(it.s);
-      h+='<div class="v'+late+'" data-src="'+esc(it.s)+'">'+(k==='u'?'<video controls preload="metadata" src="'+esc(v)+'"></video>':'<img loading="lazy" referrerpolicy="no-referrer" alt="" src="'+src(it,600)+'">')+(cap(it.c)?'<span class="cap">'+esc(it.c)+'</span>':'')+'</div>';
+      h+='<div class="v'+late+'" data-src="'+esc(it.s)+'">'+(k==='u'?'<video controls preload="metadata" src="'+esc(abs(v))+'"></video>':'<img loading="lazy" referrerpolicy="no-referrer" alt="" src="'+src(it,600)+'">')+(cap(it.c)?'<span class="cap">'+esc(it.c)+'</span>':'')+'</div>';
     }else{
       h+='<button class="ph zoom'+late+'" data-n="'+(view.push(it)-1)+'"><img loading="lazy" referrerpolicy="no-referrer" alt="'+esc(it.c)+'" src="'+src(it,1000)+'">'+(cap(it.c)&&!(it.cs&&it.cs.some(Boolean))?'<span class="cap">'+esc(it.c)+'</span>':'')+'</button>';
     }
@@ -231,7 +231,7 @@ lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(vi-1);if(e.key==='
 $('px').onclick=()=>dlg.close();
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();});
 
-function logos(id,list){const el=$(id);if(!el||!list)return;el.innerHTML=list.map(([n,i])=>'<div class="lg" title="'+esc(n)+'"><img loading="lazy" alt="'+esc(n)+'" src="logos/'+i+'.svg"><span>'+esc(n)+'</span></div>').join('');}
+function logos(id,list){const el=$(id);if(!el||!list)return;el.innerHTML=list.map(([n,i])=>'<div class="lg" title="'+esc(n)+'"><img loading="lazy" alt="'+esc(n)+'" src="/logos/'+i+'.svg"><span>'+esc(n)+'</span></div>').join('');}
 function logoGroups(id,groups){const el=$(id);if(!el||!groups)return;el.innerHTML=groups.map(([g,l],k)=>'<h3 class="lgh">'+esc(g)+'</h3><div class="lgrid" id="'+id+'-'+k+'"></div>').join('');groups.forEach(([g,l],k)=>logos(id+'-'+k,l));}
 if(typeof CLIENTS!=='undefined'){if(typeof CLIENT_GROUPS!=='undefined')logoGroups('lclients',CLIENT_GROUPS);else logos('lclients',CLIENTS);logos('lbrands',BRANDS);}
 // which projects belong to a logo on the Clients wall (matched on client name and title)
@@ -240,7 +240,7 @@ const ALIAS={'emirates-health-services-ehs':['ehs'],'accor-makkah-madinah':['acc
 function clientLinks(){
   if(typeof CLIENTS==='undefined'||ED)return;
   document.querySelectorAll('#lclients .lg,#lbrands .lg').forEach(el=>{
-    const name=el.title,id=el.querySelector('img').getAttribute('src').slice(6,-4);
+    const name=el.title,id=el.querySelector('img').getAttribute('src').slice(7,-4);
     const keys=(ALIAS[id]||[name.replace(/\s*[-(].*$/,'')]).map(norm);
     const ids=POSTS.filter(p=>{const t=norm(p.client+' '+p.title);return keys.some(k=>t.includes(k));}).map(p=>p.id);
     if(!ids.length)return;
@@ -249,6 +249,6 @@ function clientLinks(){
     el.onkeydown=e=>{if(e.key==='Enter')el.onclick();};
   });
   const top=['nestle','astrazeneca','bayer','novartis','accor-makkah-madinah','air-arabia','dubai-municipality','nusuk'],all=CLIENTS.concat(BRANDS);
-  $('top-clients').innerHTML=top.map(i=>all.find(c=>c[1]===i)).filter(Boolean).map(([n,i])=>'<img alt="'+esc(n)+'" src="logos/'+i+'.svg">').join('');
+  $('top-clients').innerHTML=top.map(i=>all.find(c=>c[1]===i)).filter(Boolean).map(([n,i])=>'<img alt="'+esc(n)+'" src="/logos/'+i+'.svg">').join('');
 }
 })();

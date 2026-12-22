@@ -294,3 +294,11 @@ html{scrollbar-color:#333 #000}dialog{scrollbar-color:#333 #000}
   #pbody{padding:12px 8px 24px}.pmain .phead{padding-right:44px}
 }
 .accb .we.late{display:none}.accb .more{margin:8px auto 2px}
+
+/* Link back to the main page */
+.wrap{position:relative}
+.home{display:inline-block;color:var(--mut);font-size:.9rem;padding:8px 0;margin:-18px 0 8px}
+.home:hover{color:var(--txt)}
+.adm .home{display:none}
+@media(max-width:735px){.home{margin:0 0 4px;padding:10px 16px}}
+@media(min-width:1100px){.home{position:absolute;top:0;left:20px;margin:0}}

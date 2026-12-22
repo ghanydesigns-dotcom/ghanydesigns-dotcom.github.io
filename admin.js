@@ -1,4 +1,4 @@
-// Live-preview editor. After sign-in it loads the real site (index.html + style.css + script.js) into this page,
+// Live-preview editor. After sign-in it loads the real site (projects/index.html + style.css + script.js) into this page,
 // feeds it the data from the repository, and adds editing on top. Changes show instantly and are committed
 // to the repository in one go with "Publish changes".
 (function(){
@@ -82,10 +82,10 @@ async function signIn(){
 }
 function loadScript(u){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>no(new Error('Could not load '+u));document.body.appendChild(s);});}
 async function bootSite(){
-  const html=await (await fetch('index.html',{cache:'no-cache'})).text();
+  const html=await (await fetch('/projects/index.html',{cache:'no-cache'})).text();
   const doc=new DOMParser().parseFromString(html,'text/html');
   doc.querySelectorAll('link[rel=stylesheet]').forEach(l=>{const n=document.createElement('link');n.rel='stylesheet';n.href=l.getAttribute('href');$('admincss').before(n);});
-  const scripts=[...doc.querySelectorAll('body script[src]')].map(s=>s.getAttribute('src')).filter(s=>!/^common\.js/.test(s));
+  const scripts=[...doc.querySelectorAll('body script[src]')].map(s=>s.getAttribute('src')).filter(s=>!/^\/common\.js/.test(s));
   doc.querySelectorAll('body script').forEach(s=>s.remove());
   const frag=document.createDocumentFragment();[...doc.body.childNodes].forEach(n=>frag.appendChild(document.importNode(n,true)));
   document.body.insertBefore(frag,$('a-login'));
@@ -292,7 +292,7 @@ $('a-discard').onclick=()=>{
   if(!confirm('Throw away all changes since you last published?'))return;
   posts=JSON.parse(loaded.posts);profile=JSON.parse(loaded.profile);posts.forEach(x=>{x.tags=x.tags||[];x.items=x.items||[];});
   pending.clear();avPending=null;closeDrawer();setBase();
-  document.querySelectorAll('.av-img').forEach(i=>i.src=profile.avatar||'avatar.jpg');refresh(true);toast('Changes discarded.');
+  document.querySelectorAll('.av-img').forEach(i=>i.src=PF.abs(profile.avatar)||'/avatar.jpg');refresh(true);toast('Changes discarded.');
 };
 $('a-publish').onclick=async()=>{
   const bad=posts.filter(p=>p.status!=='draft'&&(!p.title.trim()||!p.items.length));

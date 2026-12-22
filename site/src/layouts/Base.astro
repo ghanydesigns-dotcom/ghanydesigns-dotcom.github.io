@@ -2,8 +2,8 @@
 import '@fontsource-variable/inter/opsz.css';
 import '../styles.css';
 import { profile } from '../posts';
-interface Props { title: string; description: string; project?: string }
-const { title, description, project } = Astro.props;
+interface Props { title: string; description: string; project?: string; image?: string }
+const { title, description, project, image = '/og.jpg' } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 ---
 <!doctype html>
@@ -13,10 +13,16 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    {/* Preview only. Remove when this becomes the main site. */}
-    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL(image, Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#000000" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <slot name="head" />
     <script is:inline>document.documentElement.classList.add('js');</script>
   </head>
   <body>
@@ -24,7 +30,8 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
     <header class:list={['bar', project && 'on-project']}>
       <a class="bar-name" href={base}>{profile.name}</a>
       <nav aria-label="Main">
-        <a href={`${base}#work`}>Work</a>
+        <a class="to-work" href={`${base}#work`}>Work</a>
+        <a href="/projects/">All projects</a>
         <a class="pill" href={profile.links.whatsapp} target="_blank" rel="noopener">{project ? 'Discuss a project' : 'Contact'}</a>
       </nav>
     </header>

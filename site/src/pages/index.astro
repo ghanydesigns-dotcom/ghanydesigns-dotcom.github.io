@@ -11,6 +11,10 @@ const logos = [['astrazeneca', 'AstraZeneca'], ['novartis', 'Novartis'], ['pfize
 const wide = '(min-aspect-ratio: 1/1) min(100vw, 125vh), 130vh';
 ---
 <Base title={`${profile.name} · Senior visualizer`} description="Key visuals, brands and campaigns by Mohamed Abdelghany, senior visualizer.">
+  <script is:inline slot="head">
+    // Links shared before the all-projects page moved here from the main address
+    if (/^#(p=|(projects|reels|clients|brands|about)$)/i.test(location.hash)) location.replace('/projects/' + location.hash);
+  </script>
   <section class="hero" aria-label="Spell of Clarity, from line drawing to final artwork">
     <div class="stage">
       <div class="art">
@@ -43,7 +47,7 @@ const wide = '(min-aspect-ratio: 1/1) min(100vw, 125vh), 130vh';
       </a>
     ))}
     </div>
-    <p class="more"><a href="/">See all projects ›</a></p>
+    <p class="more"><a href="/projects/">See all projects ›</a></p>
   </section>
 
   <section class="contact" id="contact">
