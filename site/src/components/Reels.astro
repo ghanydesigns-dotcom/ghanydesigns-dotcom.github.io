@@ -1,0 +1,35 @@
+---
+// Videos that stay on Google Drive, streamed the same way as on the current site. Nothing loads until the visitor presses play.
+import { profile } from '../posts';
+interface Props { ids: string[]; title: string }
+const { ids, title } = Astro.props;
+---
+<div class:list={['reels', ids.length === 1 && 'single']} data-key={profile.driveKey}>
+  {ids.map((id, i) => (
+    <a class="reel" href={`https://drive.google.com/file/d/${id}/view`} target="_blank" rel="noopener" data-id={id} aria-label={`Play ${title} video ${i + 1}`}>
+      <img src={`https://drive.google.com/thumbnail?id=${id}&sz=w800`} alt="" loading="lazy" decoding="async" />
+      <span aria-hidden="true">Play</span>
+    </a>
+  ))}
+</div>
+<script>
+  // Without script, or without a Drive key, the link simply opens the video on Drive.
+  document.querySelectorAll<HTMLElement>('.reels').forEach((box) => {
+    const key = box.dataset.key;
+    if (!key) return;
+    box.addEventListener('click', (e) => {
+      const link = (e.target as Element).closest<HTMLAnchorElement>('.reel');
+      if (!link || link.classList.contains('failed') || e.ctrlKey || e.metaKey) return;
+      e.preventDefault();
+      const video = document.createElement('video');
+      Object.assign(video, { className: 'reel', controls: true, playsInline: true, autoplay: true });
+      video.poster = link.querySelector('img')!.src;
+      video.src = `https://www.googleapis.com/drive/v3/files/${link.dataset.id}?alt=media&key=${encodeURIComponent(key)}`;
+      // If Drive refuses the stream, put the link back so the video can still be opened there
+      video.addEventListener('error', () => { video.replaceWith(link); link.classList.add('failed'); link.querySelector('span')!.textContent = 'Open on Drive'; }, { once: true });
+      video.addEventListener('play', () => document.querySelectorAll('video').forEach((v) => v !== video && v.pause()));
+      link.replaceWith(video);
+      video.focus();
+    });
+  });
+</script>
