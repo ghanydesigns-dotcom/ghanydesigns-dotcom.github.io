@@ -1,0 +1,57 @@
+---
+import Base from '../../layouts/Base.astro';
+import Pic from '../../components/Pic.astro';
+import Story from '../../components/Story.astro';
+import Compare from '../../components/Compare.astro';
+import Loop from '../../components/Loop.astro';
+import { cases, type Case } from '../../cases';
+import { findPost, storyOf, type Post } from '../../posts';
+
+export function getStaticPaths() {
+  // A project that is deleted or set to draft in the admin simply leaves the new site too.
+  const live = cases.flatMap((c) => { const post = findPost(c.post); return post ? [{ c, post }] : []; });
+  return live.map(({ c, post }, i) => ({ params: { slug: c.slug }, props: { c, post, next: live[(i + 1) % live.length] } }));
+}
+interface Props { c: Case; post: Post; next: { c: Case; post: Post } }
+const { c, post, next } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const main = '(min-width: 1000px) 66vw, 100vw';
+const half = '(min-width: 1000px) 33vw, 50vw';
+---
+<Base title={`${post.title}, ${post.client} · Mohamed Abdelghany`} description={c.intro} project={post.title}>
+  <article class="case">
+    <aside class="panel">
+      <a class="back" href={`${base}#work`}>← All projects</a>
+      <h1>{post.title}</h1>
+      <p class="idea">{c.idea}</p>
+      <p class="intro">{c.intro}</p>
+      <dl>
+        <div><dt>Client</dt><dd>{post.client}</dd></div>
+        <div><dt>Year</dt><dd>{post.date.slice(0, 4)}</dd></div>
+        <div><dt>Work</dt><dd>{post.tags.join(', ')}</dd></div>
+      </dl>
+    </aside>
+    <div class="media">
+      <figure class="lead"><Pic src={c.cover} alt={c.coverAlt} sizes={main} eager name={`cover-${c.slug}`} /></figure>
+      {c.blocks.map((b) => {
+        if (b.type === 'story') {
+          const s = storyOf(post, b.key);
+          return s && <Story story={{ ...s, ...b.override }} title={b.title} />;
+        }
+        return (
+          <figure class="reveal">
+            {b.type === 'image' && <Pic src={b.src} alt={b.alt} sizes={main} />}
+            {b.type === 'row' && <div class="row">{b.images.map((i) => <Pic src={i.src} alt={i.alt} sizes={half} />)}</div>}
+            {b.type === 'compare' && <Compare before={b.before} after={b.after} alt={b.alt} sizes={main} />}
+            {b.type === 'video' && <Loop src={b.src} poster={b.poster} alt={b.alt} />}
+            {b.caption && <figcaption>{b.caption}</figcaption>}
+          </figure>
+        );
+      })}
+    </div>
+  </article>
+  <a class="next" href={`${base}work/${next.c.slug}/`}>
+    <span class="next-text"><small>Next project</small><strong>{next.post.title}</strong></span>
+    <Pic src={next.c.cover} alt="" sizes="100vw" name={`cover-${next.c.slug}`} />
+  </a>
+</Base>

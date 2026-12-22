@@ -1,0 +1,71 @@
+---
+import Base from '../layouts/Base.astro';
+import Pic from '../components/Pic.astro';
+import { cases } from '../cases';
+import { findPost, profile } from '../posts';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const live = cases.flatMap((c) => { const post = findPost(c.post); return post ? [{ c, post }] : []; });
+const work = live.filter(({ c }) => c.slug !== 'spell-of-clarity');
+const spell = live.find(({ c }) => c.slug === 'spell-of-clarity');
+const logos = [['astrazeneca', 'AstraZeneca'], ['novartis', 'Novartis'], ['pfizer', 'Pfizer'], ['haier', 'Haier'], ['air-arabia', 'Air Arabia'], ['nusuk', 'Nusuk']];
+const wide = '(min-aspect-ratio: 1/1) min(100vw, 125vh), 130vh';
+---
+<Base title={`${profile.name} · Senior visualizer`} description="Key visuals, brands and campaigns by Mohamed Abdelghany, senior visualizer.">
+  <section class="hero" aria-label="Spell of Clarity, from line drawing to final artwork">
+    <div class="stage">
+      <div class="art">
+        <Pic class="art-final" src="spell/final" alt="A one-eyed wizard character casting a glowing ring of light, key visual for Telfast" sizes={wide} />
+        <Pic class="art-sketch" quality={55} src="spell/sketch" alt="" sizes={wide} eager />
+        <Pic class="art-line" quality={60} src="spell/line" alt="" sizes={wide} eager />
+      </div>
+      <div class="hero-text">
+        <h1>{profile.name}, senior visualizer</h1>
+        <p class="words"><span>First, the line.</span><span>Then, the shade.</span><span>Then, the magic.</span></p>
+        {spell && <a class="hero-link" href={`${base}work/${spell.c.slug}/`}>{spell.post.title} for Telfast ›</a>}
+      </div>
+    </div>
+  </section>
+
+  <section class="statement">
+    <p class="reveal"><b>17+ years</b> making <b>key visuals, brand identities and campaigns</b> for healthcare, hospitality and government clients in Egypt, Saudi Arabia and the UAE.</p>
+    <ul class="logos reveal" aria-label="Selected clients">
+      {logos.map(([f, n]) => <li><img src={`/logos/${f}.svg`} alt={n} loading="lazy" /></li>)}
+    </ul>
+  </section>
+
+  <section class="work" id="work">
+    <h2 class="reveal">Selected work.</h2>
+    {work.map(({ c, post }) => (
+      <a class="card reveal" href={`${base}work/${c.slug}/`}>
+        <Pic src={c.cover} alt={c.coverAlt} sizes="(min-width: 1320px) 1260px, 94vw" name={`cover-${c.slug}`} />
+        <span class="card-text"><strong>{post.title}</strong><span>{c.idea}</span></span>
+      </a>
+    ))}
+    <p class="more"><a href="/">See all projects ›</a></p>
+  </section>
+
+  <section class="contact" id="contact">
+    <h2 class="reveal">Have something to bring to life?</h2>
+    <p><a class="pill big" href={profile.links.whatsapp} target="_blank" rel="noopener">Discuss a project</a></p>
+    <p><a class="quiet" href={`mailto:${profile.links.email}`}>{profile.links.email}</a></p>
+  </section>
+</Base>
+<script>
+  // Scroll position drives one number, --p, from 0 (line drawing) to 1 (final art). CSS does the rest.
+  const hero = document.querySelector<HTMLElement>('.hero')!;
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const words = hero.querySelectorAll('.words span');
+    let queued = false;
+    const draw = () => {
+      queued = false;
+      const p = Math.min(1, Math.max(0, -hero.getBoundingClientRect().top / (hero.offsetHeight - innerHeight)));
+      hero.style.setProperty('--p', p.toFixed(4));
+      const at = p < 0.26 ? 0 : p < 0.68 ? 1 : 2;
+      words.forEach((w, i) => w.classList.toggle('on', i === at));
+    };
+    const queue = () => { if (!queued) { queued = true; requestAnimationFrame(draw); } };
+    addEventListener('scroll', queue, { passive: true });
+    addEventListener('resize', queue);
+    draw();
+  }
+</script>

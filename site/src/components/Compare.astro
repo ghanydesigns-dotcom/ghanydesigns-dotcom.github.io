@@ -1,0 +1,18 @@
+---
+import Pic from './Pic.astro';
+interface Props { before: string; after: string; alt: string; sizes: string }
+const { before, after, alt, sizes } = Astro.props;
+---
+<div class="compare">
+  <Pic src={after} alt={`${alt}, final`} sizes={sizes} />
+  <div class="compare-before"><Pic src={before} alt={`${alt}, before`} sizes={sizes} /></div>
+  <span class="compare-line" aria-hidden="true"></span>
+  <input type="range" min="0" max="100" value="50" aria-label={`Compare before and after: ${alt}`} />
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('.compare').forEach((el) => {
+    const input = el.querySelector('input')!;
+    input.addEventListener('input', () => el.style.setProperty('--x', input.value + '%'));
+    el.style.setProperty('--x', input.value + '%');
+  });
+</script>
