@@ -5,7 +5,8 @@ import Story from '../../components/Story.astro';
 import Compare from '../../components/Compare.astro';
 import Loop from '../../components/Loop.astro';
 import Reels from '../../components/Reels.astro';
-import { cases, type Case } from '../../cases';
+import { getImage } from 'astro:assets';
+import { cases, img, type Case } from '../../cases';
 import { findPost, storyOf, type Post } from '../../posts';
 
 export function getStaticPaths() {
@@ -17,12 +18,13 @@ interface Props { c: Case; post: Post; next: { c: Case; post: Post } }
 const { c, post, next } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const main = '(min-width: 1000px) 66vw, 100vw';
+const share = await getImage({ src: img(c.cover), width: 1200, format: 'jpg', quality: 80 });
 const half = '(min-width: 1000px) 33vw, 50vw';
 ---
-<Base title={`${post.title}, ${post.client} · Mohamed Abdelghany`} description={c.intro} project={post.title}>
+<Base title={`${post.title}, ${post.client} · Mohamed Abdelghany`} description={c.intro} project={post.title} image={share.src}>
   <article class="case">
     <aside class="panel">
-      <a class="back" href={`${base}#work`}>← All projects</a>
+      <a class="back" href={`${base}#work`}>← Selected work</a>
       <h1>{post.title}</h1>
       <p class="idea">{c.idea}</p>
       <p class="intro">{c.intro}</p>

@@ -21,7 +21,7 @@ h2 { font-size: clamp(32px, 4vw, 48px); line-height: 1.1; font-weight: 600; lett
 /* Top bar */
 .bar { position: fixed; inset: 0 0 auto; z-index: 10; height: var(--bar); padding: 0 var(--side); display: flex; align-items: center; justify-content: space-between; background: rgb(0 0 0 / .72); backdrop-filter: saturate(180%) blur(20px); view-transition-name: bar; }
 .bar-name { font-weight: 600; font-size: 15px; white-space: nowrap; }
-@media (max-width: 480px) { .bar.on-project nav a:not(.pill) { display: none; } }
+@media (max-width: 480px) { .bar .to-work, .bar.on-project nav a:not(.pill) { display: none; } }
 .bar nav { display: flex; align-items: center; gap: 22px; font-size: 14px; }
 .bar nav a:not(.pill) { color: var(--quiet); transition: color .2s; padding: 10px 0; }
 .bar nav a:not(.pill):hover { color: var(--text); }
