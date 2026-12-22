@@ -1,0 +1,13 @@
+---
+import type { Story } from '../posts';
+interface Props { story: Story; title?: string }
+const { story, title } = Astro.props;
+const parts = ([['The message', story.message], ['The concept', story.concept], ['My decision', story.decision], ['The challenge', story.challenge]] as const).filter(([, t]) => t);
+const H = title ? 'h3' : 'h2';
+---
+<section class="story reveal">
+  {title && <h2>{title}</h2>}
+  <div class="story-grid">
+    {parts.map(([h, t]) => <div><H>{h}</H><p>{t}</p></div>)}
+  </div>
+</section>

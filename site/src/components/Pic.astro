@@ -1,0 +1,12 @@
+---
+// One image in several widths; the browser downloads only the size it needs.
+import { Image } from 'astro:assets';
+import { img } from '../cases';
+interface Props { src: string; alt: string; sizes: string; eager?: boolean; quality?: number; class?: string; name?: string }
+const { src, alt, sizes, eager = false, quality = 80, class: cls, name } = Astro.props;
+const file = img(src);
+const widths = [640, 960, 1280, 1920].filter((w) => w < file.width).concat(file.width);
+---
+<Image src={file} alt={alt} widths={widths} sizes={sizes} quality={quality} class={cls}
+  loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} decoding="async"
+  style={name ? `view-transition-name:${name}` : undefined} />

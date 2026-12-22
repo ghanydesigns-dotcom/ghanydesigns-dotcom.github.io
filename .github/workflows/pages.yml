@@ -1,0 +1,64 @@
+name: Publish site
+# Publishes the current site exactly as it is in the repository, plus the new Astro site under /next/.
+# Needs Settings > Pages > Source set to "GitHub Actions". Until then the publish step is skipped.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    outputs:
+      ready: ${{ steps.source.outputs.ready }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - name: Build the new site
+        id: next
+        # On main, a broken preview must never stop the live site from publishing
+        continue-on-error: ${{ github.event_name != 'pull_request' }}
+        working-directory: site
+        run: |
+          npm ci
+          npm run build
+      - name: Put both sites together
+        run: |
+          rsync -a --exclude /.git --exclude /.github --exclude /site --exclude /_public ./ _public/
+          if [ "${{ steps.next.outcome }}" = "success" ]; then cp -r site/dist _public/next; else echo "::warning::The /next/ build failed, publishing the current site only"; fi
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _public
+      - name: Is publishing by GitHub Actions switched on?
+        id: source
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          type=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type || true)
+          if [ "$type" = "workflow" ]; then echo "ready=true" >> "$GITHUB_OUTPUT"; else echo "::notice::Set Settings > Pages > Source to GitHub Actions to publish /next/"; fi
+  deploy:
+    needs: build
+    if: needs.build.outputs.ready == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
