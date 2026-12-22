@@ -1,15 +1,14 @@
-{"driveKey":"AIzaSyCkOs7VUsr-lylUxd9Oub8U4nuUgXoV3Wg",
+{
+ "driveKey": "AIzaSyCkOs7VUsr-lylUxd9Oub8U4nuUgXoV3Wg",
  "handle": "mohd.abdelghany",
  "name": "Mohamed Abdelghany",
  "role": "Senior visualizer · 2D · 3D · Motion · Editing",
- "bio": "Key visuals, branding, social and motion for pharma, healthcare, FMCG and tech brands.\nGrowing into creative direction. Egypt · English & Arabic.",
+ "bio": "Key visuals, branding, social and motion for pharma, healthcare, FMCG and tech brands.\nEgypt · English & Arabic.",
  "avatar": "avatar.jpg",
  "about": [
-  "Creativity is evolving, and I am evolving with it. I am an Art Director who combines 17+ years of traditional design craftsmanship with the cutting-edge power of Generative AI. My career has been defined by one thing: solving problems through visual communication.",
-  "For the past 17 years, I have been obsessed with the intersection of strategy and art. I believe that good design is not just about aesthetics; it is about function and result. This philosophy has allowed me to lead diverse teams in Egypt, Saudi Arabia, and the UAE to produce award-winning work.",
-  "I am passionate about fostering creativity in others. Whether mentoring interns or leading senior designers, I cultivate environments where craftsmanship meets efficiency. My unique background allows me to manage the creative process while keeping a strict eye on resources, timelines, and business objectives.",
-  "• Certified Graphic Designer (Egyptian Ministry of Work).\n• Proven impact: boosted brand visibility by 35% in 4 months for US-based clients.\n• Versatile: fluent in Arabic and English, with experience managing remote teams across time zones.",
-  "Open for Art Direction roles and consultancy in the GCC & MENA region."
+  "I am a senior visualizer with 17+ years in design, making key visuals, brand identities and campaigns for healthcare, hospitality and government clients in Egypt, Saudi Arabia and the UAE.",
+  "Top Performer of the Year 2025. Creator of the poster for “Mask On”, a United Nations-nominated short film. Fluent in Arabic and English.",
+  "Open for art direction roles and consultancy in the GCC and MENA region."
  ],
  "links": {
   "whatsapp": "https://wa.me/201000458154",
@@ -20,6 +19,41 @@
   "adobe": "https://exchange.adobe.com/publisher/cc/d9dcdcfb-51c0-45db-80f6-403f7ba4c2c5/spoof"
  },
  "sections": [
+  {
+   "t": "Highlights",
+   "items": [
+    {
+     "h": "G.A.R.V.I.S, a Photoshop plugin",
+     "s": "Built by me",
+     "d": "2026",
+     "b": [
+      "Automates the donkey work: resize to 7 ratios in one click (crop or AI-expand), upscale 2X–8X with AI enhance, create files already set up (IG post, carousel, story, A3/A4/A5, bifold/trifold, business cards) and build reusable colour grades from reference images.",
+      "Collects no data and never uses your files to train AI. On its way to the Adobe Marketplace."
+     ]
+    },
+    {
+     "h": "Top Performer of the Year 2025",
+     "s": "ntam",
+     "d": "Dec 2025",
+     "b": [],
+     "logo": "logos/co/ntam.jpg"
+    },
+    {
+     "h": "Seasonal Influenza Awareness & Vaccination Launch Event",
+     "s": "Recognized by Emirates Health Services (EHS)",
+     "d": "Oct 2026",
+     "b": [],
+     "logo": "logos/co/ehs.jpg"
+    },
+    {
+     "h": "\"Mask On\" movie poster",
+     "s": "United Nations-nominated short film, BL80 Production",
+     "d": "2021",
+     "b": [],
+     "logo": "logos/co/bl80.jpg"
+    }
+   ]
+  },
   {
    "t": "Experience",
    "kind": "work",
@@ -414,41 +448,6 @@
        ]
       }
      ]
-    }
-   ]
-  },
-  {
-   "t": "Highlights",
-   "items": [
-    {
-     "h": "G.A.R.V.I.S, a Photoshop plugin",
-     "s": "Built by me",
-     "d": "2026",
-     "b": [
-      "Automates the donkey work: resize to 7 ratios in one click (crop or AI-expand), upscale 2X–8X with AI enhance, create files already set up (IG post, carousel, story, A3/A4/A5, bifold/trifold, business cards) and build reusable colour grades from reference images.",
-      "Collects no data and never uses your files to train AI. On its way to the Adobe Marketplace."
-     ]
-    },
-    {
-     "h": "Top Performer of the Year 2025",
-     "s": "ntam",
-     "d": "Dec 2025",
-     "b": [],
-     "logo": "logos/co/ntam.jpg"
-    },
-    {
-     "h": "Seasonal Influenza Awareness & Vaccination Launch Event",
-     "s": "Recognized by Emirates Health Services (EHS)",
-     "d": "Oct 2026",
-     "b": [],
-     "logo": "logos/co/ehs.jpg"
-    },
-    {
-     "h": "\"Mask On\" movie poster",
-     "s": "United Nations-nominated short film, BL80 Production",
-     "d": "2021",
-     "b": [],
-     "logo": "logos/co/bl80.jpg"
     }
    ]
   },
