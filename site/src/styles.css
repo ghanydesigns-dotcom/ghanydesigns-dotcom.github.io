@@ -63,6 +63,13 @@ h2 { font-size: clamp(32px, 4vw, 48px); line-height: 1.1; font-weight: 600; lett
 .work > * { max-width: 1260px; margin-inline: auto; }
 .card { display: block; margin-top: 64px; }
 .card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 20%; border-radius: 28px; }
+.cards { display: grid; gap: 64px 28px; margin-top: 64px; }
+.cards .card { margin-top: 0; min-width: 0; }
+@media (min-width: 800px) {
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cards .card:first-child { grid-column: 1 / -1; }
+  .cards .card:not(:first-child) .card-text { display: grid; }
+}
 .card-text { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 32px; padding: 20px 4px 0; font-size: 21px; line-height: 29px; font-weight: 600; letter-spacing: -.015em; }
 .card-text strong { font-weight: inherit; }
 .card-text span { color: var(--quiet); }
@@ -91,6 +98,15 @@ h2 { font-size: clamp(32px, 4vw, 48px); line-height: 1.1; font-weight: 600; lett
 figcaption { padding: 12px 4px 16px; font-size: 14px; line-height: 20px; color: var(--quiet); }
 .row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 .row img { width: 100%; border-radius: 20px; background: var(--raised); aspect-ratio: 1; object-fit: cover; }
+.row.whole { align-items: start; }
+.row.whole img { aspect-ratio: auto; }
+.reels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+@media (min-width: 700px) { .reels:not(.single) { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.reels.single { grid-template-columns: minmax(0, 420px); }
+.reel { position: relative; display: block; width: 100%; aspect-ratio: 9 / 16; border-radius: 20px; overflow: clip; background: var(--raised); }
+.reel img { width: 100%; height: 100%; object-fit: cover; }
+video.reel { object-fit: contain; background: #000; }
+.reel span { position: absolute; right: 12px; bottom: 12px; border-radius: 99px; padding: 8px 14px; font: 600 14px/20px inherit; font-family: inherit; background: rgb(0 0 0 / .6); backdrop-filter: blur(12px); }
 .story { padding: clamp(36px, 5vw, 72px) 4px; }
 .story-grid { display: grid; gap: 28px 48px; }
 .story h2 + .story-grid { margin-top: 28px; }

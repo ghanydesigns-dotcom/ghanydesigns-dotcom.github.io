@@ -35,12 +35,14 @@ const wide = '(min-aspect-ratio: 1/1) min(100vw, 125vh), 130vh';
 
   <section class="work" id="work">
     <h2 class="reveal">Selected work.</h2>
-    {work.map(({ c, post }) => (
+    <div class="cards">
+    {work.map(({ c, post }, i) => (
       <a class="card reveal" href={`${base}work/${c.slug}/`}>
-        <Pic src={c.cover} alt={c.coverAlt} sizes="(min-width: 1320px) 1260px, 94vw" name={`cover-${c.slug}`} />
+        <Pic src={c.cover} alt={c.coverAlt} sizes={i ? '(min-width: 1320px) 616px, (min-width: 800px) 47vw, 94vw' : '(min-width: 1320px) 1260px, 94vw'} name={`cover-${c.slug}`} />
         <span class="card-text"><strong>{post.title}</strong><span>{c.idea}</span></span>
       </a>
     ))}
+    </div>
     <p class="more"><a href="/">See all projects ›</a></p>
   </section>
 

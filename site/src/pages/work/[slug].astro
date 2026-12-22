@@ -4,6 +4,7 @@ import Pic from '../../components/Pic.astro';
 import Story from '../../components/Story.astro';
 import Compare from '../../components/Compare.astro';
 import Loop from '../../components/Loop.astro';
+import Reels from '../../components/Reels.astro';
 import { cases, type Case } from '../../cases';
 import { findPost, storyOf, type Post } from '../../posts';
 
@@ -41,7 +42,8 @@ const half = '(min-width: 1000px) 33vw, 50vw';
         return (
           <figure class="reveal">
             {b.type === 'image' && <Pic src={b.src} alt={b.alt} sizes={main} />}
-            {b.type === 'row' && <div class="row">{b.images.map((i) => <Pic src={i.src} alt={i.alt} sizes={half} />)}</div>}
+            {b.type === 'reels' && <Reels ids={b.ids.filter((id) => post.items.some((i) => i.s === `d:${id}`))} title={post.title} />}
+            {b.type === 'row' && <div class:list={['row', b.whole && 'whole']}>{b.images.map((i) => <Pic src={i.src} alt={i.alt} sizes={half} />)}</div>}
             {b.type === 'compare' && <Compare before={b.before} after={b.after} alt={b.alt} sizes={main} />}
             {b.type === 'video' && <Loop src={b.src} poster={b.poster} alt={b.alt} />}
             {b.caption && <figcaption>{b.caption}</figcaption>}
