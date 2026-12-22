@@ -3,19 +3,24 @@ const {cfg,abs,src,big,preview,stream,parts,esc,mon,TYPES,INDUSTRIES,sortPosts}=
 const $=id=>document.getElementById(id);
 const cap=t=>{t=(t||'').trim();return t.length>2&&!/[-–]\s*$/.test(t)&&!/^\d+$/.test(t)&&!/^image\d*$/i.test(t)&&!/^(img|dsc|untitled|psd)/i.test(t)};
 const tagHash=t=>'#'+t.replace(/\s*&\s*/g,'').replace(/[^\w]+/g,'');
-const short={};
-let tag='',who=null;
-let POSTS=[],PROFILE=null,cur='All',yr='All',view=[],vi=0,REELS=[];
+let who=null;
+let POSTS=[],PROFILE=null,cur='All',type='All',yr='All',view=[],vi=0,REELS=[];
 const get=u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(u);return r.json();});
 
 // The admin page (window.PF_EDIT) reuses this file as a live preview: it passes its own data in and handles clicks.
 const ED=window.PF_EDIT||null;let booted=false;
+// Cover shapes (width / height by item), so the wall is laid out before any image arrives. Covers missing here are measured when they load.
+let RATIO={},STORY={};
+const ratios=get('/data/covers.json').then(r=>{RATIO=Object.assign(r,RATIO);},()=>{});
+// Projects that have their own full page (/work/<name>/)
+get('/work/pages.json').then(r=>{STORY=r;},()=>{});
 function load(p,pr){
   POSTS=sortPosts(p.filter(x=>ED?x.items:x.status!=='draft'&&x.items&&x.items.length));PROFILE=pr;if(pr&&pr.driveKey)cfg.driveKey=pr.driveKey;
   if(pr)profile(pr);init();
 }
-if(ED)ED.ready({load,open:p=>open(p),tab:go,state:()=>({tab:curTab,tag:cur,year:yr})});
-else Promise.all([get('/data/posts.json'),get('/data/profile.json').catch(()=>null)]).then(([p,pr])=>load(p,pr)).catch(e=>{$('count').textContent='Could not load projects.';console.error(e);});
+if(ED)ratios.then(()=>{if(booted)render();});
+if(ED)ED.ready({load,open:p=>open(p),tab:go,state:()=>({tab:curTab,tag:cur,type,year:yr})});
+else Promise.all([get('/data/posts.json'),get('/data/profile.json').catch(()=>null),ratios]).then(([p,pr])=>load(p,pr)).catch(e=>{$('count').textContent='Could not load projects.';console.error(e);});
 
 
 const MS={Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11};
@@ -48,63 +53,164 @@ function profile(p){
   document.querySelectorAll('[data-link]').forEach(a=>{const k=a.dataset.link,v=L[k];if(!v){if(ED){a.classList.add('nolink');a.removeAttribute('href');}else a.remove();return;}a.classList.remove('nolink');a.href=k==='email'?'mailto:'+v:v;});
 }
 
-let counts,hlTags,years,covers;
+let years,cats,inds;
 function init(){
-  counts={};POSTS.forEach(p=>p.tags.forEach(t=>counts[t]=(counts[t]||0)+1));
-  hlTags=['All'].concat(INDUSTRIES.filter(t=>counts[t]));if(!hlTags.includes(cur))cur='All';
-  years=[...new Set(POSTS.map(p=>(p.date||'').slice(0,4)).filter(Boolean))].sort().reverse();if(yr!=='All'&&!years.includes(yr))yr='All';
-  const used=new Set();covers={};
-  hlTags.forEach(t=>{const pool=t==='All'?POSTS:POSTS.filter(p=>p.tags.includes(t));const p=pool.find(p=>!used.has(p.client)&&p.items[0]&&p.items[0].k!=='v')||pool[0];if(p&&p.items[0]){used.add(p.client);covers[t]=src(p.items[0],200);}});
+  const has=t=>POSTS.some(p=>p.tags.includes(t));
+  cats=TYPES.concat('Motion').filter(has);inds=INDUSTRIES.filter(has);
+  years=[...new Set(POSTS.map(yearOf).filter(Boolean))].sort().reverse();
+  if(!cats.includes(type))type='All';if(!inds.includes(cur))cur='All';if(!years.includes(yr))yr='All';
   render();reels();clientLinks();
   if(booted)return;booted=true;tab(fromHash()||'posts');
   const p=fromLink();if(p){history.replaceState(null,'',tabUrl(curTab));open(p);}
 }
+const yearOf=p=>(p.date||'').slice(0,4);
 // a project link is #p=<id>; ids of posts that were merged stay in "aka" so old links keep working
 function fromLink(){const h=location.hash.match(/^#p=(.+)/);if(!h)return null;const id=decodeURIComponent(h[1]);return POSTS.find(x=>x.id===id)||POSTS.find(x=>(x.aka||[]).includes(id))||null;}
-function drawHL(){
-  $('hl').innerHTML=hlTags.map(t=>'<button class="hli'+(t===cur?' on':'')+'" data-t="'+esc(t)+'" title="'+esc(t)+'"><span class="hring"><img loading="lazy" referrerpolicy="no-referrer" alt="" src="'+(covers[t]||'')+'"></span><span class="hlab">'+esc(t==='All'?'All work':(short[t]||t))+'</span></button>').join('');
-  $('hl').querySelectorAll('.hli').forEach(b=>b.onclick=()=>{cur=b.dataset.t;go('posts');render();});
+// ---------- filters: "Show me [all work] for [every industry] from [all years]" ----------
+function drawFilters(){
+  const sel=(id,label,v,all,list)=>'<select id="'+id+'" aria-label="'+label+'"'+(v==='All'?'':' class="set"')+'><option value="All">'+all+'</option>'+list.map(t=>'<option'+(t===v?' selected':'')+'>'+esc(t)+'</option>').join('')+'</select>';
+  const on=cur!=='All'||type!=='All'||yr!=='All'||who;
+  $('filters').innerHTML='<div class="fbar">'+(who?'<b>'+esc(who.name)+'</b>':'<span>Show me</span>'+sel('f-type','Kind of work',type,'All work',cats)+'<span>for</span>'+sel('f-ind','Industry',cur,'Every industry',inds)+'<span>from</span>'+sel('f-year','Year',yr,'All years',years))+(on?'<button type="button" id="f-clear" aria-label="Show all work">×</button>':'')+'</div>';
+  if(!who){$('f-type').onchange=e=>pick({cur,yr,type:e.target.value},'f-type');$('f-ind').onchange=e=>pick({type,yr,cur:e.target.value},'f-ind');$('f-year').onchange=e=>pick({type,cur,yr:e.target.value},'f-year');}
+  if(on)$('f-clear').onclick=()=>pick({});
 }
-function drawYears(){
-  const tagged=tag?' <button class="yr on" id="tagx">#'+esc(tagHash(tag).slice(1))+' ×</button>':'';
-  $('years').innerHTML='<select class="yrs" aria-label="Filter by year">'+[['All','All years']].concat(years.map(y=>[y,y])).map(([y,l])=>'<option value="'+y+'"'+(y===yr?' selected':'')+'>'+l+'</option>').join('')+'</select>'+tagged;
-  $('years').querySelector('select').onchange=e=>{yr=e.target.value;go('posts');render();};
-  if(tag)$('tagx').onclick=()=>{tag='';render();};
+// Change the filter. Tiles on screen glide to their new places.
+function pick(f,focus){
+  const before=named();
+  morph(()=>{
+    before.forEach(t=>t.style.viewTransitionName='');
+    type=f.type||'All';cur=f.cur||'All';yr=f.yr||'All';who=f.who||null;fly=false;
+    render();scrollTo({top:0,behavior:'instant'});if(focus&&$(focus))$(focus).focus({preventScroll:true});named();
+  }).then(()=>tiles.forEach(t=>t.style.viewTransitionName=''));
 }
-const PAGE=10,opened={};
+// Runs a change as a view transition where the browser has them, plainly where it doesn't
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function morph(fn){
+  if(calm||ED||!document.startViewTransition){fn();return Promise.resolve();}
+  const t=document.startViewTransition(fn);t.ready.catch(()=>{});return t.finished.catch(()=>{});
+}
+const onScreen=el=>{const r=el.getBoundingClientRect();return r.width&&r.bottom>0&&r.top<innerHeight;};
+const named=()=>curTab!=='posts'?[]:[...tiles.values()].filter(t=>t.isConnected&&onScreen(t)).slice(0,30).map(t=>{t.style.viewTransitionName='t'+t._n;return t;});
+
+// ---------- the wall: whole artworks in rows that always reach both edges ----------
+let fly=!calm&&!ED,groups=[],seq=0;const tiles=new Map();
+const tileOf=id=>{const b=tiles.get(id);return b&&b.isConnected?b.querySelector('.shot'):null;};
+const ratio=p=>Math.min(2.4,Math.max(.5625,(p.items[0]&&RATIO[p.items[0].s])||4/3));
+function tile(p){
+  if(!ED&&tiles.has(p.id))return tiles.get(p.id);
+  const b=document.createElement('button');b.type='button';b.className='post';b.dataset.id=p.id;b._p=p;b._n=seq++;
+  if(ED&&p.status==='draft')b.classList.add('isdraft');
+  const it=p.items[0],vid=it&&p.items.every(i=>i.k==='v');
+  b.innerHTML='<span class="shot">'+(it?'<img loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="" src="'+esc(src(it,800))+'">':'<span class="noitems">No images yet</span>')+(vid?'<svg class="ic"><use href="#i-play"/></svg>':'')+'</span><span class="cap"><b>'+esc(p.title)+'</b><small>'+esc(p.client)+'</small></span>';
+  const im=b.querySelector('img');
+  if(im)im.addEventListener('load',()=>{const r=Math.round(im.naturalWidth/im.naturalHeight*1000)/1000;if(im.naturalWidth>1&&Math.abs(r-(RATIO[it.s]||0))>.02){RATIO[it.s]=r;relayout();}});
+  b.onclick=()=>ED?ED.post(p):openFrom(p,b.querySelector('.shot'));
+  if(ED)ED.tile(b,p);
+  tiles.set(p.id,b);return b;
+}
+// Split a list into rows whose heights stay as close as possible to the target height
+function split(list,W,gap,H){
+  const n=list.length,best=[0],from=[0];
+  for(let j=1;j<=n;j++){best[j]=Infinity;let sum=0;
+    for(let i=j-1;i>=0;i--){sum+=ratio(list[i]);const k=j-i,h=(W-gap*(k-1))/sum;
+      const off=Math.log(h/H),c=best[i]+off*off*(off<0?1.6:1);if(c<best[j]){best[j]=c;from[j]=i;}
+      if(h<H*.4)break;}}
+  const rows=[];for(let j=n;j>0;j=from[j])rows.unshift(list.slice(from[j],j));return rows;
+}
+function fill(el,list,H){
+  const W=el.clientWidth;if(!W)return;
+  const gap=parseFloat(getComputedStyle(el).columnGap)||16;
+  const rows=split(list,W,gap,H),key=rows.map(r=>r.map(p=>p.id+':'+ratio(p)).join()).join('|')+(ED?Math.random():'');
+  if(el._key===key)return;el._key=key;
+  el.replaceChildren(...rows.map(r=>{
+    const d=document.createElement('div'),sum=r.reduce((a,p)=>a+ratio(p),0);d.className='line';
+    const cap=sum>1.2?H*2.1:H*1.5; // a lone portrait keeps a sensible height
+    if((W-gap*(r.length-1))/sum>cap)d.style.maxWidth=Math.round(sum*cap+gap*(r.length-1))+'px';
+    r.forEach(p=>{const t=tile(p);t.style.flexGrow=ratio(p);t.style.setProperty('--r',ratio(p));d.append(t);});return d;}));
+}
+function layout(){
+  if(!booted&&!POSTS.length||curTab!=='posts')return;
+  const w=innerWidth,H=w<600?215:w<1000?250:w<1600?300:340;
+  groups.forEach(g=>fill(g.el,g.list,g.lead&&w>=1000?H*1.12:H));measure();
+}
+let rl;const relayout=()=>{clearTimeout(rl);rl=setTimeout(layout,120);};
+let lastW=0;new ResizeObserver(e=>{const w=Math.round(e[0].contentRect.width);if(w&&w!==lastW){lastW=w;layout();}}).observe($('p-posts'));
+
 function render(){
-  drawHL();drawYears();
-  const list=POSTS.filter(p=>(cur==='All'||p.tags.includes(cur))&&(yr==='All'||(p.date||'').startsWith(yr))&&(!tag||p.tags.includes(tag))&&(!who||who.ids.includes(p.id)));
-  const filtered=cur!=='All'||yr!=='All'||tag||who;
-  $('count').innerHTML=esc([who?who.name:'',cur==='All'?'':cur,yr==='All'?'':yr].filter(Boolean).join(' · ')+(filtered&&!list.length?' · nothing here yet':''))+(who?' <button class="yr" id="whox">Show all work</button>':'');
-  if(who)$('whox').onclick=()=>{who=null;render();};
-  const feat=list.filter(p=>p.featured),rest=list.filter(p=>!p.featured);
-  $('feat').hidden=!feat.length;
-  fill($('fgrid'),feat,true);
-  $('top-clients').hidden=!!filtered;
-  // "More projects" split by category: each post goes under its first category; video-only posts under Motion
-  const groups=TYPES.concat(['Motion']).map(c=>[c,[]]),byName=Object.fromEntries(groups);
-  rest.forEach(p=>{const c=p.tags.find(t=>TYPES.includes(t))||'Motion';byName[c].push(p);});
-  const box=$('cats');box.innerHTML='';
-  groups.filter(([,l])=>l.length).forEach(([c,l])=>{
-    const h=document.createElement('h2');h.className='sech cat';h.innerHTML=esc(c)+' <small>'+l.length+'</small>';
-    const g=document.createElement('div');g.className='feed';box.append(h,g);
-    const short=!ED&&!opened[c]&&l.length>PAGE+2;fill(g,short?l.slice(0,PAGE):l,false);
-    if(short)box.append(more('Show all '+l.length,()=>{opened[c]=true;fill(g,l,false);}));
-  });
+  if(ED)tiles.clear();drawFilters();
+  const plain=cur==='All'&&type==='All'&&yr==='All'&&!who;
+  const isType=p=>type==='All'||p.tags.includes(type)||(type==='Motion'&&p.items.length&&p.items.every(i=>i.k==='v'));
+  const list=POSTS.filter(p=>(cur==='All'||p.tags.includes(cur))&&isType(p)&&(yr==='All'||yearOf(p)===yr)&&(!who||who.ids.includes(p.id)));
+  $('count').textContent=list.length?'':'Nothing here yet.';
+  // Without a filter the featured projects (or the newest five) open the wall
+  let lead=[];if(plain){lead=list.filter(p=>p.featured);if(!lead.length&&!ED)lead=list.slice(0,5);}
+  const rest=list.filter(p=>!lead.includes(p));
+  $('lead')._key='';$('lead').innerHTML='';groups=lead.length?[{el:$('lead'),list:lead,lead:true}]:[];
+  const wall=$('wall');wall.innerHTML='';
+  const ys=[...new Set(rest.map(yearOf))];
+  ys.forEach(y=>{const s=document.createElement('section'),el=document.createElement('div');s.className='year';s.id='y'+(y||'other');s.innerHTML='<h2>'+esc(y||'Undated')+'</h2>';el.className='rows';s.append(el);wall.append(s);groups.push({el,list:rest.filter(p=>yearOf(p)===y)});});
+  document.body.classList.toggle('fly',fly&&plain);document.body.classList.toggle('filtered',!plain);
+  drawRail(ys);sky(fly&&plain?rest:[]);layout();
+}
+function drawRail(ys){
+  $('rail').innerHTML=ys.length>2?ys.map(y=>'<a href="#y'+y+'">'+esc(y)+'</a>').join(''):'';
+  $('rail').querySelectorAll('a').forEach(a=>a.onclick=e=>{e.preventDefault();const s=$(a.hash.slice(1));if(s)s.scrollIntoView();});
+}
+
+// ---------- the flight: scroll moves a camera past the work, then the first projects land in the wall ----------
+let flyers=[],landers=[],stageH=0,queued=false;
+const DEPTH=1000,STEP=430,clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),smooth=x=>x*x*(3-2*x);
+function sky(rest){
+  const box=$('sky');box.innerHTML='';flyers=[];if(!rest.length)return;
+  const pool=rest.filter(p=>p.items[0]&&p.items[0].k==='i'),n=Math.min(innerWidth<700?11:16,pool.length);
+  for(let i=0;i<n;i++){const p=pool[Math.floor(i*pool.length/n)],el=document.createElement('div');el.className='flyer';
+    el.innerHTML='<img decoding="async" referrerpolicy="no-referrer" alt="" src="'+esc(src(p.items[0],800))+'">';
+    const im=el.firstChild;im.onload=()=>el.classList.add('in');im.onerror=()=>el.remove();
+    el.onclick=()=>openFrom(p,el);box.append(el);flyers.push({el,r:ratio(p),a:i*2.399+.5,z:-i*STEP});}
+}
+function measure(){
+  const st=$('stage');stageH=st.offsetHeight;landers=[];
+  if(document.body.classList.contains('fly')){
+    const w=innerWidth,vh=innerHeight,cx=w/2,cy=vh/2,size=Math.sqrt(w*vh)*.3;
+    flyers.forEach(f=>{f.w=Math.min(size*Math.sqrt(f.r),w*.62);f.el.style.width=f.w+'px';f.el.style.aspectRatio=f.r;
+      f.x=Math.cos(f.a)*(w*.42+f.w*.3);f.y=Math.sin(f.a)*(vh*.44+f.w/f.r*.25);});
+    const o=st.getBoundingClientRect();
+    landers=[...$('lead').querySelectorAll('.post')].map((el,i)=>{el.style.transform='';const r=el.getBoundingClientRect(),a=i*2.399+2;
+      return {el,x:cx+Math.cos(a)*w*.75-(r.left+r.width/2),y:cy+Math.sin(a)*vh*.65-(r.top-o.top+r.height/2)};});
+  }
+  frame();
+}
+function frame(){
+  queued=false;if(curTab!=='posts')return;
+  const flying=document.body.classList.contains('fly');let p=1;
+  if(flying){
+    const run=$('runway').offsetHeight-stageH;p=run>0?clamp((scrollY-$('runway').offsetTop)/run,0,1):1;
+    const cam=clamp(p/.86,0,1)*(flyers.length*STEP+500);
+    flyers.forEach(f=>{const d=f.z+cam,o=clamp((d+2900)/1500,0,1)*clamp((720-d)/260,0,1);
+      f.el.style.visibility=o?'visible':'hidden';if(!o)return;
+      f.el.style.opacity=o.toFixed(3);f.el.style.transform='translate(-50%,-50%) translate3d('+f.x.toFixed(1)+'px,'+f.y.toFixed(1)+'px,'+d.toFixed(1)+'px)';});
+    landers.forEach((l,i)=>{const t=clamp((p-.5-i*.018)/.4,0,1),e=1-smooth(t);
+      l.el.style.opacity=clamp(t*5,0,1);l.el.style.setProperty('--cap',clamp((t-.8)*5,0,1));l.el.style.visibility=t?'visible':'hidden';
+      l.el.style.transform=e?'translate3d('+(l.x*e).toFixed(1)+'px,'+(l.y*e).toFixed(1)+'px,'+(-3200*e).toFixed(1)+'px)':'';});
+    const q=clamp(p/.3,0,1);$('title').style.opacity=(1-q).toFixed(3);$('title').style.transform='translate3d(0,0,'+(q*420).toFixed(0)+'px)';$('title').style.visibility=q<1?'visible':'hidden';
+  }
+  else $('title').removeAttribute('style');
+  document.body.classList.toggle('landed',p>.97);
+  let now='';groups.forEach(g=>{if(!g.lead&&g.el.getBoundingClientRect().top<innerHeight*.5)now=g.el.parentNode.id;});
+  $('rail').querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.hash==='#'+now));
+}
+const queue=()=>{if(!queued){queued=true;requestAnimationFrame(frame);}};
+addEventListener('scroll',queue,{passive:true});addEventListener('resize',relayout);
+const land=()=>scrollTo({top:$('runway').offsetTop+$('runway').offsetHeight-stageH});
+$('skip').onclick=land;
+$('lead').addEventListener('focusin',e=>{if(!document.body.classList.contains('landed')&&e.target.matches(':focus-visible'))land();});
+// Open a project: its cover grows into the project view
+function openFrom(p,el){
+  el.style.viewTransitionName='shot';
+  morph(()=>{el.style.viewTransitionName='';open(p);const ph=body.querySelector('.pg>*');if(ph&&!calm)ph.style.viewTransitionName='shot';})
+    .then(()=>{const ph=body.querySelector('.pg>*');if(ph)ph.style.viewTransitionName='';});
 }
 function more(label,fn){const b=document.createElement('button');b.className='more';b.textContent=label;b.onclick=()=>{fn();b.remove();};return b;}
-function fill(grid,list,big){
-  grid.innerHTML='';grid.classList.toggle('big',big);
-  list.forEach(p=>{
-    const b=document.createElement('button');b.className='post';
-    const n=p.items.length,vid=n&&p.items.every(i=>i.k==='v');
-    const icon=vid?'i-reel':(n>1?'i-multi':'');
-    b.dataset.id=p.id;if(ED&&p.status==='draft')b.classList.add('isdraft');
-    b.innerHTML='<span class="shot">'+(p.items[0]?'<img loading="lazy" referrerpolicy="no-referrer" alt="'+esc(p.title)+'" src="'+src(p.items[0],big?1000:600)+'">':'<span class="noitems">No images yet</span>')+(icon?'<svg class="ic"><use href="#'+icon+'"/></svg>':'')+'</span><span class="ov"><b>'+esc(p.title)+'</b><small>'+esc(p.client)+' · '+mon(p.date)+'</small></span>';
-    b.onclick=()=>ED?ED.post(p):open(p);grid.appendChild(b);if(ED)ED.tile(b,p);
-  });
-}
 // Reels: one tile per video item, from every post that has videos (they stay in Projects too)
 function reels(){
   REELS=[];POSTS.forEach(p=>{const vs=p.items.filter(it=>it.k==='v');vs.forEach((it,i)=>REELS.push({it,p,i,n:vs.length}));});
@@ -124,7 +230,6 @@ function reels(){
   document.querySelector('.tabs [data-tab="reels"]').hidden=!REELS.length;
 }
 // Animated tiles: a muted looping preview plays on hover (desktop) or for the one reel most in view (touch)
-const calm=matchMedia('(prefers-reduced-motion: reduce)').matches||(navigator.connection&&navigator.connection.saveData);
 function prev(b,on){
   if(on){
     if(!stream(b._it))return;
@@ -135,7 +240,7 @@ function prev(b,on){
   }else if(b._pv){b._pv.pause();}
 }
 function previews(g){
-  if(calm)return;
+  if(calm||(navigator.connection&&navigator.connection.saveData))return;
   const tiles=[...g.querySelectorAll('.reel')];
   // hover only: Drive throttles visitors who stream many videos at once, so no scroll-triggered previews
   if(matchMedia('(hover: hover)').matches)tiles.forEach(b=>{let h;b.addEventListener('mouseenter',()=>{h=setTimeout(()=>prev(b,true),350);});b.addEventListener('mouseleave',()=>{clearTimeout(h);prev(b,false);});});
@@ -150,9 +255,10 @@ function tab(name){curTab=name;
   document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===name));
   document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id==='p-'+name));
   document.body.classList.toggle('tab-posts',name==='posts');
+  if(name==='posts')layout();
   const g=$('rgrid');if(name!=='reels'){if(g._stop)g._stop();g.querySelectorAll('video.prv').forEach(v=>v.pause());}
 }
-document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>go(b.dataset.tab));
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{const same=b.dataset.tab===curTab;go(b.dataset.tab);scrollTo({top:0,behavior:same?'smooth':'instant'});});
 
 // Plays a video item straight away; falls back to Drive's own player if the file can't stream
 function player(el,it){
@@ -167,10 +273,10 @@ const SHOW=8;
 // nav: true when the address already points at this project (Back/Forward)
 function open(p,nav){
   view=[];
-  const av=PROFILE&&PROFILE.avatar?abs(PROFILE.avatar):'/avatar.jpg';
-  let head='<div class="phead"><img class="mini" alt="" src="'+esc(av)+'"><div><b>'+esc(p.title)+'</b><small>'+esc(p.client)+' · '+mon(p.date)+'</small></div><button class="share" id="pshare" title="Share this project" aria-label="Share this project"><svg><use href="#i-share"/></svg>Share</button></div>';
-  let side='<div class="tags">'+p.tags.map(t=>'<button type="button" data-t="'+esc(t)+'">'+esc(tagHash(t))+'</button>').join('')+'</div>';
+  const head='<header class="phead"><h2>'+esc(p.title)+'</h2><p>'+esc(p.client)+'</p></header>';
+  let side=(STORY[p.id]?'<p class="pfull"><a class="btn" href="/work/'+STORY[p.id]+'/">See the full story ›</a></p>':'');
   if(p.text)side+='<p class="ptext">'+esc(p.text).replace(/\n/g,'<br>')+'</p>';
+  side+='<dl class="facts"><div><dt>Date</dt><dd>'+mon(p.date)+'</dd></div>'+(p.tags.length?'<div><dt>Type</dt><dd class="tags">'+p.tags.map(t=>'<button type="button" data-t="'+esc(t)+'">'+esc(t)+'</button>').join('')+'</dd></div>':'')+'</dl>';
   let h='<div class="pg">';
   p.items.forEach((it,i)=>{
     const late=!ED&&p.items.length>SHOW+2&&i>=SHOW?' late':'';
@@ -188,19 +294,21 @@ function open(p,nav){
   h+='</div>';
   const i=POSTS.indexOf(p),next=POSTS[(i+1)%POSTS.length];
   const wa=((PROFILE&&PROFILE.links)||{}).whatsapp;
-  const foot='<div class="pfoot">'+(wa?'<a class="btn wa" href="'+esc(wa)+'" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Discuss a project</a>':'')+(next&&next!==p?'<button type="button" class="btn" id="pnext">Next project: '+esc(next.title)+' ›</button>':'')+'</div>';
-  body.innerHTML='<div class="pv"><div class="pmain">'+head+h+'</div><aside class="pside">'+side+'</aside>'+foot+'</div>';
+  const foot=next&&next!==p?'<button type="button" class="next" id="pnext">'+(next.items[0]?'<img loading="lazy" referrerpolicy="no-referrer" alt="" src="'+src(next.items[0],1600)+'">':'')+'<span><small>Next project</small><strong>'+esc(next.title)+'</strong></span></button>':'';
+  const side2='<p class="pact">'+(wa?'<a class="pill" href="'+esc(wa)+'" target="_blank" rel="noopener">Discuss a project</a>':'')+'<button type="button" class="share" id="pshare"><svg><use href="#i-share"/></svg>Share</button></p>';
+  body.innerHTML='<div class="pv"><aside class="pside">'+head+side+side2+'</aside><div class="pmain">'+h+'</div></div>'+foot;
   const late=body.querySelectorAll('.late');
   if(late.length)body.querySelector('.pg').after(more('Show all '+p.items.length,()=>late.forEach(x=>x.classList.remove('late'))));
   body.querySelectorAll('.v').forEach(v=>{if(v.dataset.src.startsWith('d:'))v.addEventListener('click',()=>{v.classList.add('play');player(v,{s:v.dataset.src});},{once:true});});
   body.querySelectorAll('.zoom').forEach(z=>z.addEventListener('click',()=>show(+z.dataset.n)));
-  body.querySelectorAll('img').forEach(im=>im.addEventListener('error',()=>{const t=im.closest('.ph,.v');if(t)t.remove();}));
-  body.querySelectorAll('.tags button').forEach(b=>b.onclick=()=>{const t=b.dataset.t;cur='All';yr='All';who=null;tag='';if(INDUSTRIES.includes(t))cur=t;else tag=t;dlg.close();go('posts');render();scrollTo(0,0);});
+  body.querySelectorAll('img').forEach(im=>im.addEventListener('error',()=>{const t=im.closest('.ph,.v')||im;t.remove();}));
+  body.querySelectorAll('.tags button').forEach(b=>b.onclick=()=>{const t=b.dataset.t;dlg.close();go('posts');pick(INDUSTRIES.includes(t)?{cur:t}:{type:t});});
   const url='#p='+encodeURIComponent(p.id);
   if(!nav){if(dlg.open)history.replaceState(history.state,'',url);else{history.pushState({p:1},'',url);pushed=true;}}else pushed=!!(history.state&&history.state.p);
   $('pshare').onclick=()=>share(p);
   if($('pnext'))$('pnext').onclick=()=>open(next);
-  if(!dlg.open)dlg.showModal();dlg.scrollTop=0;
+  dlg.dataset.id=p.id;if(!dlg.open)dlg.showModal();dlg.scrollTop=0;
+  const s=body.querySelector('.pside');s.classList.toggle('still',s.offsetHeight<innerHeight-100);
 }
 function toast(m){const t=$('toast');const host=lb.open?lb:dlg.open?dlg:document.body;if(t.parentNode!==host)host.appendChild(t);t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2500);}
 async function share(p){
@@ -228,7 +336,11 @@ $('lbo').onclick=()=>{const p=view[vi]&&view[vi].post;lb.close();if(p)open(p);};
 lb.addEventListener('close',()=>{lbm.innerHTML='';});$('lbp').onclick=()=>show(vi-1);$('lbn').onclick=()=>show(vi+1);
 lb.addEventListener('click',e=>{if(e.target===lb||e.target===lbm)lb.close();});
 lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(vi-1);if(e.key==='ArrowRight')show(vi+1);});
-$('px').onclick=()=>dlg.close();
+// × sends the first image back to its tile; Esc and Back simply close
+$('px').onclick=()=>{const ph=body.querySelector('.pg>*'),t=dlg.dataset.id&&tileOf(dlg.dataset.id);
+  if(!ph||!t||!onScreen(t)||dlg.scrollTop>innerHeight/2)return dlg.close();
+  ph.style.viewTransitionName='shot';
+  morph(()=>{dlg.close();t.style.viewTransitionName='shot';}).then(()=>t.style.viewTransitionName='');};
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();});
 
 function logos(id,list){const el=$(id);if(!el||!list)return;el.innerHTML=list.map(([n,i])=>'<div class="lg" title="'+esc(n)+'"><img loading="lazy" alt="'+esc(n)+'" src="/logos/'+i+'.svg"><span>'+esc(n)+'</span></div>').join('');}
@@ -245,10 +357,8 @@ function clientLinks(){
     const ids=POSTS.filter(p=>{const t=norm(p.client+' '+p.title);return keys.some(k=>t.includes(k));}).map(p=>p.id);
     if(!ids.length)return;
     el.classList.add('has');el.tabIndex=0;el.setAttribute('role','button');
-    el.onclick=()=>{who={name,ids};cur='All';yr='All';tag='';go('posts');render();scrollTo(0,0);};
+    el.onclick=()=>{go('posts');pick({who:{name,ids}});};
     el.onkeydown=e=>{if(e.key==='Enter')el.onclick();};
   });
-  const top=['nestle','astrazeneca','bayer','novartis','accor-makkah-madinah','air-arabia','dubai-municipality','nusuk'],all=CLIENTS.concat(BRANDS);
-  $('top-clients').innerHTML=top.map(i=>all.find(c=>c[1]===i)).filter(Boolean).map(([n,i])=>'<img alt="'+esc(n)+'" src="/logos/'+i+'.svg">').join('');
 }
 })();

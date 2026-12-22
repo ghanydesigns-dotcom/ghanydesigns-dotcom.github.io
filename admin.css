@@ -1,6 +1,6 @@
 /* Editor chrome on top of the live site (style.css is loaded before this file). Everything here is prefixed a- */
 .adm{--a-bg:#121212;--a-line:#2e2e2e;--a-mut:#a8a8a8;--a-acc:#0095f6;--a-red:#ed4956;--a-bar:52px}
-.adm body,body.adm{padding-top:var(--a-bar)}
+.adm body,body.adm{padding-top:var(--a-bar);--top:var(--a-bar)}
 body.adm:has(.a-login:not([hidden])){padding-top:0}
 .a-login{min-height:100vh;display:grid;place-items:center;padding:20px;background:#000;color:#f5f5f5;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif}
 .a-login[hidden]{display:none}
@@ -66,7 +66,7 @@ a[data-link].nolink:hover{opacity:.7}
 .post.a-changed:after,.reel.a-changed:after{content:"";position:absolute;top:8px;left:8px;width:9px;height:9px;border-radius:50%;background:#f5c518;box-shadow:0 0 0 2px rgba(0,0,0,.5)}
 .post.a-sel,.reel.a-sel{outline:3px solid var(--a-acc);outline-offset:-3px}
 .noitems{position:absolute;inset:0;display:grid;place-items:center;color:var(--a-mut);font-size:.8rem;background:#161616}
-.a-act{position:absolute;left:6px;bottom:6px;z-index:3;display:flex;gap:4px;opacity:0;transition:opacity .15s}
+.a-act{position:absolute;right:8px;top:8px;z-index:3;display:flex;gap:4px;opacity:0;transition:opacity .15s}
 .post:hover .a-act,.post:focus-within .a-act,.post.isdraft .a-act,.post.a-sel .a-act{opacity:1}
 @media(hover:none){.a-act{opacity:1}}
 .a-act span{background:rgba(0,0,0,.75);color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:2px 9px;font-size:.72rem;font-weight:600;cursor:pointer;line-height:1.5}
@@ -118,7 +118,7 @@ a[data-link].nolink:hover{opacity:.7}
 .a-toast.bad{background:#3a1418;border-color:var(--a-red)}
 
 /* leave room for the drawer on wide screens so the preview stays visible */
-@media(min-width:1000px){body.a-open{padding-right:420px}}
+@media(min-width:1000px){body.a-open{padding-right:420px}body.a-open :is(.bar,.filters){right:420px}body.a-open .rail{display:none}}
 @media(max-width:735px){
   .adm{--a-bar:50px}
   .a-bar{gap:6px;padding:0 8px}

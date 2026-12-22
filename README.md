@@ -5,7 +5,8 @@ Admin: https://ghanydesigns-dotcom.github.io/admin.html (sign in with a fine-gra
 
 The main page is the Astro site in `site/`. The files below make the all-projects page at `/projects/`.
 
-- `projects/index.html`, `style.css`, `script.js`: Instagram-style profile, filters, post viewer
+- `projects/index.html`, `style.css`, `script.js`: scroll flight, wall of all projects, filters, project viewer
+- `data/covers.json`: width / height of the cover images, so the wall is laid out before they load. Optional: covers that are missing are measured in the browser
 - `common.js`: helpers shared by the site and the admin page
 - `data/posts.json`: every post, one per line. `{id, title, client, date, tags[], status: published|draft, text?, items[]}`; each item is `{s, k, c?, cs?}` where `s` is `d:<Drive id>`, `b:<Behance CDN path>` or `u:<path in repo>`, `k` is `i` image / `v` video / `p` PDF, `c` caption, `cs` case text `[message, concept, decision, challenge]`. The first item is the cover. Drafts are hidden on the site but visible in this public repo.
 - `data/profile.json`: name, bio, about, links, avatar

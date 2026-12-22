@@ -135,12 +135,12 @@ function renderPostForm(){
   const firstCat=p.tags.find(t=>TYPES.includes(t));
   $('a-dbody').innerHTML=
     '<div class="a-seg" id="f-status"><button data-s="published" class="'+(p.status!=='draft'?'on':'')+'">Published</button><button data-s="draft" class="'+(p.status==='draft'?'on':'')+'">Draft</button></div>'+
-    '<p class="a-mut">'+(p.status==='draft'?'Hidden on the site.':'Visible on the site after you publish changes.')+(p._new?'':' Link: /#p='+esc(p.id))+'</p>'+
+    '<p class="a-mut">'+(p.status==='draft'?'Hidden on the site.':'Visible on the site after you publish changes.')+(p._new?'':' Link: /projects/#p='+esc(p.id))+'</p>'+
     '<label class="a-row a-feat"><input type="checkbox" id="f-feat"'+(p.featured?' checked':'')+'> ★ Featured <small>(shown above the other projects)</small></label>'+
     field('Title','<input id="f-title" value="'+esc(p.title)+'" placeholder="e.g. Spell of Clarity key visual">')+
     '<div class="a-two">'+field('Client or brand','<input id="f-client" list="f-clients" value="'+esc(p.client)+'">')+field('Date','<input id="f-date" type="date" value="'+esc(p.date||'')+'">')+'</div>'+
     '<datalist id="f-clients">'+clients.map(c=>'<option value="'+esc(c)+'">').join('')+'</datalist>'+
-    chips('Categories',TYPES,p.tags,firstCat?'shown under “'+esc(firstCat)+'”':'pick one; the first is its section')+
+    chips('Categories',TYPES,p.tags,firstCat?'':'pick at least one')+
     chips('Industries',INDUSTRIES,p.tags)+
     chips('Other tags',others,p.tags)+
     '<div class="a-row"><input id="f-newtag" placeholder="New tag"><button class="a-btn" id="f-addtag">Add</button></div>'+
