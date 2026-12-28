@@ -1,6 +1,6 @@
 import { defineConfig } from 'astro/config';
 
-// The main site. The all-projects page (/projects/) and the admin page are plain files in the repository root.
+// The project pages (/work/...). The main page and the admin page are plain files in the repository root.
 export default defineConfig({
   site: 'https://ghanydesigns-dotcom.github.io',
   trailingSlash: 'always',

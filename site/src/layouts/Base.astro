@@ -30,8 +30,9 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
     <header class:list={['bar', project && 'on-project']}>
       <a class="bar-name" href={base}>{profile.name}</a>
       <nav aria-label="Main">
-        <a class="to-work" href={`${base}#work`}>Work</a>
-        <a href="/projects/">All projects</a>
+        <a href="/#projects">Projects</a>
+        <a href="/#clients">Clients</a>
+        <a href="/#about">About</a>
         <a class="pill" href={profile.links.whatsapp} target="_blank" rel="noopener">{project ? 'Discuss a project' : 'Contact'}</a>
       </nav>
     </header>
