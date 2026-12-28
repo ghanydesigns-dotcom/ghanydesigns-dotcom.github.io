@@ -1,4 +1,4 @@
-// Live-preview editor. After sign-in it loads the real site (projects/index.html + style.css + script.js) into this page,
+// Live-preview editor. After sign-in it loads the real site (index.html + style.css + script.js) into this page,
 // feeds it the data from the repository, and adds editing on top. Changes show instantly and are committed
 // to the repository in one go with "Publish changes".
 (function(){
@@ -82,7 +82,7 @@ async function signIn(){
 }
 function loadScript(u){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>no(new Error('Could not load '+u));document.body.appendChild(s);});}
 async function bootSite(){
-  const html=await (await fetch('/projects/index.html',{cache:'no-cache'})).text();
+  const html=await (await fetch('/index.html',{cache:'no-cache'})).text();
   const doc=new DOMParser().parseFromString(html,'text/html');
   doc.querySelectorAll('link[rel=stylesheet]').forEach(l=>{const n=document.createElement('link');n.rel='stylesheet';n.href=l.getAttribute('href');$('admincss').before(n);});
   const scripts=[...doc.querySelectorAll('body script[src]')].map(s=>s.getAttribute('src')).filter(s=>!/^\/common\.js/.test(s));
@@ -135,7 +135,7 @@ function renderPostForm(){
   const firstCat=p.tags.find(t=>TYPES.includes(t));
   $('a-dbody').innerHTML=
     '<div class="a-seg" id="f-status"><button data-s="published" class="'+(p.status!=='draft'?'on':'')+'">Published</button><button data-s="draft" class="'+(p.status==='draft'?'on':'')+'">Draft</button></div>'+
-    '<p class="a-mut">'+(p.status==='draft'?'Hidden on the site.':'Visible on the site after you publish changes.')+(p._new?'':' Link: /projects/#p='+esc(p.id))+'</p>'+
+    '<p class="a-mut">'+(p.status==='draft'?'Hidden on the site.':'Visible on the site after you publish changes.')+(p._new?'':' Link: /#p='+esc(p.id))+'</p>'+
     '<label class="a-row a-feat"><input type="checkbox" id="f-feat"'+(p.featured?' checked':'')+'> ★ Featured <small>(shown above the other projects)</small></label>'+
     field('Title','<input id="f-title" value="'+esc(p.title)+'" placeholder="e.g. Spell of Clarity key visual">')+
     '<div class="a-two">'+field('Client or brand','<input id="f-client" list="f-clients" value="'+esc(p.client)+'">')+field('Date','<input id="f-date" type="date" value="'+esc(p.date||'')+'">')+'</div>'+

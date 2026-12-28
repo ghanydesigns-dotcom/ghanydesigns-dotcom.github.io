@@ -1,6 +1,6 @@
 name: Publish site
-# Publishes the Astro site (site/) at the main address, together with the plain files in the repository root:
-# the all-projects page (/projects/), the admin page, data and uploads. If the build fails nothing is published,
+# Publishes the plain files in the repository root (the main page, the admin page, data and uploads)
+# together with the project pages (/work/...) that Astro builds from site/. If the build fails nothing is published,
 # so the last good version stays online.
 # Needs Settings > Pages > Source set to "GitHub Actions". Until then the publish step is skipped.
 on:

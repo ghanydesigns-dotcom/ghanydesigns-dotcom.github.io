@@ -1,4 +1,4 @@
-/* All-projects page (/projects/). Same look as the main page in site/: black, Inter, one accent on the contact button. */
+/* Main page (index.html). Same look as the project pages in site/: black, Inter, one accent on the contact button. */
 :root{--bg:#000;--card:#1d1d1f;--line:#333336;--txt:#f5f5f7;--mut:#a1a1a6;--accent:#ffb866;
   --side:clamp(20px,3vw,40px);--bar:52px;--top:0px;--ease:cubic-bezier(.16,1,.3,1);color-scheme:dark}
 @view-transition{navigation:auto}
@@ -35,22 +35,45 @@ svg{width:24px;height:24px}
 .sub{margin:14px 0 56px;font-size:clamp(19px,2vw,24px);line-height:1.35;font-weight:600;letter-spacing:-.02em;color:#86868b;text-wrap:balance}
 .count{padding:0 var(--side);color:var(--mut)}.count:empty{display:none}
 
+/* The intro: the sentence arrives in three parts, each with the screen to itself. Without the flight it is a plain heading. */
+.intro h1{font-size:17px;line-height:25px;font-weight:600;color:var(--mut)}
+.tell{font-size:clamp(48px,10vw,152px);line-height:1;font-weight:600;letter-spacing:-.045em;text-wrap:balance}
+body:not(.fly) .intro{padding:calc(var(--bar) + 96px) var(--side) 0}
+body:not(.fly) .tell{margin-top:12px;font-size:clamp(48px,8vw,112px)}
+body:not(.fly) :is(.deck,#iskip),:is(.filtered,.adm) .intro{display:none}
+.fly .intro{position:relative;z-index:3;height:400vh;pointer-events:none}
+.fly .istage{position:sticky;top:0;height:100vh;height:100svh;perspective:1000px;overflow:clip;text-align:center}
+.fly .intro h1{position:absolute;inset:calc(var(--bar) + 7vh) 0 auto}
+.fly .tell span{position:absolute;inset:0;display:grid;place-items:center;padding:0 var(--side) 6vh;will-change:transform}
+.fly .tell span:nth-child(2){padding-bottom:34vh}
+.fly .tell span+span{opacity:0}
+.fly .tell span:first-child{animation:focus 1.4s var(--ease) backwards}
+@keyframes focus{from{opacity:0;filter:blur(24px);scale:.86}}
+#iskip{position:absolute;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));translate:-50% 0;pointer-events:auto}
+@media(max-width:760px){#iskip{bottom:calc(76px + env(safe-area-inset-bottom))}}
+.deck{position:absolute;left:50%;top:66%;transform-style:preserve-3d}
+.deck img{position:absolute;width:clamp(150px,25vw,400px);aspect-ratio:4/3;translate:-50% -50%;object-fit:cover;border-radius:16px;background:var(--card);box-shadow:0 20px 60px rgb(0 0 0/.6);opacity:0;will-change:transform}
+/* The flight waits behind the last screen of the intro */
+.fly .runway{margin-top:-100vh}
+
 /* The flight: script moves the covers in depth as the page scrolls */
 .stage{position:relative;padding:calc(var(--bar) + 68px) var(--side) 0}
 .title,.sky{display:none}
-.title h1{font-size:clamp(48px,9vw,128px);line-height:1;font-weight:600;letter-spacing:-.045em}
-body:not(.fly,.filtered,.adm) .title{display:block;margin-bottom:40px}body:not(.fly) .title button{display:none}
-.fly .runway::after{content:"";display:block;height:300vh}
+.words{display:grid;font-size:clamp(48px,9vw,128px);line-height:1;font-weight:600;letter-spacing:-.045em}
+.words span{grid-area:1/1;padding-bottom:.08em;opacity:0;filter:blur(14px);transform:translateY(.35em);transition:opacity .4s,filter .5s,transform .7s var(--ease)}
+.words .on{opacity:1;filter:none;transform:none}
+.fly .runway::after{content:"";display:block;height:360vh}
 .fly .stage{position:sticky;top:0;min-height:100vh;min-height:100svh;perspective:1000px;perspective-origin:50% 50vh;overflow-x:clip}
 .fly .sky{display:block;position:absolute;inset:0 0 auto;height:100vh;transform-style:preserve-3d}
 .fly .title{position:absolute;inset:0 0 auto;height:100vh;height:100svh;z-index:2;display:grid;align-content:center;justify-items:center;gap:10px;text-align:center;pointer-events:none}
-.fly .title h1{text-shadow:0 0 60px rgb(0 0 0/.7)}
+.fly .words{text-shadow:0 0 60px rgb(0 0 0/.7)}
 .title button{pointer-events:auto}
 .fly :is(.lead,.lead .line){transform-style:preserve-3d}
 .fly .lead .cap{opacity:var(--cap,1)}
 .flyer{position:absolute;left:50%;top:50%;border-radius:14px;overflow:clip;background:var(--card);cursor:pointer;visibility:hidden;will-change:transform}
 .flyer img{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}
 .flyer.in img{opacity:1}
+.flyer .ic{position:absolute;right:12px;bottom:12px;width:34px;height:34px;padding:9px;border-radius:50%;background:rgb(0 0 0/.55)}
 
 /* Filters read as a sentence */
 .filters{position:fixed;inset:calc(var(--top) + var(--bar)) 0 auto;z-index:9;display:grid;grid-template-columns:minmax(0,max-content);justify-content:center;padding:10px var(--side);pointer-events:none;view-transition-name:filters;transition:opacity .35s,transform .5s var(--ease)}
@@ -79,6 +102,31 @@ body:not(.fly,.filtered,.adm) .title{display:block;margin-bottom:40px}body:not(.
 .cap b{font-weight:600}
 .cap small{font-size:inherit;color:var(--mut);white-space:nowrap}
 @media(hover:hover){.post:hover .shot img{transform:scale(1.025)}}
+/* A tile leans towards the pointer and leafs through its project */
+.shot.lean{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s var(--ease)}
+.shot .leaf,.shot video.prv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s,transform .7s var(--ease)}
+.shot .leaf.on,.anim .shot video.prv{opacity:1}
+.dots{position:absolute;z-index:3;inset:auto 12px 12px;display:flex;gap:4px;opacity:0;transition:opacity .3s}
+.leafing .dots{opacity:1}
+.dots i{flex:1;height:3px;border-radius:3px;background:rgb(255 255 255/.4);box-shadow:0 0 6px rgb(0 0 0/.35)}
+.dots i.on{background:#fff}
+/* Rows rise into place as they scroll in (browsers without scroll timelines show them in place) */
+@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){
+  body:not(.adm) .year :is(h2,.post){animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 90%}
+  body:not(.adm) .year .post:nth-child(2){animation-range-end:entry 105%}
+  body:not(.adm) .year .post:nth-child(3){animation-range-end:entry 120%}
+  body:not(.adm) .year .post:nth-child(n+4){animation-range-end:entry 135%}
+}}
+@keyframes rise{from{opacity:.15;transform:perspective(1000px) translate3d(0,90px,-160px) rotateX(-14deg)}to{opacity:1;transform:none}}
+/* Client logos drifting by under the wall */
+.belt{display:grid;gap:36px;margin-top:clamp(96px,12vw,160px);overflow:clip;mask-image:linear-gradient(90deg,transparent,#000 12% 88%,transparent)}
+.belt:empty,.filtered .belt{display:none}
+.belt div{display:flex;width:max-content;animation:drift 70s linear infinite}
+.belt div+div{animation-direction:reverse}
+.belt img{width:120px;height:44px;margin-right:64px;object-fit:contain;opacity:.6;transition:opacity .3s}
+.belt:hover img{opacity:1}
+@keyframes drift{to{transform:translateX(-50%)}}
+@media(max-width:600px){.belt{gap:26px}.belt img{width:92px;height:34px;margin-right:42px}}
 @media(max-width:600px){.rows,.line{column-gap:14px}.rows{row-gap:26px}.shot{border-radius:12px}.cap{font-size:14px;line-height:19px;padding-top:9px}}
 
 /* Years down the side on wide windows */
@@ -88,6 +136,7 @@ body:not(.fly,.filtered,.adm) .title{display:block;margin-bottom:40px}body:not(.
   .rail{position:fixed;right:calc(var(--side) - 10px);top:50%;translate:0 -50%;z-index:8;display:grid;font-size:13px;line-height:18px;font-variant-numeric:tabular-nums;color:#6e6e73;transition:opacity .35s}
   .rail a{padding:5px 10px;transition:color .2s}.rail a:hover,.rail a.on{color:var(--txt)}
   .rail a.on{font-weight:600}
+  .belt{margin-right:calc(var(--side) + 54px)}
   body:not(.landed) .rail{opacity:0;visibility:hidden}
 }
 
@@ -126,6 +175,19 @@ body:not(.fly,.filtered,.adm) .title{display:block;margin-bottom:40px}body:not(.
 .me .sub{margin:10px 0 16px}
 .bio,#pabout p{color:#d2d2d7}
 #pabout{max-width:62ch}#pabout p{white-space:pre-line;margin-bottom:16px}
+.tools{margin:clamp(72px,9vw,112px) 0 clamp(56px,7vw,88px)}
+.tools .big{font-size:clamp(36px,5vw,64px)}.tools .sub{margin-bottom:36px}
+.tgrid{display:grid;gap:20px}
+.tool{display:flex;flex-direction:column;align-items:flex-start;padding:clamp(24px,3vw,36px);border-radius:28px;background:var(--card);color:#d2d2d7;transition:background .3s,transform .6s var(--ease)}
+.tool img{transition:transform .8s var(--ease)}
+.tool h4{margin-top:28px;font-size:clamp(28px,3vw,36px);line-height:1.1;font-weight:600;letter-spacing:-.02em;color:var(--txt)}
+.tool .tfor{margin:6px 0 16px;font-weight:600;color:var(--mut)}
+.tool ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 28px;padding:0;font-size:14px;line-height:20px}
+.tool li{padding:5px 13px;border-radius:99px;background:#333336;color:var(--txt)}
+.tgo{margin-top:auto;font-weight:600;color:var(--txt)}
+.tget{margin-top:28px}
+@media(hover:hover){.tool:hover{background:#28282a;transform:translateY(-6px)}.tool:hover img{transform:rotate(-8deg) scale(1.1)}}
+@media(min-width:760px){.tgrid{grid-template-columns:1fr 1fr}}
 .icons{display:flex;gap:10px;flex-wrap:wrap;margin-top:32px}
 .icons a{width:46px;height:46px;border-radius:50%;background:var(--card);display:grid;place-items:center;transition:.2s}
 .icons a svg{width:20px;height:20px}
@@ -232,6 +294,6 @@ dialog{color:var(--txt);border:0;padding:0;margin:0;background:var(--bg);width:1
   .contact{padding-bottom:140px}.foot{padding-bottom:96px}
 }
 @media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}*{transition:none!important}
+  html{scroll-behavior:auto}*{transition:none!important}.belt div{animation:none}
   ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
 }
