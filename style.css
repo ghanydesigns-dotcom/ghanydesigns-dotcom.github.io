@@ -175,18 +175,18 @@ body:not(.fly) :is(.deck,#iskip),:is(.filtered,.adm) .intro{display:none}
 .me .sub{margin:10px 0 16px}
 .bio,#pabout p{color:#d2d2d7}
 #pabout{max-width:62ch}#pabout p{white-space:pre-line;margin-bottom:16px}
-.tools{margin:clamp(72px,9vw,112px) 0 clamp(56px,7vw,88px)}
-.tools .big{font-size:clamp(36px,5vw,64px)}.tools .sub{margin-bottom:36px}
-.tgrid{display:grid;gap:20px}
-.tool{display:flex;flex-direction:column;align-items:flex-start;padding:clamp(24px,3vw,36px);border-radius:28px;background:var(--card);color:#d2d2d7;transition:background .3s,transform .6s var(--ease)}
-.tool img{transition:transform .8s var(--ease)}
-.tool h4{margin-top:28px;font-size:clamp(28px,3vw,36px);line-height:1.1;font-weight:600;letter-spacing:-.02em;color:var(--txt)}
-.tool .tfor{margin:6px 0 16px;font-weight:600;color:var(--mut)}
-.tool ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 28px;padding:0;font-size:14px;line-height:20px}
-.tool li{padding:5px 13px;border-radius:99px;background:#333336;color:var(--txt)}
-.tgo{margin-top:auto;font-weight:600;color:var(--txt)}
-.tget{margin-top:28px}
-@media(hover:hover){.tool:hover{background:#28282a;transform:translateY(-6px)}.tool:hover img{transform:rotate(-8deg) scale(1.1)}}
+.tools{padding:28px 0 40px}
+.about>.tools{margin-top:64px}
+.tools h3{font-size:21px;line-height:29px;font-weight:600;letter-spacing:-.015em}
+.tools .sub{margin:4px 0 20px;font-size:17px;line-height:25px}
+.tgrid{display:grid;gap:14px}
+.tool{display:flex;align-items:center;gap:20px;padding:20px;border-radius:20px;background:var(--card);color:#d2d2d7;font-size:15px;line-height:22px;transition:background .3s}
+.tool>img{flex:none;width:76px;height:76px;object-fit:contain;transition:transform .8s var(--ease)}
+.tool h4{display:flex;align-items:center;gap:10px;font-size:19px;line-height:26px;font-weight:600;letter-spacing:-.01em;color:var(--txt)}
+.abadge{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:7px;background:#fff}
+.abadge svg{width:16px;height:14px}
+.tool .tfor{margin:1px 0 6px;color:var(--mut)}
+@media(hover:hover){.tool:hover{background:#28282a}.tool:hover>img{transform:rotate(-8deg) scale(1.06)}}
 @media(min-width:760px){.tgrid{grid-template-columns:1fr 1fr}}
 .icons{display:flex;gap:10px;flex-wrap:wrap;margin-top:32px}
 .icons a{width:46px;height:46px;border-radius:50%;background:var(--card);display:grid;place-items:center;transition:.2s}
