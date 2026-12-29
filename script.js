@@ -45,11 +45,13 @@ function profile(p){
   if(p.role)$('prole').textContent=p.role;
   if(p.bio)$('pbio').innerHTML=esc(p.bio).replace(/\n/g,'<br>');
   if(p.about&&p.about.length)$('pabout').innerHTML=p.about.map(t=>'<p>'+esc(t)+'</p>').join('');
+  const tools=$('tools');if(tools)$('psections').before(tools); // out of the way before the sections are rewritten
   if(p.sections&&p.sections.length)$('psections').innerHTML=p.sections.map((sec,n)=>{
     const cnt=sec.kind==='work'?sec.entries.length:sec.items.length;
     const inner=sec.kind==='work'?sec.entries.map((e,i)=>i<5||ED?workEntry(e):workEntry(e).replace('class="we"','class="we late"')).join('')+(sec.entries.length>5&&!ED?'<button type="button" class="more">Show all experience</button>':''):sec.items.map(plainItem(sec)).join('');
     return '<details class="acc"'+(n===0||sec.kind==='work'?' open':'')+'><summary>'+esc(sec.t)+' <small>'+cnt+'</small></summary><div class="accb">'+inner+'</div></details>';}).join('');
   $('psections').querySelectorAll('.accb>.more').forEach(m=>m.onclick=()=>{m.parentNode.querySelectorAll('.late').forEach(x=>x.classList.remove('late'));m.remove();});
+  const hi=[...$('psections').children].findIndex((_,n)=>p.sections[n].t==='Highlights');if(tools&&hi>=0)$('psections').children[hi].after(tools);
   const L=p.links||{};
   document.querySelectorAll('[data-link]').forEach(a=>{const k=a.dataset.link,v=L[k];if(!v){if(ED){a.classList.add('nolink');a.removeAttribute('href');}else a.remove();return;}a.classList.remove('nolink');a.href=k==='email'?'mailto:'+v:v;});
 }
