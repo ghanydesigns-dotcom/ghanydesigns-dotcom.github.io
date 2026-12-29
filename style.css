@@ -74,8 +74,9 @@ body:not(.fly) :is(.intro,.sky,.title,#skip){display:none}
 .fly .highs{pointer-events:none}
 .fly .highs .post{visibility:hidden}
 .fly .highs :is(h2,.cap){opacity:var(--cap,0)}
-:is(.belt,#wall,.contact,.foot){transition:opacity .8s}
-.fly :is(.belt,#wall,.contact,.foot){opacity:0;visibility:hidden}
+:is(.belt,.contact,.foot){transition:opacity .8s}
+.fly :is(.belt,.contact,.foot){opacity:0;visibility:hidden}
+.fly #wall{display:none}
 
 /* Filters read as a sentence */
 .filters{position:fixed;inset:calc(var(--top) + var(--bar)) 0 auto;z-index:9;display:grid;grid-template-columns:minmax(0,max-content);justify-content:center;padding:10px var(--side);pointer-events:none;view-transition-name:filters;transition:opacity .35s,transform .5s var(--ease)}

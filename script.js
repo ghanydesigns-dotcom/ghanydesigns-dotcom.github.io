@@ -151,11 +151,13 @@ function sky(rest){
   CHAPTERS.forEach((is,ch)=>{
     const pool=rest.filter(p=>cover(p)&&!used.has(p)&&is(p)&&(ch===3||cover(p).k==='i')),n=Math.min(each,pool.length);
     for(let j=0;j<n;j++){const p=pool[Math.floor(j*pool.length/n)],i=flyers.length,el=document.createElement('div');used.add(p);el.className='flyer';
-      el.innerHTML='<img decoding="async" referrerpolicy="no-referrer" alt="" src="'+esc(src(cover(p),800))+'">'+(ch===3?'<svg class="ic"><use href="#i-play"/></svg>':'');
+      el.innerHTML='<img decoding="async" referrerpolicy="no-referrer" alt="" data-src="'+esc(src(cover(p),800))+'">'+(ch===3?'<svg class="ic"><use href="#i-play"/></svg>':'');
       const im=el.firstChild;im.onload=()=>el.classList.add('in');im.onerror=()=>el.remove();
       el.onclick=()=>openFrom(p,el);box.append(el);flyers.push({el,ch,r:ratio(p),a:i*2.399+.5,z:-i*STEP});}
   });
 }
+// The covers of the flight load once the first slide has been left, or when the browser has nothing else to do
+function fetchSky(){flyers.forEach(f=>{const im=f.el.firstChild;if(im.dataset.src){im.src=im.dataset.src;im.removeAttribute('data-src');}});}
 // The highlights fan out behind "has a story"
 function deck(list){$('deck').innerHTML=list.slice(0,5).map(p=>cover(p)?'<img alt="" referrerpolicy="no-referrer" src="'+esc(src(cover(p),800))+'">':'').join('');}
 function measure(){
@@ -166,20 +168,29 @@ function measure(){
     landers=[...$('lead').children].map((el,i)=>{el.style.transform='';const r=el.getBoundingClientRect(),a=i*2.399+2;
       return {el,x:cx+Math.cos(a)*w*.75-(r.left+r.width/2),y:cy+Math.sin(a)*vh*.65-(r.top-o.top+r.height/2)};});
   }
+  if(fly&&booted)setTimeout(fetchSky,2500);
   queue();
 }
-// Where the opening is: slide is the one shown or being moved to (3 = the flight), q is the place in the sentence (0 to 1), p the place in the flight (0 to 1)
-const STOPS=[0,.553,.817,1],MOVE=[900,1000,900,700],FLIGHT=4600;
-let slide=0,q=0,p01=0,from=0,since=0,hurry=1,vel=0,last=0;const look={x:0,y:0,tx:0,ty:0};
-const moving=()=>q!==STOPS[slide];
-if(matchMedia('(hover: hover)').matches)addEventListener('pointermove',e=>{look.tx=e.clientX/innerWidth*2-1;look.ty=e.clientY/innerHeight*2-1;},{passive:true});
+// Where the opening is: q is the place in the sentence, p01 the place in the flight (both 0 to 1).
+// Slides: the three parts of the sentence, one for each kind of work, then the landing. Each one waits for a scroll.
+// The places in the sentence are chosen so that the next move shows at once, with nothing idle before it.
+const LAST=3+CHAPTERS.length,TAKES=[1400,2000,1700,1500,1500,1500,1500,2300];
+const stop=n=>{
+  if(n<3)return [[.233,.553,.84][n],0];
+  if(n>=LAST)return [1,1];
+  const i=Math.max(0,flyers.findIndex(f=>f.ch>=n-3)); // the first cover of that kind has just come close
+  return [1,CAM_END*(i*STEP+350)/(flyers.length*STEP+500)];
+};
+// Picks up quickly and settles slowly
+const glide=k=>1-Math.pow(1-k,3)*(1+3*k);
+let slide=0,q=stop(0)[0],p01=0,go0=null,next=0,vel=0,last=0;const look={x:0,y:0,tx:0,ty:0};
+if(matchMedia('(hover: hover)').matches)addEventListener('pointermove',e=>{look.tx=e.clientX/innerWidth*2-1;look.ty=e.clientY/innerHeight*2-1;if(fly)queue();},{passive:true});
 function step(d){
-  if(slide===3){if(d>0)hurry=3;return;} // a further scroll speeds the flight up
-  if(moving())return;
-  const n=clamp(slide+d,0,3);if(n===slide)return;
-  from=q;slide=n;since=0;queue();
+  if(go0){if(go0.at/go0.takes>.55)next=d;return;} // a scroll made while a slide settles counts as soon as it has
+  const n=clamp(slide+d,0,LAST);if(n===slide||(n>2&&!booted))return;
+  go0={q,p:p01,at:0,takes:TAKES[Math.max(n,slide)]};slide=n;if(n)fetchSky();queue();
 }
-function skip(){slide=3;q=from=1;p01=Math.max(p01,.56);hurry=1.4;queue();}
+function skip(){next=0;q=1;p01=Math.max(p01,.6);go0={q,p:p01,at:0,takes:1500};slide=LAST;fetchSky();queue();}
 // The page takes over: nothing of the opening stays behind
 function finish(){
   if(!fly)return;fly=false;
@@ -188,10 +199,10 @@ function finish(){
 }
 function slides(){
   [...$('tell').children].forEach((s,i)=>{
-    const t=q*3-i,a=i?smooth(clamp((t+.14)/.36,0,1)):1,z=smooth(clamp((t-(i>1?.55:.7))/.3,0,1)),o=a*(1-z);
+    const t=q*3-i,a=i?smooth(clamp((t+.3)/.7,0,1)):1,z=smooth(clamp((t-(i>1?.55:.7))/.45,0,1)),o=a*(1-z);
     s.style.opacity=o.toFixed(3);s.style.visibility=o?'visible':'hidden';
     s.style.transform='translate3d('+(look.x*10).toFixed(1)+'px,'+(look.y*8).toFixed(1)+'px,'+((a-1)*900+z*520).toFixed(1)+'px)';});
-  const t=q*3-1,up=smooth(clamp((t+.1)/.4,0,1)),fan=smooth(clamp((t-.12)/.5,0,1)),off=smooth(clamp((t-.75)/.45,0,1)),cs=[...$('deck').children],mid=(cs.length-1)/2;
+  const t=q*3-1,up=smooth(clamp((t+.28)/.7,0,1)),fan=smooth(clamp((t+.05)/.68,0,1)),off=smooth(clamp((t-.75)/.45,0,1)),cs=[...$('deck').children],mid=(cs.length-1)/2;
   cs.forEach((c,i)=>{const k=i-mid;c.style.opacity=(up*(1-off)).toFixed(3);c.style.zIndex=i;
     c.style.transform='translate3d('+(k*fan*innerWidth*.155-look.x*14).toFixed(1)+'px,'+((1-up)*innerHeight*.5+k*k*fan*innerHeight*.018).toFixed(1)+'px,'+(-1600*off).toFixed(1)+'px) rotateZ('+(k*(2+fan*5)).toFixed(2)+'deg) rotateY('+(look.x*6).toFixed(2)+'deg)';});
   $('intro').querySelector('h1').style.opacity=1-clamp((q-.85)/.12,0,1);
@@ -207,7 +218,7 @@ function flight(now,p){
     f.el.style.visibility=o?'visible':'hidden';if(!o)return;
     f.el.style.opacity=o.toFixed(3);
     f.el.style.transform='translate(-50%,-50%) translate3d('+(f.x+Math.sin(t*.5+i*1.7)*12).toFixed(1)+'px,'+(f.y+Math.cos(t*.6+i*2.3)*14).toFixed(1)+'px,'+d.toFixed(1)+'px) rotateY('+(-Math.cos(f.a)*(14+Math.min(16,Math.abs(vel)*26))).toFixed(2)+'deg) rotateZ('+(Math.sin(t*.4+i)*1.2).toFixed(2)+'deg)';});
-  landers.forEach((l,i)=>{const t=clamp((p-.58-i*.012)/.3,0,1),e=1-smooth(t);
+  landers.forEach((l,i)=>{const t=clamp((p-.62-i*.012)/.26,0,1),e=1-smooth(t);
     l.el.style.opacity=clamp(t*5,0,1);l.el.style.visibility=t?'visible':'hidden';
     l.el.style.transform=e?'translate3d('+(l.x*e).toFixed(1)+'px,'+(l.y*e).toFixed(1)+'px,'+(-3200*e).toFixed(1)+'px) rotateZ('+((i%2?1:-1)*24*e).toFixed(2)+'deg)':'';});
   $('highs').style.setProperty('--cap',clamp((p-.85)*8,0,1));
@@ -215,19 +226,25 @@ function flight(now,p){
   ti.opacity=((1-out)*come).toFixed(3);ti.visibility=out<1&&come?'visible':'hidden';
   ti.transform='translate3d('+(look.x*10).toFixed(1)+'px,'+(look.y*8).toFixed(1)+'px,'+(out*420).toFixed(0)+'px)';
   const ws=$('words');if(ws._at!==word){ws._at=word;[...ws.children].forEach((w,i)=>w.classList.toggle('on',i===word));}
-  $('skip').style.opacity=1-clamp((p-.5)/.1,0,1);$('skip').style.visibility=p<.6?'visible':'hidden';
+  $('skip').style.opacity=1-clamp((p-.6)/.05,0,1);$('skip').style.visibility=p<.65?'visible':'hidden';
 }
 function frame(now){
   queued=false;if(curTab!=='posts')return;
   if(fly){
-    const dt=clamp(now-last,1,50);last=now;
+    const dt=now-last>200?16:clamp(now-last,1,50);last=now;
     if(!dlg.open){ // a project opened from the flight holds it still
-      if(moving()){since+=dt;const k=clamp(since/MOVE[slide],0,1);q=k===1?STOPS[slide]:from+(STOPS[slide]-from)*smooth(k);}
-      const was=p01;if(slide===3&&q>.95&&booted)p01=Math.min(1,p01+dt/FLIGHT*hurry);
+      const was=p01;
+      if(go0){
+        go0.at+=dt;const k=clamp(go0.at/go0.takes,0,1),e=glide(k),to=stop(slide);
+        q=go0.q+(to[0]-go0.q)*e;p01=go0.p+(to[1]-go0.p)*e;
+        if(k===1){go0=null;if(slide===LAST)return finish();if(next){const d=next;next=0;step(d);}}
+      }
       vel+=((p01-was)/dt*1000-vel)*(1-Math.exp(-dt/120));
       const lk=1-Math.exp(-dt/180);look.x+=(look.tx-look.x)*lk;look.y+=(look.ty-look.y)*lk;
-      slides();flight(now,p01);
-      if(p01>=1)finish();else queue();
+      slides();
+      const inSky=q>.8;if(inSky||frame.sky!==inSky)flight(now,p01);frame.sky=inSky;
+      // rests while the sentence stands still; the covers keep floating gently
+      if(go0||inSky||Math.abs(look.tx-look.x)+Math.abs(look.ty-look.y)>.002)queue();
     }
     return;
   }
@@ -243,9 +260,11 @@ if(fly){
   addEventListener('wheel',e=>{
     if(!live()||e.ctrlKey)return;e.preventDefault();
     const now=e.timeStamp,dy=e.deltaY*(e.deltaMode===1?30:e.deltaMode===2?800:1),d=Math.abs(dy);
-    if(now-at>250){sum=0;used=false;avg=low=d;}
+    // a mouse wheel moves in whole notches and has no tail, so it needs a shorter pause than a trackpad
+    const notch=e.deltaMode>0||(e.wheelDeltaY&&e.wheelDeltaY%120===0&&d>=50);
+    if(now-at>(notch?140:250)){sum=0;used=false;avg=low=d;}
     at=now;avg+=(d-avg)*.5;
-    if(moving()){used=true;low=avg;return;}
+    if(go0&&go0.at/go0.takes<=.55){used=true;low=avg;return;}
     if(used){low=Math.min(low,avg);if(avg>low*1.8+12){used=false;sum=0;}else return;}
     sum+=dy;if(Math.abs(sum)>=6){used=true;low=avg;step(Math.sign(sum));}
   },{passive:false});
