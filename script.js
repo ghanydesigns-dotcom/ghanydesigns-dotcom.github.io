@@ -152,7 +152,7 @@ function sky(rest){
     const pool=rest.filter(p=>cover(p)&&!used.has(p)&&is(p)&&(ch===3||cover(p).k==='i')),n=Math.min(each,pool.length);
     for(let j=0;j<n;j++){const p=pool[Math.floor(j*pool.length/n)],i=flyers.length,el=document.createElement('div');used.add(p);el.className='flyer';
       el.innerHTML='<img decoding="async" referrerpolicy="no-referrer" alt="" data-src="'+esc(src(cover(p),800))+'">'+(ch===3?'<svg class="ic"><use href="#i-play"/></svg>':'');
-      const im=el.firstChild;im.onload=()=>el.classList.add('in');im.onerror=()=>el.remove();
+      const im=el.firstChild;im.onload=()=>im.decode().catch(()=>{}).then(()=>el.classList.add('in'));im.onerror=()=>el.remove();
       el.onclick=()=>openFrom(p,el);box.append(el);flyers.push({el,ch,r:ratio(p),a:i*2.399+.5,z:-i*STEP});}
   });
 }
@@ -199,7 +199,7 @@ function finish(){
 }
 function slides(){
   [...$('tell').children].forEach((s,i)=>{
-    const t=q*3-i,a=i?smooth(clamp((t+.3)/.7,0,1)):1,z=smooth(clamp((t-(i>1?.55:.7))/.45,0,1)),o=a*(1-z);
+    const t=q*3-i,a=i?smooth(clamp((t+.3)/.7,0,1)):1,z=smooth(clamp((t-(i>1?.52:.7))/(i>1?.3:.45),0,1)),o=a*(1-z);
     s.style.opacity=o.toFixed(3);s.style.visibility=o?'visible':'hidden';
     s.style.transform='translate3d('+(look.x*10).toFixed(1)+'px,'+(look.y*8).toFixed(1)+'px,'+((a-1)*900+z*520).toFixed(1)+'px)';});
   const t=q*3-1,up=smooth(clamp((t+.28)/.7,0,1)),fan=smooth(clamp((t+.05)/.68,0,1)),off=smooth(clamp((t-.75)/.45,0,1)),cs=[...$('deck').children],mid=(cs.length-1)/2;
@@ -209,11 +209,12 @@ function slides(){
 }
 function flight(now,p){
   const arrive=smooth(clamp((q-.8)/.2,0,1)),t=now/1000;
-  $('sky').style.opacity=arrive.toFixed(3);$('sky').style.visibility=arrive?'visible':'hidden';
+  // The covers fade one by one: opacity on #sky itself would make the browser flatten its depth until the fade ends
+  $('sky').style.visibility=arrive?'visible':'hidden';
   const cam=clamp(p/CAM_END,0,1)*(flyers.length*STEP+500)-(1-arrive)*1700;
   $('sky').style.transform='translate3d('+(-look.x*22).toFixed(1)+'px,'+(-look.y*16).toFixed(1)+'px,0) rotateX('+(-look.y*2.2).toFixed(2)+'deg) rotateY('+(look.x*3).toFixed(2)+'deg) rotateZ('+clamp(vel*9,-5,5).toFixed(2)+'deg)';
   let word=0;
-  flyers.forEach((f,i)=>{const d=f.z+cam,o=clamp((d+2900)/1500,0,1)*clamp((720-d)/260,0,1);
+  flyers.forEach((f,i)=>{const d=f.z+cam,o=arrive*clamp((d+2900)/1500,0,1)*clamp((720-d)/260,0,1);
     if(d>-250)word=f.ch;
     f.el.style.visibility=o?'visible':'hidden';if(!o)return;
     f.el.style.opacity=o.toFixed(3);
@@ -222,7 +223,7 @@ function flight(now,p){
     l.el.style.opacity=clamp(t*5,0,1);l.el.style.visibility=t?'visible':'hidden';
     l.el.style.transform=e?'translate3d('+(l.x*e).toFixed(1)+'px,'+(l.y*e).toFixed(1)+'px,'+(-3200*e).toFixed(1)+'px) rotateZ('+((i%2?1:-1)*24*e).toFixed(2)+'deg)':'';});
   $('highs').style.setProperty('--cap',clamp((p-.85)*8,0,1));
-  const out=clamp((p-.66)/.12,0,1),come=clamp((q-.95)/.05,0,1),ti=$('title').style;
+  const out=clamp((p-.66)/.12,0,1),come=smooth(clamp((q-.94)/.055,0,1)),ti=$('title').style;
   ti.opacity=((1-out)*come).toFixed(3);ti.visibility=out<1&&come?'visible':'hidden';
   ti.transform='translate3d('+(look.x*10).toFixed(1)+'px,'+(look.y*8).toFixed(1)+'px,'+(out*420).toFixed(0)+'px)';
   const ws=$('words');if(ws._at!==word){ws._at=word;[...ws.children].forEach((w,i)=>w.classList.toggle('on',i===word));}
