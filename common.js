@@ -1,12 +1,15 @@
 // Shared helpers for the site and the admin page.
 window.PF=(function(){
 const BEH='https://mir-s3-cdn-cf.behance.net/project_modules/';
+const COVERS='https://mir-s3-cdn-cf.behance.net/projects/';
 const th=(id,w)=>'https://drive.google.com/thumbnail?id='+id+'&sz=w'+w;
-// item.s is "d:<drive id>", "b:<behance path>" or "u:<path in this repo>"
+// item.s is "d:<drive id>", "b:<behance path>", "c:<behance project cover path>" or "u:<path in this repo>"
 function parts(s){const i=s.indexOf(':');return [s.slice(0,i),s.slice(i+1)];}
 // Files in the repository are addressed from the site root, because the projects page lives in /projects/
 const abs=u=>!u||/^(\/|[a-z]+:)/i.test(u)?u:'/'+u;
-function src(it,w){const [k,v]=parts(it.s);return k==='d'?th(v,w||1000):k==='b'?BEH+v:abs(v);}
+function src(it,w){const [k,v]=parts(it.s);return k==='d'?th(v,w||1000):k==='b'?BEH+v:k==='c'?COVERS+v:abs(v);}
+// The image on a project's card: its Behance cover (post.cover) when it has one, otherwise its first item
+const cover=p=>p.cover?{s:p.cover,k:'i'}:p.items[0];
 function big(it){const [k,v]=parts(it.s);return k==='d'?th(v,2000):src(it);}
 function preview(it){const [k,v]=parts(it.s);return k==='d'?'https://drive.google.com/file/d/'+v+'/preview':src(it);}
 // direct video file (for <video>). Drive blocks direct playback from other sites, so Drive videos
@@ -39,5 +42,5 @@ function textToSec(t){const out=[];let cur=null,ent=null;
     L.slice(1).forEach(l=>{l=l.trim();if(l.startsWith('- '))it.b.push(l.slice(2));else if(l&&!it.s)it.s=l;else if(l)it.b.push(l);});
     cur.items.push(it);});
   return out;}
-return {cfg,abs,secToText,textToSec,BEH,th,parts,src,big,preview,stream,driveId,esc,mon,TYPES,INDUSTRIES,sortPosts};
+return {cfg,abs,secToText,textToSec,BEH,th,parts,src,cover,big,preview,stream,driveId,esc,mon,TYPES,INDUSTRIES,sortPosts};
 })();
