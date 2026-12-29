@@ -18,7 +18,7 @@
 <title>Mohamed Abdelghany · Senior visualizer</title>
 <link rel="canonical" href="https://ghanydesigns-dotcom.github.io/">
 <meta name="description" content="Senior visualizer: key visuals, branding, social and motion for pharma, healthcare, FMCG and tech brands.">
-<link rel="stylesheet" href="/style.css?v=35">
+<link rel="stylesheet" href="/style.css?v=36">
 </head>
 <body class="fly">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -46,20 +46,24 @@
 
 <main id="top">
   <section class="panel on" id="p-posts">
-    <!-- The opening plays by itself: the sentence arrives, covers fly past behind it and the highlights land underneath, all in the first screen -->
-    <div class="intro" id="intro">
-      <div class="sky" id="sky" aria-hidden="true"></div>
-      <div class="itext">
+    <!-- The opening: the sentence, one part per slide, then a flight through the work until the highlights land. One scroll, swipe, tap or key moves one slide. -->
+    <div class="stage" id="stage">
+      <div class="intro" id="intro">
         <h1>Mohamed Abdelghany, senior visualizer</h1>
-        <p class="tell"><span>Every project</span> <span>has a story</span> <span>to tell.</span></p>
-        <!-- Names the kind of work flying past (CHAPTERS in script.js) -->
-        <p class="words" id="words"><span class="on">Key visuals.</span> <span>Branding.</span> <span>Social.</span> <span>Motion.</span></p>
+        <p class="tell" id="tell"><span>Every project</span> <span>has a story</span> <span>to tell.</span></p>
+        <div class="deck" id="deck" aria-hidden="true"></div>
       </div>
+      <div class="sky" id="sky" aria-hidden="true"></div>
+      <div class="title" id="title">
+        <!-- The line changes with the kind of work flying past (CHAPTERS in script.js) -->
+        <p class="words" id="words"><span class="on">Key visuals.</span><span>Branding.</span><span>Social.</span><span>Motion.</span></p>
+      </div>
+      <button type="button" class="quiet" id="skip">Skip to the work ›</button>
+      <section class="highs" id="highs">
+        <h2>Highlights</h2>
+        <div class="rows" id="lead"></div>
+      </section>
     </div>
-    <section class="highs" id="highs">
-      <h2>Highlights</h2>
-      <div class="rows" id="lead"></div>
-    </section>
     <a class="belt" id="belt" href="#clients" aria-label="See all clients"></a>
     <div class="filters" id="filters" role="group" aria-label="Filter projects"></div>
     <p class="count" id="count"></p>
@@ -152,6 +156,6 @@
 </dialog>
 <script src="/common.js?v=12"></script>
 <script src="/logos.js?v=6"></script>
-<script src="/script.js?v=37"></script>
+<script src="/script.js?v=38"></script>
 </body>
 </html>
