@@ -194,7 +194,7 @@ function renderItems(){
     el.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const a=b.dataset.a,L=p.items;
       if(a==='up'&&i>0)[L[i-1],L[i]]=[L[i],L[i-1]];
       if(a==='down'&&i<L.length-1)[L[i+1],L[i]]=[L[i],L[i+1]];
-      if(a==='cover')L.unshift(L.splice(i,1)[0]);
+      if(a==='cover'){L.unshift(L.splice(i,1)[0]);delete p.cover;}
       if(a==='rm')L.splice(i,1);
       renderItems();touched();});
     // typing in a field shouldn't start a drag

@@ -5,11 +5,11 @@ Admin: https://ghanydesigns-dotcom.github.io/admin.html (sign in with a fine-gra
 
 The main page is plain files in the repository root. The project pages at `/work/...` are built from `site/`.
 
-- `index.html`, `style.css`, `script.js`: scroll flight, wall of all projects, filters, project viewer
+- `index.html`, `style.css`, `script.js`: opening, highlights, grid of all projects, filters, project viewer
 - `projects/index.html`: sends old `/projects/` links to the main page and keeps the project they point at
-- `data/covers.json`: width / height of the cover images, so the wall is laid out before they load. Optional: covers that are missing are measured in the browser
+- `data/covers.json`: width / height of cover images, used by the opening. Optional
 - `common.js`: helpers shared by the site and the admin page
-- `data/posts.json`: every post, one per line. `{id, title, client, date, tags[], status: published|draft, text?, items[]}`; each item is `{s, k, c?, cs?}` where `s` is `d:<Drive id>`, `b:<Behance CDN path>` or `u:<path in repo>`, `k` is `i` image / `v` video / `p` PDF, `c` caption, `cs` case text `[message, concept, decision, challenge]`. The first item is the cover. Drafts are hidden on the site but visible in this public repo.
+- `data/posts.json`: every post, one per line. `{id, title, client, date, tags[], status: published|draft, text?, cover?, featured?, items[]}`; each item is `{s, k, c?, cs?}` where `s` is `d:<Drive id>`, `b:<Behance CDN path>` or `u:<path in repo>`, `k` is `i` image / `v` video / `p` PDF, `c` caption, `cs` case text `[message, concept, decision, challenge]`. `cover` is the project's Behance cover (`c:<path under behance.net projects/>`); without it the first item is the cover. `featured` puts a post in Highlights, in the order of its number (1, 2, 3...). Posts that are only videos show in Reels, not in Projects. Drafts are hidden on the site but visible in this public repo.
 - `data/profile.json`: name, bio, about, links, avatar
 - `admin.html`, `admin.js`, `admin.css`: live-preview editor. It loads `index.html` and `script.js` (via `window.PF_EDIT` hooks) so the preview is the real site, then commits all changes in one go through the GitHub API
 - `uploads/`: images uploaded from the admin page
