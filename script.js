@@ -20,7 +20,7 @@ function load(p,pr){
   if(pr)profile(pr);init();
 }
 if(ED)ED.ready({load,open:p=>open(p),tab:go,state:()=>({tab:curTab,tag:cur,type,year:yr})});
-else Promise.all([get('/data/posts.json'),get('/data/profile.json').catch(()=>null),ratios]).then(([p,pr])=>load(p,pr)).catch(e=>{$('count').textContent='Could not load projects.';console.error(e);});
+else Promise.all([get('/data/posts.json'),get('/data/profile.json').catch(()=>null),ratios]).then(([p,pr])=>load(p,pr)).catch(e=>{document.body.classList.remove('fly');$('count').textContent='Could not load projects.';console.error(e);});
 
 
 const MS={Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11};
@@ -64,8 +64,11 @@ function init(){
   render();reels();clientLinks();
   if(booted)return;booted=true;
   const straight=/^#(projects|work)$/i.test(location.hash);tab(fromHash()||'posts');
-  if(straight){history.replaceState(null,'',tabUrl('posts'));$('highs').scrollIntoView({behavior:'instant'});}
-  const p=fromLink();if(p){history.replaceState(null,'',tabUrl(curTab));open(p);}
+  if(straight)history.replaceState(null,'',tabUrl('posts'));
+  // The opening plays when someone arrives at the main page, not on Back, on a link to a project or on another tab
+  const nav=performance.getEntriesByType('navigation')[0],p=fromLink();
+  if(fly){if(straight||p||curTab!=='posts'||(nav&&nav.type==='back_forward'))finish();else{scrollTo({top:0,behavior:'instant'});document.documentElement.classList.add('locked');}}
+  if(p){history.replaceState(null,'',tabUrl(curTab));open(p);}
 }
 // Projects that are only videos live in the Reels tab, not among the projects (the admin still lists them for editing)
 const reelOnly=p=>p.items.length>0&&p.items.every(i=>i.k==='v'),onWall=()=>ED?POSTS:POSTS.filter(p=>!reelOnly(p));
@@ -99,7 +102,7 @@ const onScreen=el=>{const r=el.getBoundingClientRect();return r.width&&r.bottom>
 const named=()=>curTab!=='posts'?[]:[...tiles.values()].filter(t=>t.isConnected&&onScreen(t)).slice(0,30).map(t=>{t.style.viewTransitionName='t'+t._n;return t;});
 
 // ---------- the wall: one grid of equal cards, highlights included ----------
-const fly=!calm&&!ED;let seq=0;const tiles=new Map();
+let fly=!calm&&!ED,seq=0;const tiles=new Map();
 const tileOf=id=>{const b=tiles.get(id);return b&&b.isConnected?b.querySelector('.shot'):null;};
 const ratio=p=>Math.min(2.4,Math.max(.5625,(cover(p)&&RATIO[cover(p).s])||4/3));
 function tile(p){
@@ -125,23 +128,23 @@ function render(){
   let lead=[];if(plain){lead=list.filter(p=>p.featured).sort((a,b)=>place(a)-place(b));if(!lead.length&&!ED)lead=list.slice(0,10);}
   lead.forEach(p=>{const im=tile(p).querySelector('img');if(im)im.loading='eager';}); // they are on their way before they are in view
   const rest=list.filter(p=>!lead.includes(p));
-  $('lead').replaceChildren(...lead.map((p,i)=>{const t=tile(p),a=i*2.399+2;t.style.setProperty('--i',i);t.style.setProperty('--x',(Math.cos(a)*60).toFixed(0)+'vw');t.style.setProperty('--y',(Math.sin(a)*50).toFixed(0)+'vh');return t;}));
+  $('lead').replaceChildren(...lead.map(tile));
   $('highs').hidden=!lead.length;
   const wall=$('wall');wall.innerHTML='';
   const ys=[...new Set(rest.map(yearOf))];
   ys.forEach(y=>{const s=document.createElement('section'),el=document.createElement('div');s.className='year';s.id='y'+(y||'other');s.innerHTML='<h2>'+esc(y||'Undated')+'</h2>';el.className='rows';el.append(...rest.filter(p=>yearOf(p)===y).map(tile));s.append(el);wall.append(s);});
-  document.body.classList.toggle('fly',fly&&plain);document.body.classList.toggle('filtered',!plain);
-  drawRail(ys);sky(fly&&plain?rest:[]);measure();
+  document.body.classList.toggle('fly',fly&&plain);document.body.classList.toggle('filtered',!plain);document.body.classList.toggle('calm',calm&&!ED);
+  drawRail(ys);sky(fly&&plain?rest:[]);deck(fly&&plain?lead:[]);measure();
 }
 function drawRail(ys){
   $('rail').innerHTML=ys.length>2?ys.map(y=>'<a href="#y'+y+'">'+esc(y)+'</a>').join(''):'';
   $('rail').querySelectorAll('a').forEach(a=>a.onclick=e=>{e.preventDefault();const s=$(a.hash.slice(1));if(s)s.scrollIntoView();});
 }
 
-// ---------- the opening: covers drift past behind the sentence for as long as it is on screen ----------
-let flyers=[],queued=false;
-const STEP=430,NEAR=720,clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
-// The flight has one chapter per kind of work; the line under the sentence names what is flying past (#words)
+// ---------- the opening: three slides of the sentence, then a camera flies past the work and the highlights land ----------
+let flyers=[],landers=[],queued=false;
+const STEP=430,CAM_END=.8,clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),smooth=x=>x*x*(3-2*x);
+// The flight has one chapter per kind of work; the line in the middle names what is flying past (#words)
 const hasTag=t=>p=>p.tags.includes(t),CHAPTERS=[hasTag('Master Visuals & Posters'),hasTag('Logos & Branding'),hasTag('Social Media'),p=>p.items.some(i=>i.k==='v')];
 function sky(rest){
   const box=$('sky');box.innerHTML='';flyers=[];if(!rest.length)return;
@@ -151,40 +154,117 @@ function sky(rest){
     for(let j=0;j<n;j++){const p=pool[Math.floor(j*pool.length/n)],i=flyers.length,el=document.createElement('div');used.add(p);el.className='flyer';
       el.innerHTML='<img decoding="async" referrerpolicy="no-referrer" alt="" src="'+esc(src(cover(p),800))+'">'+(ch===3?'<svg class="ic"><use href="#i-play"/></svg>':'');
       const im=el.firstChild;im.onload=()=>el.classList.add('in');im.onerror=()=>el.remove();
-      el.onclick=()=>openFrom(p,el);box.append(el);flyers.push({el,ch,r:ratio(p),a:i*2.399+.5});}
+      el.onclick=()=>openFrom(p,el);box.append(el);flyers.push({el,ch,r:ratio(p),a:i*2.399+.5,z:-i*STEP});}
   });
 }
+// The highlights fan out behind "has a story"
+function deck(list){$('deck').innerHTML=list.slice(0,5).map(p=>cover(p)?'<img alt="" referrerpolicy="no-referrer" src="'+esc(src(cover(p),800))+'">':'').join('');}
 function measure(){
-  const w=innerWidth,h=$('intro').offsetHeight,size=Math.sqrt(w*h)*.34;
-  flyers.forEach(f=>{f.w=Math.min(size*Math.sqrt(f.r),w*.5);f.el.style.width=f.w+'px';f.el.style.aspectRatio=f.r;
-    f.x=Math.cos(f.a)*(w*.5+f.w*.3);f.y=Math.sin(f.a)*(h*.44+f.w/f.r*.25);});
+  if(fly){
+    const w=innerWidth,vh=innerHeight,cx=w/2,cy=vh/2,size=Math.sqrt(w*vh)*.3,o=$('stage').getBoundingClientRect();
+    flyers.forEach(f=>{f.w=Math.min(size*Math.sqrt(f.r),w*.62);f.el.style.width=f.w+'px';f.el.style.aspectRatio=f.r;
+      f.x=Math.cos(f.a)*(w*.42+f.w*.3);f.y=Math.sin(f.a)*(vh*.44+f.w/f.r*.25);});
+    landers=[...$('lead').children].map((el,i)=>{el.style.transform='';const r=el.getBoundingClientRect(),a=i*2.399+2;
+      return {el,x:cx+Math.cos(a)*w*.75-(r.left+r.width/2),y:cy+Math.sin(a)*vh*.65-(r.top-o.top+r.height/2)};});
+  }
   queue();
 }
-// cam is how far the camera has flown; it starts fast and settles into a drift. look follows the pointer
-let cam=1500,born=0,last=0;const look={x:0,y:0,tx:0,ty:0};
+// Where the opening is: slide is the one shown or being moved to (3 = the flight), q is the place in the sentence (0 to 1), p the place in the flight (0 to 1)
+const STOPS=[0,.553,.817,1],MOVE=[900,1000,900,700],FLIGHT=4600;
+let slide=0,q=0,p01=0,from=0,since=0,hurry=1,vel=0,last=0;const look={x:0,y:0,tx:0,ty:0};
+const moving=()=>q!==STOPS[slide];
 if(matchMedia('(hover: hover)').matches)addEventListener('pointermove',e=>{look.tx=e.clientX/innerWidth*2-1;look.ty=e.clientY/innerHeight*2-1;},{passive:true});
+function step(d){
+  if(slide===3){if(d>0)hurry=3;return;} // a further scroll speeds the flight up
+  if(moving())return;
+  const n=clamp(slide+d,0,3);if(n===slide)return;
+  from=q;slide=n;since=0;queue();
+}
+function skip(){slide=3;q=from=1;p01=Math.max(p01,.56);hurry=1.4;queue();}
+// The page takes over: nothing of the opening stays behind
+function finish(){
+  if(!fly)return;fly=false;
+  document.body.classList.remove('fly');document.documentElement.classList.remove('locked');
+  landers.forEach(l=>{l.el.style.transform=l.el.style.opacity=l.el.style.visibility='';});landers=[];sky([]);deck([]);queue();
+}
+function slides(){
+  [...$('tell').children].forEach((s,i)=>{
+    const t=q*3-i,a=i?smooth(clamp((t+.14)/.36,0,1)):1,z=smooth(clamp((t-(i>1?.55:.7))/.3,0,1)),o=a*(1-z);
+    s.style.opacity=o.toFixed(3);s.style.visibility=o?'visible':'hidden';
+    s.style.transform='translate3d('+(look.x*10).toFixed(1)+'px,'+(look.y*8).toFixed(1)+'px,'+((a-1)*900+z*520).toFixed(1)+'px)';});
+  const t=q*3-1,up=smooth(clamp((t+.1)/.4,0,1)),fan=smooth(clamp((t-.12)/.5,0,1)),off=smooth(clamp((t-.75)/.45,0,1)),cs=[...$('deck').children],mid=(cs.length-1)/2;
+  cs.forEach((c,i)=>{const k=i-mid;c.style.opacity=(up*(1-off)).toFixed(3);c.style.zIndex=i;
+    c.style.transform='translate3d('+(k*fan*innerWidth*.155-look.x*14).toFixed(1)+'px,'+((1-up)*innerHeight*.5+k*k*fan*innerHeight*.018).toFixed(1)+'px,'+(-1600*off).toFixed(1)+'px) rotateZ('+(k*(2+fan*5)).toFixed(2)+'deg) rotateY('+(look.x*6).toFixed(2)+'deg)';});
+  $('intro').querySelector('h1').style.opacity=1-clamp((q-.85)/.12,0,1);
+}
+function flight(now,p){
+  const arrive=smooth(clamp((q-.8)/.2,0,1)),t=now/1000;
+  $('sky').style.opacity=arrive.toFixed(3);$('sky').style.visibility=arrive?'visible':'hidden';
+  const cam=clamp(p/CAM_END,0,1)*(flyers.length*STEP+500)-(1-arrive)*1700;
+  $('sky').style.transform='translate3d('+(-look.x*22).toFixed(1)+'px,'+(-look.y*16).toFixed(1)+'px,0) rotateX('+(-look.y*2.2).toFixed(2)+'deg) rotateY('+(look.x*3).toFixed(2)+'deg) rotateZ('+clamp(vel*9,-5,5).toFixed(2)+'deg)';
+  let word=0;
+  flyers.forEach((f,i)=>{const d=f.z+cam,o=clamp((d+2900)/1500,0,1)*clamp((720-d)/260,0,1);
+    if(d>-250)word=f.ch;
+    f.el.style.visibility=o?'visible':'hidden';if(!o)return;
+    f.el.style.opacity=o.toFixed(3);
+    f.el.style.transform='translate(-50%,-50%) translate3d('+(f.x+Math.sin(t*.5+i*1.7)*12).toFixed(1)+'px,'+(f.y+Math.cos(t*.6+i*2.3)*14).toFixed(1)+'px,'+d.toFixed(1)+'px) rotateY('+(-Math.cos(f.a)*(14+Math.min(16,Math.abs(vel)*26))).toFixed(2)+'deg) rotateZ('+(Math.sin(t*.4+i)*1.2).toFixed(2)+'deg)';});
+  landers.forEach((l,i)=>{const t=clamp((p-.58-i*.012)/.3,0,1),e=1-smooth(t);
+    l.el.style.opacity=clamp(t*5,0,1);l.el.style.visibility=t?'visible':'hidden';
+    l.el.style.transform=e?'translate3d('+(l.x*e).toFixed(1)+'px,'+(l.y*e).toFixed(1)+'px,'+(-3200*e).toFixed(1)+'px) rotateZ('+((i%2?1:-1)*24*e).toFixed(2)+'deg)':'';});
+  $('highs').style.setProperty('--cap',clamp((p-.85)*8,0,1));
+  const out=clamp((p-.66)/.12,0,1),come=clamp((q-.95)/.05,0,1),ti=$('title').style;
+  ti.opacity=((1-out)*come).toFixed(3);ti.visibility=out<1&&come?'visible':'hidden';
+  ti.transform='translate3d('+(look.x*10).toFixed(1)+'px,'+(look.y*8).toFixed(1)+'px,'+(out*420).toFixed(0)+'px)';
+  const ws=$('words');if(ws._at!==word){ws._at=word;[...ws.children].forEach((w,i)=>w.classList.toggle('on',i===word));}
+  $('skip').style.opacity=1-clamp((p-.5)/.1,0,1);$('skip').style.visibility=p<.6?'visible':'hidden';
+}
 function frame(now){
   queued=false;if(curTab!=='posts')return;
-  const h=$('intro').offsetHeight;
-  document.body.classList.toggle('landed',scrollY>=h*.6);
+  if(fly){
+    const dt=clamp(now-last,1,50);last=now;
+    if(!dlg.open){ // a project opened from the flight holds it still
+      if(moving()){since+=dt;const k=clamp(since/MOVE[slide],0,1);q=k===1?STOPS[slide]:from+(STOPS[slide]-from)*smooth(k);}
+      const was=p01;if(slide===3&&q>.95)p01=Math.min(1,p01+dt/FLIGHT*hurry);
+      vel+=((p01-was)/dt*1000-vel)*(1-Math.exp(-dt/120));
+      const lk=1-Math.exp(-dt/180);look.x+=(look.tx-look.x)*lk;look.y+=(look.ty-look.y)*lk;
+      slides();flight(now,p01);
+      if(p01>=1)finish();else queue();
+    }
+    return;
+  }
   let here='';document.querySelectorAll('#wall .year').forEach(y=>{if(y.getBoundingClientRect().top<innerHeight*.5)here=y.id;});
   $('rail').querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.hash==='#'+here));
-  if(!flyers.length||scrollY>=h||dlg.open)return; // rests while the opening is out of sight
-  const dt=clamp(now-last,1,50),t=now/1000,all=flyers.length*STEP;last=now;born=born||now;
-  cam+=dt/1000*(230+1700*Math.exp(-(now-born)/900));
-  const lk=1-Math.exp(-dt/180);look.x+=(look.tx-look.x)*lk;look.y+=(look.ty-look.y)*lk;
-  $('sky').style.transform='translate3d('+(-look.x*22).toFixed(1)+'px,'+(-look.y*16).toFixed(1)+'px,0) rotateX('+(-look.y*2.2).toFixed(2)+'deg) rotateY('+(look.x*3).toFixed(2)+'deg)';
-  let word=0,near=-1e9;
-  flyers.forEach((f,i)=>{const d=NEAR-(((i*STEP-cam)%all)+all)%all,o=clamp((d+2900)/1500,0,1)*clamp((NEAR-d)/260,0,1);
-    if(d<450&&d>near){near=d;word=f.ch;}
-    f.el.style.visibility=o?'visible':'hidden';if(!o)return;
-    f.el.style.opacity=(o*.85).toFixed(3);
-    f.el.style.transform='translate(-50%,-50%) translate3d('+(f.x+Math.sin(t*.5+i*1.7)*12).toFixed(1)+'px,'+(f.y+Math.cos(t*.6+i*2.3)*14).toFixed(1)+'px,'+d.toFixed(1)+'px) rotateY('+(-Math.cos(f.a)*16).toFixed(2)+'deg) rotateZ('+(Math.sin(t*.4+i)*1.2).toFixed(2)+'deg)';});
-  const ws=$('words');if(ws._at!==word){ws._at=word;[...ws.children].forEach((w,i)=>w.classList.toggle('on',i===word));}
-  queue();
 }
-// The highlights land once per visit, not again after a filter or another tab
-$('lead').addEventListener('animationend',e=>{if(e.animationName==='land'&&e.target===$('lead').lastElementChild)document.body.classList.add('settled');});
+// One scroll, swipe, key or tap is one slide. The page itself stays still until the highlights have landed.
+if(fly){
+  const live=()=>fly&&curTab==='posts'&&!dlg.open&&document.documentElement.classList.contains('locked');
+  let wheelAt=0,size=0;
+  addEventListener('wheel',e=>{
+    if(!live()||e.ctrlKey)return;e.preventDefault();
+    // the long tail of a trackpad swipe gets weaker and weaker; a new push comes after a pause or is at least as strong
+    const now=e.timeStamp,d=Math.abs(e.deltaY)*(e.deltaMode?30:1),fresh=now-wheelAt>180||(d>=size&&d>=40);
+    const busy=moving();wheelAt=now;size=d;
+    if(d>3&&fresh&&!busy)step(Math.sign(e.deltaY));
+  },{passive:false});
+  let y0=null;
+  addEventListener('touchstart',e=>{y0=e.touches.length===1?e.touches[0].clientY:null;},{passive:true});
+  addEventListener('touchmove',e=>{
+    if(!live()||e.touches.length>1)return;if(e.cancelable)e.preventDefault();
+    const d=y0===null?0:y0-e.touches[0].clientY;if(Math.abs(d)>24){y0=null;step(Math.sign(d));}
+  },{passive:false});
+  addEventListener('click',e=>{if(live()&&!e.target.closest('a,button,select,.flyer,.bar'))step(1);});
+  addEventListener('keydown',e=>{
+    if(!live()||e.altKey||e.ctrlKey||e.metaKey)return;
+    const k=e.key,on=e.target.closest&&e.target.closest('a,button,select');
+    if(k==='Escape'||k==='End')skip();
+    else if(k==='ArrowDown'||k==='PageDown'||k==='ArrowRight'||(!on&&(k===' '||k==='Enter')))step(1);
+    else if(k==='ArrowUp'||k==='PageUp'||k==='ArrowLeft')step(-1);
+    else return;
+    e.preventDefault();
+  });
+  $('skip').onclick=skip;
+  $('lead').addEventListener('focusin',()=>finish()); // reached with the Tab key
+}
 
 // ---------- tiles that react: lean towards the pointer, leaf through the project's images, play its video ----------
 const LEAVES=5,thrifty=()=>navigator.connection&&navigator.connection.saveData;
@@ -232,7 +312,7 @@ function react(b){
 if(!calm&&!ED&&!matchMedia('(hover: hover)').matches){
   let rest,mid=null;
   addEventListener('scroll',()=>{clearTimeout(rest);rest=setTimeout(()=>{
-    const el=curTab==='posts'&&!dlg.open&&document.body.classList.contains('landed')?document.elementFromPoint(innerWidth*.4,innerHeight*.45):null,b=el&&el.closest('.post');
+    const el=curTab==='posts'&&!dlg.open&&!fly?document.elementFromPoint(innerWidth*.4,innerHeight*.45):null,b=el&&el.closest('.post');
     if(b===mid)return;if(mid)unleaf(mid);mid=b;if(b&&cover(b._p).k==='i')leaf(b);
   },500);},{passive:true});
 }
@@ -292,7 +372,7 @@ function fromHash(){const h=decodeURIComponent(location.hash.slice(1)).toLowerCa
 function tabUrl(name){return name==='posts'?location.pathname+location.search:'#'+name;}
 function go(name){const was=curTab;tab(name);if(name!==was||location.hash)history.pushState(null,'',tabUrl(name));}
 addEventListener('popstate',()=>{const p=fromLink();if(p){open(p,true);return;}if(dlg.open){fromPop=true;dlg.close();}tab(fromHash()||'posts');});
-function tab(name){curTab=name;
+function tab(name){curTab=name;if(booted&&name!=='posts'&&fly)finish();
   document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===name));
   document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id==='p-'+name));
   document.body.classList.toggle('tab-posts',name==='posts');

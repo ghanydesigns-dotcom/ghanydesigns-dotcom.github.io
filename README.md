@@ -5,9 +5,9 @@ Admin: https://ghanydesigns-dotcom.github.io/admin.html (sign in with a fine-gra
 
 The main page is plain files in the repository root. The project pages at `/work/...` are built from `site/`.
 
-- `index.html`, `style.css`, `script.js`: opening, highlights, grid of all projects, filters, project viewer
+- `index.html`, `style.css`, `script.js`: opening (one scroll, swipe or tap per slide), highlights, grid of all projects, filters, project viewer
 - `projects/index.html`: sends old `/projects/` links to the main page and keeps the project they point at
-- `data/covers.json`: width / height of cover images, used by the opening. Optional
+- `data/covers.json`: width / height of cover images, used by the flight in the opening. Optional
 - `common.js`: helpers shared by the site and the admin page
 - `data/posts.json`: every post, one per line. `{id, title, client, date, tags[], status: published|draft, text?, cover?, featured?, items[]}`; each item is `{s, k, c?, cs?}` where `s` is `d:<Drive id>`, `b:<Behance CDN path>` or `u:<path in repo>`, `k` is `i` image / `v` video / `p` PDF, `c` caption, `cs` case text `[message, concept, decision, challenge]`. `cover` is the project's Behance cover (`c:<path under behance.net projects/>`); without it the first item is the cover. `featured` puts a post in Highlights, in the order of its number (1, 2, 3...). Posts that are only videos show in Reels, not in Projects. Drafts are hidden on the site but visible in this public repo.
 - `data/profile.json`: name, bio, about, links, avatar
