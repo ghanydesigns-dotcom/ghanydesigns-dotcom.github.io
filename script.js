@@ -65,9 +65,8 @@ function init(){
   if(booted)return;booted=true;
   const straight=/^#(projects|work)$/i.test(location.hash);tab(fromHash()||'posts');
   if(straight)history.replaceState(null,'',tabUrl('posts'));
-  // The opening plays when someone arrives at the main page, not on Back, on a link to a project or on another tab
-  const nav=performance.getEntriesByType('navigation')[0],p=fromLink();
-  if(fly){if(straight||p||curTab!=='posts'||(nav&&nav.type==='back_forward'))finish();else{scrollTo({top:0,behavior:'instant'});document.documentElement.classList.add('locked');}}
+  const p=fromLink();
+  if(straight||p||curTab!=='posts')finish();
   if(p){history.replaceState(null,'',tabUrl(curTab));open(p);}
 }
 // Projects that are only videos live in the Reels tab, not among the projects (the admin still lists them for editing)
@@ -184,7 +183,7 @@ function skip(){slide=3;q=from=1;p01=Math.max(p01,.56);hurry=1.4;queue();}
 // The page takes over: nothing of the opening stays behind
 function finish(){
   if(!fly)return;fly=false;
-  document.body.classList.remove('fly');document.documentElement.classList.remove('locked');
+  document.body.classList.remove('fly');document.documentElement.classList.remove('locked');history.scrollRestoration='auto';
   landers.forEach(l=>{l.el.style.transform=l.el.style.opacity=l.el.style.visibility='';});landers=[];sky([]);deck([]);queue();
 }
 function slides(){
@@ -224,7 +223,7 @@ function frame(now){
     const dt=clamp(now-last,1,50);last=now;
     if(!dlg.open){ // a project opened from the flight holds it still
       if(moving()){since+=dt;const k=clamp(since/MOVE[slide],0,1);q=k===1?STOPS[slide]:from+(STOPS[slide]-from)*smooth(k);}
-      const was=p01;if(slide===3&&q>.95)p01=Math.min(1,p01+dt/FLIGHT*hurry);
+      const was=p01;if(slide===3&&q>.95&&booted)p01=Math.min(1,p01+dt/FLIGHT*hurry);
       vel+=((p01-was)/dt*1000-vel)*(1-Math.exp(-dt/120));
       const lk=1-Math.exp(-dt/180);look.x+=(look.tx-look.x)*lk;look.y+=(look.ty-look.y)*lk;
       slides();flight(now,p01);
@@ -238,13 +237,17 @@ function frame(now){
 // One scroll, swipe, key or tap is one slide. The page itself stays still until the highlights have landed.
 if(fly){
   const live=()=>fly&&curTab==='posts'&&!dlg.open&&document.documentElement.classList.contains('locked');
-  let wheelAt=0,size=0;
+  // One push of the wheel or trackpad is one slide, however long its tail is. A new push starts after a pause,
+  // or, while the tail of the last one still runs, when the scrolling clearly gets stronger again.
+  let at=-1e9,sum=0,used=false,avg=0,low=0;
   addEventListener('wheel',e=>{
     if(!live()||e.ctrlKey)return;e.preventDefault();
-    // the long tail of a trackpad swipe gets weaker and weaker; a new push comes after a pause or is at least as strong
-    const now=e.timeStamp,d=Math.abs(e.deltaY)*(e.deltaMode?30:1),fresh=now-wheelAt>180||(d>=size&&d>=40);
-    const busy=moving();wheelAt=now;size=d;
-    if(d>3&&fresh&&!busy)step(Math.sign(e.deltaY));
+    const now=e.timeStamp,dy=e.deltaY*(e.deltaMode===1?30:e.deltaMode===2?800:1),d=Math.abs(dy);
+    if(now-at>250){sum=0;used=false;avg=low=d;}
+    at=now;avg+=(d-avg)*.5;
+    if(moving()){used=true;low=avg;return;}
+    if(used){low=Math.min(low,avg);if(avg>low*1.8+12){used=false;sum=0;}else return;}
+    sum+=dy;if(Math.abs(sum)>=6){used=true;low=avg;step(Math.sign(sum));}
   },{passive:false});
   let y0=null;
   addEventListener('touchstart',e=>{y0=e.touches.length===1?e.touches[0].clientY:null;},{passive:true});
@@ -254,7 +257,7 @@ if(fly){
   },{passive:false});
   addEventListener('click',e=>{if(live()&&!e.target.closest('a,button,select,.flyer,.bar'))step(1);});
   addEventListener('keydown',e=>{
-    if(!live()||e.altKey||e.ctrlKey||e.metaKey)return;
+    if(!live()||e.repeat||e.altKey||e.ctrlKey||e.metaKey)return;
     const k=e.key,on=e.target.closest&&e.target.closest('a,button,select');
     if(k==='Escape'||k==='End')skip();
     else if(k==='ArrowDown'||k==='PageDown'||k==='ArrowRight'||(!on&&(k===' '||k==='Enter')))step(1);
@@ -477,5 +480,12 @@ function clientLinks(){
     el.onclick=()=>{go('posts');pick({who:{name,ids}});};
     el.onkeydown=e=>{if(e.key==='Enter')el.onclick();};
   });
+}
+// The opening plays when someone arrives at the main page, not on Back, on a link to a project or on another tab.
+// It listens from the start, so a scroll made while the projects are still loading counts.
+if(fly){
+  const nav=performance.getEntriesByType('navigation')[0];
+  if(location.hash||(nav&&nav.type==='back_forward'))finish();
+  else{history.scrollRestoration='manual';scrollTo({top:0,behavior:'instant'});document.documentElement.classList.add('locked');queue();}
 }
 })();
